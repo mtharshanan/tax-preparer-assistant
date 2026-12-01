@@ -1,11 +1,12 @@
-# Consent to use and disclose tax return information (TEMPLATE, review before use)
+# Consent to use and disclose tax return information (SAMPLE, optional)
 
 > **Not legal advice.** Internal Revenue Code section 7216 and Treasury Regulation
 > 301.7216 control how preparers use and disclose tax return information. Rev. Proc.
 > 2013-14 sets mandatory wording, format and signature rules for consents. Whether using
 > a cloud AI service needs consent, or falls under the rules for auxiliary service
-> providers, depends on the facts. Confirm with counsel. Treat every line below marked
-> **[verify]** as needing that review, and compare the mandatory statements to the
+> providers, depends on the facts. The preparer who uses this sample is responsible for
+> its wording and for confirming it meets the rules. Treat every line below marked
+> **[verify]** as needing a check, and compare the mandatory statements to the
 > current Rev. Proc. text before use.
 
 **{firm}**

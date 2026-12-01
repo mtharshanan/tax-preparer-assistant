@@ -80,5 +80,5 @@ Waiting on, Next action, Next due, open-item counts) and saying what changed in 
 - `references/file-contract.md`: the files shared with tax-intake-organizer-us.
 - `references/annual-update.md`: what to update each year.
 - `structure/`: roster, workpaper, review rules and deadline data.
-- `templates/`: emails, engagement letter and consent (both need professional review
-  before use).
+- `templates/`: emails, plus optional sample engagement letter and consent (the preparer
+  is responsible for the forms they send).

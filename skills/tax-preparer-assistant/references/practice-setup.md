@@ -34,10 +34,15 @@ Tax Practice <year>/
 Build `Client Roster <year>.xlsx` from `structure/roster.json` (see
 `client-roster.md`) and fill the Settings sheet.
 
-Copy the two legal templates into `Templates/` with the firm details filled in, and set
-"Templates reviewed by counsel?" to No. Until it is Yes, every invite reminds the
-preparer once: "Your engagement letter and consent templates haven't been marked as
-reviewed."
+Ask once: "Do you want to use your own engagement letter and consent form, or start
+from the plugin's samples?" The preparer chooses and is responsible for the documents
+they send; the plugin only tracks whether they were sent and signed.
+
+- **Own forms** (recommended for established practices): record their paths in Settings.
+- **Samples**: copy the two files from `templates/` into `Templates/` with the firm
+  details filled in, and say once: "These are samples, not legal advice. You're
+  responsible for adapting them to your practice and the current rules before sending."
+  Record "Samples" in Settings. No further reminders.
 
 ## 3. Add calendar dates (if a calendar is connected)
 

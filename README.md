@@ -5,9 +5,11 @@ across many clients: who's been invited, who has signed, whose documents are in,
 each client still owes you, and what you still need to do.
 
 > **Preview.** Built for the 2026 tax year (returns filed in 2027). Values marked
-> `verify` in `structure/` should be confirmed before relying on them. The engagement
-> letter and consent templates are starting points and need review by your attorney or
-> professional association before use.
+> `verify` in `structure/` should be confirmed before relying on them. The plugin is a tool the
+> preparer chooses to use. The preparer remains responsible for their engagement
+> letters, client consents (including under section 7216), and professional and legal
+> obligations. The sample engagement letter and consent in `templates/` are optional
+> starting points, not legal advice; most preparers will use their own.
 
 ## What it does
 

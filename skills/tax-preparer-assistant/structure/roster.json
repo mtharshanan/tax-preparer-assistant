@@ -70,7 +70,7 @@
         {"id": "wisp_date", "label": "WISP last reviewed"},
         {"id": "engagement_template", "label": "Engagement letter template (path)"},
         {"id": "consent_template", "label": "Consent template (path)"},
-        {"id": "templates_reviewed", "label": "Templates reviewed by counsel?", "choices": ["Yes", "No"]},
+        {"id": "forms_source", "label": "Engagement letter and consent forms", "choices": ["Own forms", "Samples (preparer adapted)"]},
         {"id": "read_pdf_default", "label": "Read prior-year return PDFs (opt-in)", "choices": ["No", "Yes"]},
         {"id": "nudge_days", "label": "Days before a follow-up nudge", "default": 7},
         {"id": "doc_deadline", "label": "Ask clients for documents by", "default": "{year+1}-03-01"},

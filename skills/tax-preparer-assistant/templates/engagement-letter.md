@@ -1,9 +1,8 @@
-# Engagement letter (TEMPLATE, review before use)
+# Engagement letter (SAMPLE, optional)
 
-> **Not legal advice.** This is a starting point. Have it reviewed by your attorney or
-> professional association and adapt it to your practice, your state's rules and your
-> professional standards before sending it to clients. Settings records whether it has
-> been reviewed; Claude reminds the preparer until it is.
+> **Not legal advice.** An optional sample. The preparer who sends it is responsible for it;
+> adapt it to your practice, your state's rules and your
+> professional standards before sending it to clients, or use your own.
 
 **{firm}**
 {date}

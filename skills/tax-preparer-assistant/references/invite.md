@@ -13,7 +13,7 @@
      attach their own organizer. Do not try to recreate the organizer from memory.
    - Save the file to `Clients/<id>/` in the Practice folder and attach it.
 4. Attach the engagement letter and consent from `Templates/`, filled in for this
-   client. If "Templates reviewed by counsel?" is No, remind the preparer once.
+   client (the preparer's own forms, or the samples they chose at setup).
 5. Fill the placeholders from the roster and Settings. Show the draft. Save it as a
    Gmail or Outlook draft with the attachments, or show it for copy and paste.
 6. When the preparer says it was sent: Stage = Invited, Engagement = Sent,
