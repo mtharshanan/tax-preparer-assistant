@@ -63,3 +63,15 @@ Good news: the IRS{and_state} accepted your {tax_year} return on {accepted_on}.
 {estimates_sentence}
 
 {signature}
+
+---
+
+Placeholders: `{n}` open To-Do rows; `{is_are}` "is" or "are" to match; `{earliest_due}`
+the earliest Due among them; `{folder_link_sentence}` " (link: <folder link>)" when the
+roster has a shareable link, else empty; `{sent_on}` the date the forms were sent;
+`{review_location}` the subfolder holding the draft; `{signing_instructions}` how the
+preparer collects signatures (e-signature link or "print, sign and add a photo to the
+folder"); `{and_state}` " and <state>" when a state return was filed; `{accepted_on}`
+acceptance date; `{refund_or_balance_sentence}` and `{estimates_sentence}` one plain
+sentence each, written by the preparer, or left out. Leave out any sentence whose
+placeholder has no value rather than sending a blank.
