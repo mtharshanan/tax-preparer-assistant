@@ -1,0 +1,81 @@
+{
+  "_about": "Layout of 'Client Roster <year>.xlsx' in the preparer's Practice folder. Claude builds it with the built-in xlsx skill following references/client-roster.md. One row per client household. Never store full SSNs, bank or brokerage account numbers, or passwords.",
+  "file_name": "Client Roster {year}.xlsx",
+  "stages": [
+    {"name": "Invited", "waiting_on": "Client", "next": "Consent signed", "meaning": "Invite email sent"},
+    {"name": "Consent signed", "waiting_on": "Client", "next": "Collecting docs", "meaning": "Engagement letter and consent signed; folder shared or organizer sent"},
+    {"name": "Collecting docs", "waiting_on": "Client", "next": "Ready to prep", "meaning": "Client is filling in the organizer and adding documents"},
+    {"name": "Ready to prep", "waiting_on": "Preparer", "next": "In prep", "meaning": "Review found nothing blocking; all needed documents received"},
+    {"name": "In prep", "waiting_on": "Preparer", "next": "Client review", "meaning": "Return being prepared in the preparer's tax software"},
+    {"name": "Waiting on client", "waiting_on": "Client", "next": "In prep", "meaning": "Questions or documents requested during review or prep; returns to In prep when answered"},
+    {"name": "Client review", "waiting_on": "Client", "next": "8879 signed", "meaning": "Draft return sent to the client through the shared folder"},
+    {"name": "8879 signed", "waiting_on": "Preparer", "next": "E-filed", "meaning": "Signed Form 8879 (and state equivalent) received"},
+    {"name": "E-filed", "waiting_on": "IRS", "next": "Accepted", "meaning": "Return transmitted"},
+    {"name": "Accepted", "waiting_on": "None", "next": "Post-filing", "meaning": "IRS and state acknowledged acceptance"},
+    {"name": "Post-filing", "waiting_on": "None", "next": "", "meaning": "Refund, balance due, next year's estimates and any IRS notices"}
+  ],
+  "sheets": [
+    {
+      "name": "Clients",
+      "freeze": "C2",
+      "columns": [
+        {"id": "client_id", "header": "Client ID", "type": "text", "note": "C001, C002 ... never reused"},
+        {"id": "household", "header": "Household", "type": "text", "note": "e.g. Patel, Ravi & Anita"},
+        {"id": "contact", "header": "Primary contact", "type": "text"},
+        {"id": "email", "header": "Email", "type": "text"},
+        {"id": "phone", "header": "Phone", "type": "text"},
+        {"id": "ssn4", "header": "SSN last 4", "type": "text", "note": "Last 4 digits of the primary taxpayer only"},
+        {"id": "returning", "header": "Returning client?", "type": "choice", "choices": ["Yes", "No"]},
+        {"id": "client_tool", "header": "Client organizer", "type": "choice", "choices": ["Organizer plugin", "Excel from preparer", "None yet"]},
+        {"id": "folder_type", "header": "Folder type", "type": "choice", "choices": ["Google Drive", "OneDrive", "Local folder", "Zip file", "Not shared yet"]},
+        {"id": "folder", "header": "Folder link or path", "type": "text", "note": "Shared link, or the local path where a zip was unpacked"},
+        {"id": "shared_on", "header": "Folder shared on", "type": "date"},
+        {"id": "engagement", "header": "Engagement letter", "type": "choice", "choices": ["Not sent", "Sent", "Signed"]},
+        {"id": "engagement_date", "header": "Engagement date", "type": "date"},
+        {"id": "consent", "header": "Consent (7216)", "type": "choice", "choices": ["Not sent", "Sent", "Signed", "Declined"]},
+        {"id": "consent_date", "header": "Consent date", "type": "date"},
+        {"id": "consent_expires", "header": "Consent expires", "type": "date", "note": "Default one year after signing unless the form says otherwise"},
+        {"id": "read_documents", "header": "May open documents?", "type": "choice", "choices": ["No", "Yes"], "note": "Yes only when the signed consent covers it and the client agreed. Default No."},
+        {"id": "stage", "header": "Stage", "type": "stage"},
+        {"id": "waiting_on", "header": "Waiting on", "type": "choice", "choices": ["Client", "Preparer", "IRS", "None"]},
+        {"id": "next_action", "header": "Next action", "type": "text"},
+        {"id": "next_due", "header": "Next due", "type": "date"},
+        {"id": "last_check", "header": "Last folder check", "type": "date"},
+        {"id": "docs_received", "header": "Docs received", "type": "text", "note": "e.g. 14 of 17"},
+        {"id": "open_client", "header": "Open client items", "type": "number"},
+        {"id": "open_preparer", "header": "Open preparer items", "type": "number"},
+        {"id": "flags", "header": "Flags", "type": "number", "note": "Open review flags in the workpaper"},
+        {"id": "extension", "header": "Extension", "type": "choice", "choices": ["None", "Planned", "Filed"]},
+        {"id": "fee_quote", "header": "Fee quote", "type": "currency"},
+        {"id": "invoice", "header": "Invoice", "type": "choice", "choices": ["Not sent", "Sent", "Paid"]},
+        {"id": "workpaper", "header": "Workpaper", "type": "text", "note": "Path or link to the client's workpaper"},
+        {"id": "notes", "header": "Notes", "type": "text", "note": "No SSNs, account numbers or amounts from documents"}
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "about": "Formulas only. Count of clients per stage (COUNTIF on Clients!Stage), clients with Next due in the past (overdue), due in the next 14 days, waiting on client for more than 7 days since Last folder check, consent not signed, and extensions planned. Each count links to a filtered view instruction."
+    },
+    {
+      "name": "Settings",
+      "rows": [
+        {"id": "preparer_name", "label": "Preparer name"},
+        {"id": "firm", "label": "Firm name"},
+        {"id": "preparer_email", "label": "Reply-to email"},
+        {"id": "mail", "label": "Email platform", "choices": ["Gmail", "Outlook", "Copy and paste"]},
+        {"id": "calendar", "label": "Calendar", "choices": ["Google Calendar", "Outlook Calendar", "None"]},
+        {"id": "practice_folder", "label": "Practice folder (link or path)"},
+        {"id": "tax_year", "label": "Tax year"},
+        {"id": "wisp", "label": "Written information security plan on file?", "choices": ["Yes", "No", "In progress"]},
+        {"id": "wisp_date", "label": "WISP last reviewed"},
+        {"id": "engagement_template", "label": "Engagement letter template (path)"},
+        {"id": "consent_template", "label": "Consent template (path)"},
+        {"id": "templates_reviewed", "label": "Templates reviewed by counsel?", "choices": ["Yes", "No"]},
+        {"id": "read_pdf_default", "label": "Read prior-year return PDFs (opt-in)", "choices": ["No", "Yes"]},
+        {"id": "nudge_days", "label": "Days before a follow-up nudge", "default": 7},
+        {"id": "doc_deadline", "label": "Ask clients for documents by", "default": "{year+1}-03-01"},
+        {"id": "signature", "label": "Email signature"}
+      ]
+    }
+  ]
+}

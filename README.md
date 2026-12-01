@@ -1,0 +1,76 @@
+# Tax Preparer Assistant (US)
+
+A Claude plugin for solo and small-firm tax preparers. It keeps the season organized
+across many clients: who's been invited, who has signed, whose documents are in, what
+each client still owes you, and what you still need to do.
+
+> **Preview.** Built for the 2026 tax year (returns filed in 2027). Values marked
+> `verify` in `structure/` should be confirmed before relying on them. The engagement
+> letter and consent templates are starting points and need review by your attorney or
+> professional association before use.
+
+## What it does
+
+- **Client roster** in Excel, with each client's shared folder (Google Drive, OneDrive,
+  a local folder, or an unpacked zip), stage, next action and due date, plus a dashboard.
+- **Invites** drafted in Gmail or Outlook, with install steps for the free
+  [tax-intake-organizer-us](https://github.com/mtharshanan/tax-intake-organizer-US)
+  plugin, or with an Excel organizer attached for clients who don't use Claude.
+- **Consent tracking** for the engagement letter and section 7216 consent, with gates
+  that keep review from starting before consent.
+- **Review** of each client's organizer and folder: documents received and missing,
+  Form 8867 due-diligence items, flags (crypto, foreign accounts, cost basis, K-1s ...),
+  opportunities to check, and comparison with last year's summary.
+- **Client TO-DO file** and a **Questions from Preparer** sheet in the client's folder,
+  plus a private **workpaper** per client for your notes and task lists.
+- **Follow-ups**: nudge, consent reminder, ready-for-review and accepted emails, all as
+  drafts you approve.
+
+It does not prepare or e-file returns, compute tax, or contact clients on its own.
+
+## How it works with the client plugin
+
+The two plugins are independent. Each is useful alone. They cooperate only through files
+in the client's `Tax-<year>` folder, defined in
+[`file-contract.md`](skills/tax-preparer-assistant/references/file-contract.md).
+
+## Install
+
+In Claude Code:
+
+```
+/plugin install tax-preparer-assistant-us --marketplace mtharshanan/tax-preparer-assistant-us
+```
+
+Or add the marketplace first, then install:
+
+```
+/plugin marketplace add mtharshanan/tax-preparer-assistant-us
+/plugin install tax-preparer-assistant-us@tax-preparer-assistant-us
+```
+
+Then say "set up my practice".
+
+## Privacy
+
+See [PRIVACY.md](PRIVACY.md). In short: last-4 SSN only, document contents are not read
+without the client's consent, nothing is sent without your approval, and nothing goes to
+the plugin's author.
+
+## Layout
+
+```
+.claude-plugin/          plugin and marketplace manifests
+skills/tax-preparer-assistant/
+  SKILL.md               commands and ground rules
+  references/            step-by-step procedures and the file contract
+  structure/             roster, workpaper, review rules, deadlines (JSON)
+  templates/             emails, engagement letter, consent
+```
+
+No scripts: everything is Markdown and JSON, so yearly updates are data-only changes
+(see `references/annual-update.md`).
+
+## License
+
+MIT
