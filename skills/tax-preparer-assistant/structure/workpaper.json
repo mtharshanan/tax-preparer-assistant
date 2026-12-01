@@ -1,0 +1,45 @@
+{
+  "_about": "Layout of a client's private workpaper, 'Workpaper <year> - <Client ID> <Household>.xlsx', kept in the Practice folder under Clients/<Client ID> <Household>/. Preparer only; never put it in the client's folder. Built with the xlsx skill following references/workpaper.md.",
+  "file_name": "Workpaper {year} - {client_id} {household}.xlsx",
+  "sheets": [
+    {
+      "name": "Summary",
+      "rows": ["Client ID", "Household", "Tax year", "Filing status (from organizer)", "Home state and other states", "Stage", "Consent signed / expires", "May open documents?", "Folder link or path", "Organizer file", "Last review", "Docs received", "Open flags", "Open client items", "Open preparer items", "Due dates (from Deadlines in structure/deadlines.json)"]
+    },
+    {
+      "name": "Documents",
+      "columns": ["Document", "Needed?", "Status (Received / Missing / Wrong folder / Duplicate / Wrong year / Not needed)", "File name", "Folder", "Note"]
+    },
+    {
+      "name": "Review",
+      "columns": ["#", "Kind (Flag / Due diligence / Opportunity / Prior year / Data check)", "Rule id", "Area", "Finding", "Why it matters", "Evidence needed", "Asked client? (To-Do # or Question #)", "Preparer decision", "Status (Open / Waiting on client / Resolved / Not applicable)"]
+    },
+    {
+      "name": "Due Diligence",
+      "about": "Only when a Form 8867 credit or status may apply (structure/review-rules.json, kind due_diligence). One block per credit: EITC, CTC/ACTC/ODC, AOTC, Head of household. Each block lists the knowledge questions, the documents relied on, and who answered and when. The preparer completes Form 8867 in their tax software; this sheet keeps the record.",
+      "columns": ["Credit / status", "Question asked", "Client's answer", "Document relied on", "Asked on", "Answered on", "Preparer initials"]
+    },
+    {
+      "name": "Prior Year",
+      "about": "The preparer types last year's figures from their tax software. Claude compares them with this year's organizer. No PDF reading unless the Settings opt-in is Yes and the client's consent covers it.",
+      "rows": ["Filing status", "Wages (W-2 box 1 total)", "Taxable interest", "Ordinary dividends", "Capital gain or loss", "Business income (Sch C)", "Rental income (Sch E)", "Retirement distributions (taxable)", "AGI", "Itemized or standard", "Total tax", "Refund or balance due", "Refund applied to next year"],
+      "tables": [
+        {"name": "Last year's payers", "columns": ["Form (W-2, 1099-INT, 1099-DIV, 1099-B, 1099-R, 1099-NEC, K-1, SSA-1099, 1098 ...)", "Payer", "Seen this year? (formula from Documents)"]},
+        {"name": "Carryforwards", "columns": ["Item (capital loss, passive loss, charity, NOL, residential energy credit, AMT credit, other)", "Amount into this year", "Shown in organizer? (Yes / No)"]}
+      ]
+    },
+    {
+      "name": "Preparer Tasks",
+      "columns": ["#", "Task", "Source (Review # / Stage / Manual)", "Due", "Status (Open / Done)", "Done on"]
+    },
+    {
+      "name": "Client Tasks",
+      "about": "Mirror of the client's '00 TO-DO from your preparer.xlsx' plus what was sent and when.",
+      "columns": ["#", "What we need", "Why", "Where to put it", "Due", "Status (Open / Sent / Done)", "First asked", "Last nudged"]
+    },
+    {
+      "name": "Contact Log",
+      "columns": ["Date", "Channel (Email / Call / Meeting / Portal)", "Direction (To client / From client)", "Summary (no SSNs or amounts)", "Follow-up"]
+    }
+  ]
+}

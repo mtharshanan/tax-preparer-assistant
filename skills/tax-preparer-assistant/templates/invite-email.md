@@ -1,0 +1,82 @@
+# Invite email templates
+
+Claude fills `{placeholders}` from the roster and Settings, shows the draft to the
+preparer, and saves it as a draft in Gmail or Outlook (or shows it for copy and paste).
+Never send without the preparer's approval. Never put an SSN, account number or amount
+in an email. Attach the engagement letter and consent form when the preparer has them.
+
+Pick **A** when the client uses Claude (or might), **B** when the preparer is sending
+an Excel organizer. When unsure, use A: it includes B's Excel option at the end.
+
+---
+
+## A. Client uses Claude
+
+**Subject:** Your {tax_year} tax documents: a simple way to get organized
+
+Hi {first_name},
+
+It's time to start on your {tax_year} tax return. This year I'm using a free Claude
+plugin that builds a personal checklist and organizer for you, so nothing gets missed.
+
+**1. Sign and return two forms (attached)**
+- Engagement letter: what I'll do and the fee.
+- Consent form: lets me use your information to prepare your return, including with
+  the software tools I use. Please read it before signing.
+
+**2. Install the organizer (5 minutes)**
+- In Claude, open the plugin directory and add **tax-intake-organizer-us**
+  (https://github.com/mtharshanan/tax-intake-organizer-US).
+- Say: "Build my {tax_year} tax organizer and set up a Tax-{tax_year} folder in
+  {storage_hint}."
+- Claude asks a few questions, builds the organizer, and creates the folder.
+
+**3. Add your documents as they arrive**
+- Save each W-2, 1099 and other form into the folder Claude names on the checklist.
+- Say "check my tax folder" any time to see what's still missing.
+
+**4. Share the folder with me**
+- Say "share with my preparer" in Claude, or share the Tax-{tax_year} folder with
+  {preparer_email} from {storage_hint}. Editor access lets me leave a To-Do list for you.
+
+Please try to have everything in by {docs_by}. If you'd rather not use Claude, reply and
+I'll send you the organizer as an Excel file instead.
+
+Thank you,
+{signature}
+
+---
+
+## B. Client gets the Excel organizer
+
+**Subject:** Your {tax_year} tax organizer
+
+Hi {first_name},
+
+It's time to start on your {tax_year} tax return. I've attached a tax organizer made for
+you. It lists the documents I need and has a page for each part of your return.
+
+**1. Sign and return the two attached forms** (engagement letter and consent form).
+
+**2. Fill in the organizer.** Start with the Screening sheet, then fill in the yellow
+cells on the sheets it points you to. Skip anything that doesn't apply.
+
+**3. Gather your documents** using the Document Checklist sheet.
+
+**4. Send everything to me** {return_method}. Please don't email documents that show your
+full Social Security number or account numbers.
+
+Please try to have everything in by {docs_by}.
+
+Tip: if you use Claude, the free tax-intake-organizer-us plugin can set up a folder and
+tell you what's missing as you go.
+
+Thank you,
+{signature}
+
+---
+
+`{storage_hint}`: "Google Drive" or "OneDrive" if the preparer knows, otherwise
+"Google Drive, OneDrive, or a folder on your computer".
+`{return_method}`: the preparer's secure upload, a shared folder link, or "as a zip file
+through {secure_channel}". Prefer a shared folder or the preparer's portal over email.

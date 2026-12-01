@@ -1,0 +1,21 @@
+{
+  "_about": "Season dates for tax year 2026 returns (filed in 2027). Dates that fall on a weekend or legal holiday move to the next business day; these already reflect that. status: statutory = set by law, verify = confirm against the IRS calendar before relying on it. Update this file each year (see references/annual-update.md).",
+  "tax_year": 2026,
+  "dates": [
+    {"id": "q4_estimate", "date": "2027-01-15", "what": "Q4 2026 estimated tax payment (individuals)", "status": "verify"},
+    {"id": "info_returns", "date": "2027-02-01", "what": "Employers and payers send W-2 and most 1099s", "status": "verify"},
+    {"id": "brokerage_1099", "date": "2027-02-16", "what": "Brokers send consolidated 1099-B (often later with corrections)", "status": "verify"},
+    {"id": "entity_returns", "date": "2027-03-15", "what": "Partnership (1065) and S corp (1120-S) returns or extensions; K-1s due to owners", "status": "verify"},
+    {"id": "individual", "date": "2027-04-15", "what": "Form 1040, most state returns, Form 709, Q1 2027 estimate, last day for 2026 IRA and HSA contributions, Form 4868 extension", "status": "verify"},
+    {"id": "fbar", "date": "2027-04-15", "what": "FinCEN 114 (FBAR), automatic extension to October 15", "status": "verify"},
+    {"id": "q2_estimate", "date": "2027-06-15", "what": "Q2 2027 estimated tax payment", "status": "verify"},
+    {"id": "entity_extended", "date": "2027-09-15", "what": "Extended 1065 and 1120-S returns; Q3 2027 estimate", "status": "verify"},
+    {"id": "individual_extended", "date": "2027-10-15", "what": "Extended Form 1040 and FBAR", "status": "verify"}
+  ],
+  "client_milestones": [
+    {"id": "invite_by", "offset_from": "info_returns", "days": -21, "what": "Send invites to returning clients"},
+    {"id": "docs_by", "setting": "doc_deadline", "what": "Ask clients for documents and organizer answers by this date"},
+    {"id": "extension_decision", "offset_from": "individual", "days": -21, "what": "Decide on extensions for clients not Ready to prep"},
+    {"id": "entity_k1_watch", "offset_from": "entity_returns", "days": 0, "what": "Check whether expected K-1s arrived"}
+  ]
+}
