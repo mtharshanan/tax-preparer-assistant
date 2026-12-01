@@ -41,10 +41,14 @@ account numbers from a document into any file.
 
 ## 3. Crosscheck documents
 
-Use the client organizer's document checklist and the matching rules in
+Take the needed documents and each one's subfolder from the organizer's Document
+Checklist (`Needed?` = Needed; `Save in folder`), not from the organizer plugin's data
+files, which don't hold state documents. Match files with the rules in
 tax-intake-organizer-us `references/document-folder.md` Step D when that plugin is
 installed. Otherwise match each Needed document to file names by its form number and
-common words (W-2, 1099-INT, 1098, 1095-A ...). Record each document's status on the
+common words (W-2, 1099-INT, 1098, 1095-A ...). A consolidated or composite brokerage
+1099 counts for 1099-INT, 1099-DIV and 1099-B and is in the right folder in either
+Income or Investments. Record each document's status on the
 workpaper's Documents sheet: Received, Missing, Wrong folder, Duplicate, Wrong year
 (a year other than the tax year in the name), or Not needed. Unrecognised files are
 listed, not opened.
@@ -56,7 +60,9 @@ For each rule in `structure/review-rules.json`, in file order:
 - `when`: fires if any listed `Q_<id>` is Yes or Not sure.
 - `condition`: evaluate from the organizer and workpaper; when it can't be judged from
   what's there, add it as a preparer task ("Check whether EITC could apply") instead of
-  guessing.
+  guessing. A rule whose condition is unconfirmed never sends its `client_question`
+  until the preparer confirms it applies; asking a high-income client about EITC is
+  noise.
 - Skip `prior_year` rules if the workpaper's Prior Year sheet is empty; add a preparer
   task "Fill in last year's summary" for returning clients.
 - Rules with `status: verify` carry "(verify)" in the workpaper and never in client
@@ -71,7 +77,8 @@ the Due Diligence sheet.
 From Review rows and missing documents, build the client list:
 
 - A missing needed document → a To-Do row ("Your 1099-DIV from <payer if the organizer
-  names one>", where to put it).
+  names one>", where to put it). With more than 5 missing, make one row per subfolder
+  instead ("Add these 6 documents to 05 Home & Property: ..."), so the list stays short.
 - A rule with a non-empty `client_question` → a row on **Questions from Preparer** in the
   organizer, and a To-Do row pointing to it. Fill `{form}` / `{payer}` placeholders from
   the workpaper.
