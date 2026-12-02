@@ -36,6 +36,13 @@ The two plugins are independent. Each is useful alone. They cooperate only throu
 in the client's `Tax-<year>` folder, defined in
 [`file-contract.md`](skills/tax-preparer-assistant/references/file-contract.md).
 
+**Tell your clients one phrase.** Clients who use the organizer plugin finish by typing
+**"share with my preparer"** in Claude. It writes you a one-page summary
+(`00 For your preparer.txt`: what's in, what's missing, their questions) and shares the
+folder with you. The invite emails in `templates/` already say this; if you write your
+own, include that phrase. Ask for editor access so you can leave the client a To-Do
+list, which their organizer reads back to them on every folder check.
+
 ## Install
 
 In Claude Code:

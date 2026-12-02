@@ -13,7 +13,9 @@ Thanks for what you've sent so far. There {is_are} {n} item(s) left before I can
 your return. They're listed in **00 TO-DO from your preparer** at the top of your
 Tax-{tax_year} folder{folder_link_sentence}.
 
-The earliest is due {earliest_due}. Reply if anything is unclear.
+The earliest is due {earliest_due}. Reply if anything is unclear. If you use Claude,
+"check my tax folder" shows you the list, and "share with my preparer" tells me when
+you're done.
 
 {signature}
 

@@ -28,16 +28,17 @@ plugin that builds a personal checklist and organizer for you, so nothing gets m
 - In Claude, open the plugin directory and add **tax-intake-organizer-us**
   (https://github.com/mtharshanan/tax-intake-organizer-US).
 - Say: "Build my {tax_year} tax organizer and set up a Tax-{tax_year} folder in
-  {storage_hint}."
+  {storage_hint}. My preparer is {preparer_name}, {preparer_email}."
 - Claude asks a few questions, builds the organizer, and creates the folder.
 
 **3. Add your documents as they arrive**
 - Save each W-2, 1099 and other form into the folder Claude names on the checklist.
 - Say "check my tax folder" any time to see what's still missing.
 
-**4. Share the folder with me**
-- Say "share with my preparer" in Claude, or share the Tax-{tax_year} folder with
-  {preparer_email} from {storage_hint}. Editor access lets me leave a To-Do list for you.
+**4. When you're done, type: share with my preparer**
+- Claude writes me a one-page summary of what's in and what's missing, and helps you
+  share the Tax-{tax_year} folder with me ({preparer_email}). Editor access lets me
+  leave a To-Do list for you, which Claude shows you whenever you check your folder.
 
 Please try to have everything in by {docs_by}. If you'd rather not use Claude, reply and
 I'll send you the organizer as an Excel file instead.
@@ -68,8 +69,9 @@ full Social Security number or account numbers.
 
 Please try to have everything in by {docs_by}.
 
-Tip: if you use Claude, the free tax-intake-organizer-us plugin can set up a folder and
-tell you what's missing as you go.
+Tip: if you use Claude, the free tax-intake-organizer-us plugin can set up a folder,
+tell you what's missing as you go, and send it to me when you type "share with my
+preparer".
 
 Thank you,
 {signature}
