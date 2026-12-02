@@ -5,8 +5,9 @@ preparer, and saves it as a draft in Gmail or Outlook (or shows it for copy and 
 Never send without the preparer's approval. Never put an SSN, account number or amount
 in an email. Attach the engagement letter and consent form when the preparer has them.
 
-Pick **A** when the client uses Claude (or might), **B** when the preparer is sending
-an Excel organizer. When unsure, use A: it includes B's Excel option at the end.
+Pick **A** only when the preparer says the client uses Claude and the preparer wants
+them to use the organizer plugin; **B** otherwise (it never mentions any plugin). When
+unsure, ask the preparer. Don't add plugin names or links to B or to any other email.
 
 ---
 
@@ -68,10 +69,6 @@ cells on the sheets it points you to. Skip anything that doesn't apply.
 full Social Security number or account numbers.
 
 Please try to have everything in by {docs_by}.
-
-Tip: if you use Claude, the free tax-intake-organizer-us plugin can set up a folder,
-tell you what's missing as you go, and send it to me when you type "share with my
-preparer".
 
 Thank you,
 {signature}

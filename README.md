@@ -15,9 +15,14 @@ each client still owes you, and what you still need to do.
 
 - **Client roster** in Excel, with each client's shared folder (Google Drive, OneDrive,
   a local folder, or an unpacked zip), stage, next action and due date, plus a dashboard.
-- **Invites** drafted in Gmail or Outlook, with install steps for the free
+- **Invites** drafted in Gmail or Outlook, with an Excel organizer attached, or, if you
+  choose, with install steps for the free
   [tax-intake-organizer-us](https://github.com/mtharshanan/tax-intake-organizer-US)
-  plugin, or with an Excel organizer attached for clients who don't use Claude.
+  plugin.
+  **Disclosure:** that organizer plugin is by the same author. Only the "client uses
+  Claude" invite (template A in `templates/invite-email.md`) names it and links to it,
+  and only when you pick that invite. No other email or file this plugin writes
+  mentions either plugin.
 - **Consent tracking** for the engagement letter and section 7216 consent, with gates
   that keep review from starting before consent.
 - **Review** of each client's organizer and folder: documents received and missing,
