@@ -1,14 +1,18 @@
-# Tax Preparer Assistant (US)
+# Tax Preparer Assistant
 
 A Claude plugin for solo and small-firm tax preparers. It keeps the season organized
 across many clients: who's been invited, who has signed, whose documents are in, what
 each client still owes you, and what you still need to do.
 
+The workflow (roster, invites, consent, document review, TO-DO files, follow-ups) is not
+tied to one country. The review rules, due-diligence checks, sample consent and deadlines
+included today are for US federal and state returns.
+
 > **Preview.** Built for the 2026 tax year (returns filed in 2027). Values marked
 > `verify` in `structure/` should be confirmed before relying on them. The plugin is a tool the
 > preparer chooses to use. The preparer remains responsible for their engagement
-> letters, client consents (including under section 7216), and professional and legal
-> obligations. The sample engagement letter and consent in `templates/` are optional
+> letters, client consents (in the US, including under section 7216), and professional
+> and legal obligations. The sample engagement letter and consent in `templates/` are optional
 > starting points, not legal advice; most preparers will use their own.
 
 ## What it does
@@ -23,10 +27,11 @@ each client still owes you, and what you still need to do.
   Claude" invite (template A in `templates/invite-email.md`) names it and links to it,
   and only when you pick that invite. No other email or file this plugin writes
   mentions either plugin.
-- **Consent tracking** for the engagement letter and section 7216 consent, with gates
-  that keep review from starting before consent.
+- **Consent tracking** for the engagement letter and client consent (section 7216 in
+  the US), with gates that keep review from starting before consent.
 - **Review** of each client's organizer and folder: documents received and missing,
-  Form 8867 due-diligence items, flags (crypto, foreign accounts, cost basis, K-1s ...),
+  due-diligence items (Form 8867 for US returns), flags (crypto, foreign accounts, cost
+  basis, K-1s ...),
   opportunities to check, and comparison with last year's summary.
 - **Client TO-DO file** and a **Questions from Preparer** sheet in the client's folder,
   plus a private **workpaper** per client for your notes and task lists.
@@ -53,17 +58,21 @@ list, which their organizer reads back to them on every folder check.
 In Claude Code:
 
 ```
-/plugin install tax-preparer-assistant-us --marketplace mtharshanan/tax-preparer-assistant-us
+/plugin install tax-preparer-assistant --marketplace mtharshanan/tax-preparer-assistant
 ```
 
 Or add the marketplace first, then install:
 
 ```
-/plugin marketplace add mtharshanan/tax-preparer-assistant-us
-/plugin install tax-preparer-assistant-us@tax-preparer-assistant-us
+/plugin marketplace add mtharshanan/tax-preparer-assistant
+/plugin install tax-preparer-assistant@tax-preparer-assistant
 ```
 
 Then say "set up my practice".
+
+This plugin was called `tax-preparer-assistant-us` up to version 0.1.4. If you
+installed it under that name, uninstall it and install `tax-preparer-assistant`; your
+roster, workpapers and client folders are files you own and carry over unchanged.
 
 ## Privacy
 

@@ -1,7 +1,7 @@
 # Privacy Policy
 
-**Tax Preparer Assistant (US)** Claude plugin
-Last updated: December 1, 2026
+**Tax Preparer Assistant** Claude plugin
+Last updated: December 2, 2026
 
 ## Summary
 

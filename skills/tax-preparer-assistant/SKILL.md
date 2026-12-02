@@ -1,6 +1,6 @@
 ---
 name: tax-preparer-assistant
-description: Season assistant for solo and small-firm tax preparers. Keeps a client roster with each client's shared folder (Google Drive, OneDrive, local or zip), drafts invite and follow-up emails, tracks engagement letters and section 7216 consent, reviews a client's tax organizer and documents, flags due-diligence and other concerns, writes a private workpaper, a Questions from Preparer sheet and a client TO-DO file, and keeps preparer and client task lists with deadlines. Use when a tax preparer, CPA or enrolled agent asks to set up their practice for tax season, add or invite clients, check or review a client's documents, see who's stuck or what's pending, send reminders, or track a client's return.
+description: Season assistant for solo and small-firm tax preparers. Keeps a client roster with each client's shared folder (Google Drive, OneDrive, local or zip), drafts invite and follow-up emails, tracks engagement letters and client consent (section 7216 in the US), reviews a client's tax organizer and documents, flags due-diligence and other concerns, writes a private workpaper, a Questions from Preparer sheet and a client TO-DO file, and keeps preparer and client task lists with deadlines. Use when a tax preparer, CPA, accountant or enrolled agent asks to set up their practice for tax season, add or invite clients, check or review a client's documents, see who's stuck or what's pending, send reminders, or track a client's return.
 ---
 
 # Tax Preparer Assistant
