@@ -1,16 +1,16 @@
 {
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
-  "name": "tax-preparer-assistant-us",
+  "name": "tax-preparer-assistant",
   "description": "Marketplace for the Tax Preparer Assistant plugin: a season assistant for solo and small-firm tax preparers.",
   "owner": {"name": "mtharshanan", "url": "https://github.com/mtharshanan"},
   "plugins": [
     {
-      "name": "tax-preparer-assistant-us",
+      "name": "tax-preparer-assistant",
       "source": "./",
       "description": "Client roster, invites, consent tracking, organizer review, client TO-DO files and task lists for tax preparers.",
       "category": "productivity",
       "author": {"name": "mtharshanan", "url": "https://github.com/mtharshanan"},
-      "homepage": "https://github.com/mtharshanan/tax-preparer-assistant-us"
+      "homepage": "https://github.com/mtharshanan/tax-preparer-assistant"
     }
   ]
 }
