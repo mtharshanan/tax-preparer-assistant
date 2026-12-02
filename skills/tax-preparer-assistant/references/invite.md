@@ -4,8 +4,10 @@
 
 1. Find or add the client in the roster (`client-roster.md`).
 2. Pick the template in `templates/invite-email.md`:
-   - **A** if the client uses Claude or might.
-   - **B** if the preparer wants to send an Excel organizer.
+   - **A** only if the preparer says the client uses Claude and wants them to use the
+     organizer plugin. A names and links that plugin (same author; disclosed in the
+     README), so tell the preparer that before they pick it.
+   - **B** otherwise, and when unsure ask. B never mentions a plugin.
 3. For **B**, build the organizer for the client:
    - If the `tax-intake-organizer-us` plugin is installed, use its skill to build a
      blank or lightly pre-filled organizer (name, filing status, state only).
