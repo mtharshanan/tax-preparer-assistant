@@ -1,7 +1,7 @@
 {
   "name": "tax-preparer-assistant-us",
   "description": "A season assistant for solo and small-firm tax preparers: keeps a client roster with each client's shared folder, drafts invite and follow-up emails, tracks engagement letters and consent, reviews each client's organizer and documents, writes a private workpaper plus a client TO-DO file, and keeps preparer and client task lists with deadlines. Works with clients who use the free tax-intake-organizer-us plugin or a plain Excel organizer.",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "author": {
     "name": "mtharshanan",
     "url": "https://github.com/mtharshanan"
