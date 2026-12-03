@@ -27,6 +27,14 @@ included today are for US federal and state returns.
   Claude" invite (template A in `templates/invite-email.md`) names it and links to it,
   and only when you pick that invite. No other email or file this plugin writes
   mentions either plugin.
+- **Email intake** for clients who email their documents: finds the emails in Gmail or
+  Outlook from every address the household uses (spouse, work and personal accounts),
+  files each attachment into the client's `Tax-<year>` folder with the same subfolders
+  and naming as the organizer (US W-2/1099 and Canadian T4/T5/T3/T2202 slips), skips
+  resent duplicates, keeps corrected slips as new versions, and flags unknown senders
+  for you to assign. You approve each batch before anything is saved. If the client has
+  no folder, it makes one, shares it with the addresses you pick, and drafts the email
+  with the link.
 - **Consent tracking** for the engagement letter and client consent (section 7216 in
   the US), with gates that keep review from starting before consent.
 - **Review** of each client's organizer and folder: documents received and missing,

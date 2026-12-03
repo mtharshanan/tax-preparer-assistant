@@ -1,0 +1,843 @@
+{
+  "_about": "Data for references/email-intake.md: which attachments to take from client emails, how to recognise the document type from the attachment's file name and the email's subject, which client subfolder it goes in (organizer folder numbers, file-contract.md section 1), and how to name it. US and Canadian slips both listed. Matching: make a compact form (lower-case, keep only a-z, 0-9 and &) of the text and of each keyword; the longest keyword found wins. File name first, then subject. A keyword of 4 or fewer compact characters (t4, t5, noa, 529, hsa ...) counts only as a whole word: lower-case the text, delete '-', '(', ')' and '.', split on anything else that isn't a letter or digit, and the keyword must equal one of those words (so 'W-2 - Acme' gives w2 and 'T4A(P)' gives t4ap, but 'Noah' is not noa). Keywords marked 'verify' should be checked against the current year's forms.",
+  "contract_version": 1,
+  "folders": {
+    "01": "01 Personal & Prior Year",
+    "02": "02 Income",
+    "03": "03 Investments",
+    "04": "04 Business",
+    "05": "05 Home & Property",
+    "06": "06 Deductions & Health",
+    "07": "07 Education & Childcare",
+    "08": "08 Gifts",
+    "09": "09 Unsorted"
+  },
+  "search": {
+    "keywords": [
+      "tax",
+      "slip",
+      "receipt",
+      "w-2",
+      "w2",
+      "1099",
+      "1098",
+      "t4",
+      "t5",
+      "t3",
+      "t2202",
+      "rrsp",
+      "fhsa",
+      "notice of assessment",
+      "donation",
+      "property tax",
+      "statement"
+    ],
+    "default_lookback_days": 120,
+    "gmail_known_senders": "from:({addresses}) has:attachment after:{since}",
+    "gmail_unknown_senders": "has:attachment after:{since} -from:({all_known_addresses}) -in:sent ({keywords_or})",
+    "outlook_note": "outlook_email_search takes one sender at a time: search each roster address with afterDateTime = since, then one query search with the keywords and afterDateTime for unknown senders, and drop results whose sender is on the roster or is the preparer."
+  },
+  "attachments": {
+    "take_extensions": [
+      "pdf",
+      "jpg",
+      "jpeg",
+      "png",
+      "heic",
+      "tif",
+      "tiff",
+      "xlsx",
+      "xls",
+      "csv",
+      "docx",
+      "doc",
+      "txt"
+    ],
+    "ask_extensions": [
+      "zip"
+    ],
+    "skip_extensions": [
+      "ics",
+      "vcf",
+      "p7s",
+      "p7m",
+      "asc",
+      "sig",
+      "gif",
+      "eml",
+      "msg"
+    ],
+    "skip_names": [
+      "winmail.dat",
+      "smime.p7s",
+      "signature",
+      "logo",
+      "image001",
+      "image002",
+      "outlook-"
+    ],
+    "skip_inline_images_under_bytes": 30000,
+    "max_bytes_note": "Gmail attachment download refuses files over 12 MB; OneDrive upload through the connector takes about 1 MB per call (up to 10 MB with a file reference). Larger files are listed for the preparer to save by hand."
+  },
+  "correction_markers": [
+    "corrected",
+    "correction",
+    "amended",
+    "amendment",
+    "revised",
+    "replacement",
+    "updated slip",
+    "reissued",
+    "re-issued"
+  ],
+  "link_markers": [
+    "drive.google.com",
+    "onedrive.live.com",
+    "1drv.ms",
+    "sharepoint.com",
+    "dropbox.com",
+    "wetransfer",
+    "box.com"
+  ],
+  "documents": [
+    {
+      "doc": "Last year's return / Notice of Assessment",
+      "folder": "01",
+      "country": "Both",
+      "match": [
+        "notice of assessment",
+        "noa",
+        "notice of reassessment",
+        "prior year return",
+        "last year return",
+        "form 1040",
+        "1040",
+        "t1 return",
+        "t1 general"
+      ]
+    },
+    {
+      "doc": "Photo ID",
+      "folder": "01",
+      "country": "Both",
+      "match": [
+        "photo id",
+        "drivers license",
+        "driver license",
+        "driver licence",
+        "passport",
+        "state id"
+      ]
+    },
+    {
+      "doc": "IRS or CRA letter",
+      "folder": "01",
+      "country": "Both",
+      "match": [
+        "irs letter",
+        "cp2000",
+        "cra letter",
+        "ftb letter",
+        "notice",
+        "letter"
+      ]
+    },
+    {
+      "doc": "Estimated tax / instalment payments",
+      "folder": "01",
+      "country": "Both",
+      "match": [
+        "estimated",
+        "1040-es",
+        "1040es",
+        "quarterly",
+        "instalment",
+        "installment",
+        "eftps",
+        "direct pay"
+      ]
+    },
+    {
+      "doc": "IP PIN",
+      "folder": "01",
+      "country": "US",
+      "match": [
+        "ip pin",
+        "cp01a",
+        "identity protection"
+      ]
+    },
+    {
+      "doc": "W-2",
+      "folder": "02",
+      "country": "US",
+      "match": [
+        "w-2",
+        "w2"
+      ]
+    },
+    {
+      "doc": "1099-INT",
+      "folder": "02",
+      "country": "US",
+      "match": [
+        "1099-int",
+        "1099int"
+      ]
+    },
+    {
+      "doc": "1099-DIV",
+      "folder": "02",
+      "country": "US",
+      "match": [
+        "1099-div",
+        "1099div"
+      ]
+    },
+    {
+      "doc": "1099-R",
+      "folder": "02",
+      "country": "US",
+      "match": [
+        "1099-r",
+        "1099r"
+      ]
+    },
+    {
+      "doc": "SSA-1099",
+      "folder": "02",
+      "country": "US",
+      "match": [
+        "ssa-1099",
+        "ssa1099",
+        "social security benefit"
+      ]
+    },
+    {
+      "doc": "1099-G",
+      "folder": "02",
+      "country": "US",
+      "match": [
+        "1099-g",
+        "1099g",
+        "unemployment"
+      ]
+    },
+    {
+      "doc": "K-1",
+      "folder": "02",
+      "country": "US",
+      "match": [
+        "k-1",
+        "k1",
+        "schedule k-1"
+      ]
+    },
+    {
+      "doc": "W-2G",
+      "folder": "02",
+      "country": "US",
+      "match": [
+        "w-2g",
+        "w2g",
+        "gambling"
+      ]
+    },
+    {
+      "doc": "T4",
+      "folder": "02",
+      "country": "CA",
+      "match": [
+        "t4"
+      ]
+    },
+    {
+      "doc": "T4A",
+      "folder": "02",
+      "country": "CA",
+      "match": [
+        "t4a"
+      ]
+    },
+    {
+      "doc": "T4A(P)",
+      "folder": "02",
+      "country": "CA",
+      "match": [
+        "t4a(p)",
+        "t4ap",
+        "cpp benefit",
+        "canada pension plan"
+      ]
+    },
+    {
+      "doc": "T4A(OAS)",
+      "folder": "02",
+      "country": "CA",
+      "match": [
+        "t4a(oas)",
+        "t4aoas",
+        "old age security",
+        "oas"
+      ]
+    },
+    {
+      "doc": "T4E",
+      "folder": "02",
+      "country": "CA",
+      "match": [
+        "t4e",
+        "employment insurance",
+        "ei benefit"
+      ]
+    },
+    {
+      "doc": "T4RSP",
+      "folder": "02",
+      "country": "CA",
+      "match": [
+        "t4rsp"
+      ]
+    },
+    {
+      "doc": "T4RIF",
+      "folder": "02",
+      "country": "CA",
+      "match": [
+        "t4rif",
+        "rrif"
+      ]
+    },
+    {
+      "doc": "T4FHSA",
+      "folder": "02",
+      "country": "CA",
+      "match": [
+        "t4fhsa"
+      ]
+    },
+    {
+      "doc": "T5007",
+      "folder": "02",
+      "country": "CA",
+      "match": [
+        "t5007"
+      ]
+    },
+    {
+      "doc": "RC62 / RC210 benefit statement",
+      "folder": "02",
+      "country": "CA",
+      "match": [
+        "rc62",
+        "rc210",
+        "uccb",
+        "canada workers benefit"
+      ]
+    },
+    {
+      "doc": "Consolidated 1099",
+      "folder": "03",
+      "country": "US",
+      "match": [
+        "consolidated",
+        "composite",
+        "1099-b",
+        "1099b",
+        "brokerage 1099"
+      ]
+    },
+    {
+      "doc": "1099-DA",
+      "folder": "03",
+      "country": "US",
+      "match": [
+        "1099-da",
+        "1099da",
+        "crypto",
+        "digital asset"
+      ]
+    },
+    {
+      "doc": "Stock plan statement",
+      "folder": "03",
+      "country": "Both",
+      "match": [
+        "rsu",
+        "espp",
+        "3921",
+        "3922",
+        "stock option",
+        "supplemental"
+      ]
+    },
+    {
+      "doc": "T5",
+      "folder": "03",
+      "country": "CA",
+      "match": [
+        "t5"
+      ]
+    },
+    {
+      "doc": "T3",
+      "folder": "03",
+      "country": "CA",
+      "match": [
+        "t3"
+      ]
+    },
+    {
+      "doc": "T5008",
+      "folder": "03",
+      "country": "CA",
+      "match": [
+        "t5008"
+      ]
+    },
+    {
+      "doc": "T5013",
+      "folder": "03",
+      "country": "CA",
+      "match": [
+        "t5013"
+      ]
+    },
+    {
+      "doc": "Realized gain/loss report",
+      "folder": "03",
+      "country": "Both",
+      "match": [
+        "realized gain",
+        "realized loss",
+        "capital gain",
+        "gain loss",
+        "trade confirmation",
+        "investment statement"
+      ]
+    },
+    {
+      "doc": "1099-NEC / 1099-K / 1099-MISC",
+      "folder": "04",
+      "country": "US",
+      "match": [
+        "1099-nec",
+        "1099nec",
+        "1099-k",
+        "1099k",
+        "1099-misc",
+        "1099misc"
+      ]
+    },
+    {
+      "doc": "Business income and expenses",
+      "folder": "04",
+      "country": "Both",
+      "match": [
+        "profit and loss",
+        "p&l",
+        "pnl",
+        "business expense",
+        "bookkeeping",
+        "mileage log",
+        "t2125",
+        "self-employment",
+        "invoices"
+      ]
+    },
+    {
+      "doc": "GST/HST return",
+      "folder": "04",
+      "country": "CA",
+      "match": [
+        "gst",
+        "hst",
+        "gst34"
+      ]
+    },
+    {
+      "doc": "1098 mortgage interest",
+      "folder": "05",
+      "country": "US",
+      "match": [
+        "1098 mortgage",
+        "mortgage interest",
+        "form 1098",
+        "1098"
+      ]
+    },
+    {
+      "doc": "Mortgage statement",
+      "folder": "05",
+      "country": "CA",
+      "match": [
+        "mortgage statement",
+        "mortgage"
+      ]
+    },
+    {
+      "doc": "Property tax",
+      "folder": "05",
+      "country": "Both",
+      "match": [
+        "property tax",
+        "secured tax",
+        "tax bill",
+        "municipal tax"
+      ]
+    },
+    {
+      "doc": "Rent receipts",
+      "folder": "05",
+      "country": "CA",
+      "match": [
+        "rent receipt",
+        "rent paid",
+        "ontario trillium",
+        "otb",
+        "ontario energy and property"
+      ]
+    },
+    {
+      "doc": "Rental income and expenses",
+      "folder": "05",
+      "country": "Both",
+      "match": [
+        "rental income",
+        "rental expense",
+        "rent ledger",
+        "rent roll",
+        "property manager",
+        "t776"
+      ]
+    },
+    {
+      "doc": "Home sale",
+      "folder": "05",
+      "country": "Both",
+      "match": [
+        "1099-s",
+        "1099s",
+        "closing statement",
+        "closing disclosure",
+        "settlement statement",
+        "statement of adjustments"
+      ]
+    },
+    {
+      "doc": "Energy improvements",
+      "folder": "05",
+      "country": "Both",
+      "match": [
+        "5695",
+        "solar",
+        "heat pump",
+        "energy rebate",
+        "greener homes"
+      ]
+    },
+    {
+      "doc": "Charity receipts",
+      "folder": "06",
+      "country": "Both",
+      "match": [
+        "charity",
+        "charitable",
+        "donation",
+        "acknowledgement",
+        "acknowledgment",
+        "official receipt"
+      ]
+    },
+    {
+      "doc": "Medical expenses",
+      "folder": "06",
+      "country": "Both",
+      "match": [
+        "medical",
+        "dental",
+        "pharmacy",
+        "prescription",
+        "hospital",
+        "physiotherapy",
+        "vision",
+        "orthodont"
+      ]
+    },
+    {
+      "doc": "1095-A",
+      "folder": "06",
+      "country": "US",
+      "match": [
+        "1095-a",
+        "1095a",
+        "marketplace"
+      ]
+    },
+    {
+      "doc": "IRA / HSA forms",
+      "folder": "06",
+      "country": "US",
+      "match": [
+        "5498",
+        "5498-sa",
+        "1099-sa",
+        "hsa",
+        "ira contribution",
+        "roth"
+      ]
+    },
+    {
+      "doc": "RRSP contribution receipt",
+      "folder": "06",
+      "country": "CA",
+      "match": [
+        "rrsp",
+        "rrsp receipt",
+        "rrsp contribution",
+        "spousal rrsp"
+      ]
+    },
+    {
+      "doc": "FHSA contribution",
+      "folder": "06",
+      "country": "CA",
+      "match": [
+        "fhsa"
+      ]
+    },
+    {
+      "doc": "Union or professional dues",
+      "folder": "06",
+      "country": "CA",
+      "match": [
+        "union dues",
+        "professional dues",
+        "membership dues"
+      ]
+    },
+    {
+      "doc": "T2200 / home office",
+      "folder": "06",
+      "country": "CA",
+      "match": [
+        "t2200",
+        "t2200s",
+        "home office"
+      ]
+    },
+    {
+      "doc": "Disability tax credit",
+      "folder": "06",
+      "country": "CA",
+      "match": [
+        "t2201",
+        "disability tax credit"
+      ]
+    },
+    {
+      "doc": "1098-T",
+      "folder": "07",
+      "country": "US",
+      "match": [
+        "1098-t",
+        "1098t"
+      ]
+    },
+    {
+      "doc": "1098-E",
+      "folder": "07",
+      "country": "US",
+      "match": [
+        "1098-e",
+        "1098e",
+        "student loan interest"
+      ]
+    },
+    {
+      "doc": "529 / 1099-Q",
+      "folder": "07",
+      "country": "US",
+      "match": [
+        "529",
+        "1099-q",
+        "1099q"
+      ]
+    },
+    {
+      "doc": "T2202",
+      "folder": "07",
+      "country": "CA",
+      "match": [
+        "t2202",
+        "tuition slip",
+        "tuition and enrolment"
+      ]
+    },
+    {
+      "doc": "RESP statement",
+      "folder": "07",
+      "country": "CA",
+      "match": [
+        "resp"
+      ]
+    },
+    {
+      "doc": "Student loan interest",
+      "folder": "07",
+      "country": "CA",
+      "match": [
+        "nslsc",
+        "student loan"
+      ]
+    },
+    {
+      "doc": "Childcare receipts",
+      "folder": "07",
+      "country": "Both",
+      "match": [
+        "childcare",
+        "child care",
+        "daycare",
+        "day care",
+        "preschool",
+        "camp",
+        "after school",
+        "nanny"
+      ]
+    },
+    {
+      "doc": "Tuition",
+      "folder": "07",
+      "country": "Both",
+      "match": [
+        "tuition",
+        "bursar",
+        "college bill"
+      ]
+    },
+    {
+      "doc": "Gift records / Form 709",
+      "folder": "08",
+      "country": "US",
+      "match": [
+        "709",
+        "gift letter",
+        "gift record",
+        "gift"
+      ]
+    }
+  ],
+  "naming": {
+    "pattern": "{doc} - {payer} - {person}{suffix}.{ext}",
+    "_about": "Drop a part that is unknown, with its dash. {doc} is the matched document's short form (W-2, T4, 1099-INT, Charity receipts ...). {payer} comes from the attachment file name, the subject, or (with consent) the document's first page; never from the sender's email domain alone, since that may be the client's own provider. {person} is the first name the roster links to the sender's address (Other emails), or the first name in the file name; leave it out when unclear. {suffix} is empty, or ' - corrected', ' - corrected 2' ... for corrected slips, or ' - 2', ' - 3' when two different files would otherwise share a name. Never put a date, amount, SSN, SIN or account number in a file name: the organizer flags file names with other years as wrong-year documents. Unrecognised attachments go to 09 Unsorted under their original name, cleaned of SSN/SIN-like digit runs.",
+    "max_length": 120,
+    "forbidden_patterns": [
+      "\\d{3}[- ]?\\d{2}[- ]?\\d{4}",
+      "\\d{3}[- ]?\\d{3}[- ]?\\d{3}",
+      "\\d{8,}"
+    ]
+  },
+  "log_sheet": {
+    "name": "Email Intake",
+    "workbook": "Client Roster {year}.xlsx",
+    "columns": [
+      {
+        "id": "received",
+        "header": "Received",
+        "type": "date"
+      },
+      {
+        "id": "mailbox",
+        "header": "Mailbox",
+        "type": "choice",
+        "choices": [
+          "Gmail",
+          "Outlook"
+        ]
+      },
+      {
+        "id": "message_id",
+        "header": "Message ID",
+        "type": "text",
+        "note": "The connector's message id; with Attachment it identifies what was already processed"
+      },
+      {
+        "id": "from",
+        "header": "From",
+        "type": "text"
+      },
+      {
+        "id": "client_id",
+        "header": "Client ID",
+        "type": "text",
+        "note": "Blank until the preparer confirms an unknown sender"
+      },
+      {
+        "id": "subject",
+        "header": "Subject",
+        "type": "text",
+        "note": "Digit runs that look like an SSN, SIN or account number replaced with ###"
+      },
+      {
+        "id": "attachment",
+        "header": "Attachment",
+        "type": "text",
+        "note": "Original file name"
+      },
+      {
+        "id": "bytes",
+        "header": "Size (bytes)",
+        "type": "number"
+      },
+      {
+        "id": "document",
+        "header": "Document",
+        "type": "text"
+      },
+      {
+        "id": "saved_as",
+        "header": "Saved as",
+        "type": "text"
+      },
+      {
+        "id": "folder",
+        "header": "Folder",
+        "type": "text"
+      },
+      {
+        "id": "link",
+        "header": "Link",
+        "type": "text",
+        "note": "Web link of the saved file"
+      },
+      {
+        "id": "result",
+        "header": "Result",
+        "type": "choice",
+        "choices": [
+          "Saved",
+          "Corrected version",
+          "Duplicate",
+          "Skipped",
+          "Held",
+          "Unknown sender",
+          "Too large",
+          "Link only",
+          "Not a client"
+        ]
+      },
+      {
+        "id": "processed_on",
+        "header": "Processed on",
+        "type": "date"
+      },
+      {
+        "id": "notes",
+        "header": "Notes",
+        "type": "text",
+        "note": "No SSNs, SINs, account numbers or amounts"
+      }
+    ]
+  }
+}

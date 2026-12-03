@@ -42,6 +42,24 @@ I haven't received access to your Tax-{tax_year} folder yet. In Claude you can s
 
 {signature}
 
+## Documents filed in your folder
+
+For clients who email their documents (`references/email-intake.md`).
+
+**Subject:** Your {tax_year} tax documents are in one folder
+
+Hi {first_name},
+
+Thanks for sending your documents. I've saved the {doc_count} you emailed{date_range}
+into a shared Tax-{tax_year} folder, sorted by type:
+
+{folder_link}
+
+{access_sentence} Email works too, but adding documents to the folder is safer than
+email and keeps everything in one place. {duplicate_sentence}
+
+{signature}
+
 ## Ready for your review
 
 **Subject:** Your {tax_year} return is ready to review
@@ -75,5 +93,10 @@ roster has a shareable link, else empty; `{sent_on}` the date the forms were sen
 preparer collects signatures (e-signature link or "print, sign and add a photo to the
 folder"); `{and_state}` " and <state>" when a state return was filed; `{accepted_on}`
 acceptance date; `{refund_or_balance_sentence}` and `{estimates_sentence}` one plain
-sentence each, written by the preparer, or left out. Leave out any sentence whose
+sentence each, written by the preparer, or left out. `{doc_count}` "3 documents"; `{date_range}` " between Feb 21 and Mar 3", or empty;
+`{folder_link}` the shared folder's link; `{access_sentence}` "You can open it and add
+anything else there." for editor access, or "You can open it any time." for viewer
+access; `{duplicate_sentence}` "Anything you send twice is noticed, so don't worry about
+resending." or empty. Never list document names, payers or amounts in this email.
+Leave out any sentence whose
 placeholder has no value rather than sending a blank.

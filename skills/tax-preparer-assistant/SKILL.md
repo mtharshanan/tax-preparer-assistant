@@ -1,6 +1,6 @@
 ---
 name: tax-preparer-assistant
-description: Season assistant for solo and small-firm tax preparers. Keeps a client roster with each client's shared folder (Google Drive, OneDrive, local or zip), drafts invite and follow-up emails, tracks engagement letters and client consent (section 7216 in the US), reviews a client's tax organizer and documents, flags due-diligence and other concerns, writes a private workpaper, a Questions from Preparer sheet and a client TO-DO file, and keeps preparer and client task lists with deadlines. Use when a tax preparer, CPA, accountant or enrolled agent asks to set up their practice for tax season, add or invite clients, check or review a client's documents, see who's stuck or what's pending, send reminders, or track a client's return.
+description: Season assistant for solo and small-firm tax preparers. Keeps a client roster with each client's shared folder (Google Drive, OneDrive, local or zip), files documents clients send by email into that folder (Gmail or Outlook; several addresses per client, duplicates and corrected slips handled, US and Canadian slips), drafts invite and follow-up emails, tracks engagement letters and client consent (section 7216 in the US), reviews a client's tax organizer and documents, flags due-diligence and other concerns, writes a private workpaper, a Questions from Preparer sheet and a client TO-DO file, and keeps preparer and client task lists with deadlines. Use when a tax preparer, CPA, accountant or enrolled agent asks to set up their practice for tax season, add or invite clients, file or sort documents clients emailed, check or review a client's documents, see who's stuck or what's pending, send reminders, or track a client's return.
 ---
 
 # Tax Preparer Assistant
@@ -27,8 +27,9 @@ skill and uses the preparer's connected Google (Drive, Gmail, Calendar) or Micro
 3. **Names, not contents.** Match a client's documents by file and folder name. Open an
    uploaded document only when the roster says May open documents? = Yes, and then only
    to identify the form type. Reading the client's organizer is fine; it was written for
-   the preparer.
-4. **Minimum data.** Last-4 SSN only. Never store or email full SSNs, dates of birth
+   the preparer. Emailed attachments follow the same rule: sorted by attachment name and
+   subject; saving one into the client's folder is not reading it.
+4. **Minimum data.** Last-4 SSN or SIN only. Never store or email full SSNs, dates of birth
    outside the organizer, bank or brokerage numbers, passwords, or amounts copied from a
    document. No sensitive details in email bodies.
 5. **Client answers stay untouched.** In a client's organizer, write only the
@@ -49,6 +50,8 @@ Match the preparer's words to one of these. Ask only what's missing.
 | "Add the Patels" | New roster row and client folder in the Practice folder | `references/client-roster.md` |
 | "Invite the Patels" / "invite all returning clients" | Draft invite (A: organizer plugin, B: Excel organizer) with engagement letter and consent | `references/invite.md`, `templates/invite-email.md` |
 | "The Patels signed" / "folder shared, here's the link" | Update consent, folder link, stage | `references/invite.md` |
+| "File the Patels' emails" / "check email for client documents" | Find emails from all of the client's addresses, sort attachments into the client folder (make one if needed), skip duplicates, keep corrected slips, one approval per batch; then share the folder and draft the email back | `references/email-intake.md`, `structure/email-intake.json` |
+| "Add anita@work.com to the Patels" / "who sent this?" | Add an address to Other emails; assign an unknown sender to a client | `references/email-intake.md` |
 | "Check the Patels" / "review the Patels" | Crosscheck, review rules, workpaper, Questions from Preparer, TO-DO, roster update | `references/review.md` |
 | "What's pending for the Patels?" | Open client and preparer tasks with due dates, from the workpaper | `references/workpaper.md` |
 | "Nudge the Patels" / "remind the Patels Friday" | Draft the matching follow-up email; optional calendar reminder for the preparer | `templates/follow-up-emails.md` |
@@ -76,9 +79,10 @@ Waiting on, Next action, Next due, open-item counts) and saying what changed in 
 - `references/client-roster.md`: roster workbook, folder types, stages, batch commands.
 - `references/invite.md`: invites, forms coming back, sharing.
 - `references/review.md`: the review, step by step.
+- `references/email-intake.md`: filing documents clients send by email.
 - `references/workpaper.md`: the private workpaper and prior-year summary.
 - `references/file-contract.md`: the files shared with tax-intake-organizer-us.
 - `references/annual-update.md`: what to update each year.
-- `structure/`: roster, workpaper, review rules and deadline data.
+- `structure/`: roster, workpaper, review rules, deadline and email intake data.
 - `templates/`: emails, plus optional sample engagement letter and consent (the preparer
   is responsible for the forms they send).

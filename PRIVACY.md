@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **Tax Preparer Assistant** Claude plugin
-Last updated: December 2, 2026
+Last updated: December 3, 2026
 
 ## Summary
 
@@ -12,15 +12,22 @@ it. The plugin has no server, database, analytics, or tracking.
 ## What information is handled
 
 - **Roster and workpapers** (the preparer's own files): client names, contact details,
-  the last 4 digits of the primary taxpayer's SSN, folder links, stages, dates, task
+  the last 4 digits of the primary taxpayer's SSN or SIN, the client's email addresses, folder links, stages, dates, task
   lists, review findings and the preparer's notes.
 - **Client organizers**: Claude reads the organizer a client prepared for the preparer,
   and writes only a Questions from Preparer sheet and comments.
+- **Client emails** (email intake, only when the preparer runs it): Claude searches the
+  preparer's mailbox for emails with attachments from the client's addresses and reads
+  their sender, subject, date, attachment names and sizes. Attachments are saved into
+  the client's folder after the preparer approves the batch. A log in the preparer's
+  roster keeps the sender, subject (with SSN/SIN-like numbers masked), attachment name
+  and where it was saved. Nothing from an email body is copied into any file, and
+  documents are never emailed or forwarded.
 - **Client documents**: matched by file and folder names. Claude opens a document only
   when the client's signed consent covers it and the preparer has recorded that, and then
   only to identify the form type.
 
-The plugin never asks for full SSNs, bank or brokerage account numbers, or passwords, and
+The plugin never asks for full SSNs or SINs, bank or brokerage account numbers, or passwords, and
 does not copy amounts or identifiers out of client documents.
 
 ## Where it is stored

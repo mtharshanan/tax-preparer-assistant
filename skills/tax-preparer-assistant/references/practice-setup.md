@@ -14,6 +14,9 @@ Run once per preparer, and again at the start of each season.
    expects paid preparers to keep one. If not, offer a one-page outline to start from
    (section 4) and record "In progress".
 6. The date you want client documents by (default March 1).
+7. Do any clients email you their documents? If yes, email intake can file them
+   (`email-intake.md`). Ask whether to label processed emails `Tax <year>/Filed`
+   (Settings `Label filed emails`, default No).
 
 Check the needed connectors are connected (Google Drive / Gmail / Google Calendar, or
 Microsoft 365). If one is missing, say which and offer copy-and-paste for that step.
@@ -29,6 +32,8 @@ Tax Practice <year>/
     Consent.md                       from templates/consent-7216.md
   Clients/
     C001 Patel/                      one per client: workpaper, unpacked zips, notes
+  Client Folders/                    only if needed: Tax-<year> folders made for clients
+    C001 Patel/Tax-<year>/           who email documents, shared with that client only
 ```
 
 Build `Client Roster <year>.xlsx` from `structure/roster.json` (see
