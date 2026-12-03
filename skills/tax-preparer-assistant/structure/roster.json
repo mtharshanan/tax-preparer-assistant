@@ -1,5 +1,5 @@
 {
-  "_about": "Layout of 'Client Roster <year>.xlsx' in the preparer's Practice folder. Claude builds it with the built-in xlsx skill following references/client-roster.md. One row per client household. Never store full SSNs, bank or brokerage account numbers, or passwords.",
+  "_about": "Layout of 'Client Roster <year>.xlsx' in the preparer's Practice folder. Claude builds it with the built-in xlsx skill following references/client-roster.md. One row per client household. Never store full SSNs or SINs, bank or brokerage account numbers, or passwords.",
   "file_name": "Client Roster {year}.xlsx",
   "stages": [
     {"name": "Invited", "waiting_on": "Client", "next": "Consent signed", "meaning": "Invite email sent"},
@@ -22,12 +22,13 @@
         {"id": "client_id", "header": "Client ID", "type": "text", "note": "C001, C002 ... never reused"},
         {"id": "household", "header": "Household", "type": "text", "note": "e.g. Patel, Ravi & Anita"},
         {"id": "contact", "header": "Primary contact", "type": "text"},
-        {"id": "email", "header": "Email", "type": "text"},
+        {"id": "email", "header": "Email", "type": "text", "note": "Primary contact's address"},
+        {"id": "other_emails", "header": "Other emails", "type": "text", "note": "More addresses the household writes from, separated by ;, each optionally followed by the first name in parentheses: anita@work.com (Anita); ravi@gmail.com (Ravi). Used by email intake. An address belongs to one client only."},
         {"id": "phone", "header": "Phone", "type": "text"},
-        {"id": "ssn4", "header": "SSN last 4", "type": "text", "note": "Last 4 digits of the primary taxpayer only"},
+        {"id": "ssn4", "header": "SSN/SIN last 4", "type": "text", "note": "Last 4 digits of the primary taxpayer's SSN or SIN only"},
         {"id": "returning", "header": "Returning client?", "type": "choice", "choices": ["Yes", "No"]},
         {"id": "client_tool", "header": "Client organizer", "type": "choice", "choices": ["Organizer plugin", "Excel from preparer", "None yet"]},
-        {"id": "folder_type", "header": "Folder type", "type": "choice", "choices": ["Google Drive", "OneDrive", "Local folder", "Zip file", "Not shared yet"]},
+        {"id": "folder_type", "header": "Folder type", "type": "choice", "choices": ["Google Drive", "OneDrive", "Local folder", "Zip file", "Made by preparer", "Not shared yet"], "note": "Made by preparer: a Tax-<year> folder the preparer created (for example from emailed documents) under Client Folders/ and shared with the client"},
         {"id": "folder", "header": "Folder link or path", "type": "text", "note": "Shared link, or the local path where a zip was unpacked"},
         {"id": "shared_on", "header": "Folder shared on", "type": "date"},
         {"id": "engagement", "header": "Engagement letter", "type": "choice", "choices": ["Not sent", "Sent", "Signed"]},
@@ -57,6 +58,10 @@
       "about": "Formulas only. Count of clients per stage (COUNTIF on Clients!Stage), clients with Next due in the past (overdue), due in the next 14 days, waiting on client for more than 7 days since Last folder check, consent not signed, and extensions planned. Each count links to a filtered view instruction."
     },
     {
+      "name": "Email Intake",
+      "about": "Log of every client email attachment seen by email intake (references/email-intake.md). Columns in structure/email-intake.json log_sheet. Added the first time email intake runs."
+    },
+    {
       "name": "Settings",
       "rows": [
         {"id": "preparer_name", "label": "Preparer name"},
@@ -74,6 +79,7 @@
         {"id": "read_pdf_default", "label": "Read prior-year return PDFs (opt-in)", "choices": ["No", "Yes"]},
         {"id": "nudge_days", "label": "Days before a follow-up nudge", "default": 7},
         {"id": "doc_deadline", "label": "Ask clients for documents by", "default": "{year+1}-03-01"},
+        {"id": "label_filed_emails", "label": "Label emails after filing their attachments", "choices": ["No", "Yes"], "default": "No"},
         {"id": "signature", "label": "Email signature"}
       ]
     }
