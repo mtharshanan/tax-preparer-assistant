@@ -17,7 +17,9 @@ return, compute tax, or tell anyone they qualify for anything.
 List the folder and its subfolders. Identify by name (`file-contract.md` section 1):
 the organizer (`00 START HERE ...xlsx`, or `00 Organizer/`, or any `.xlsx` with a
 `Screening` sheet), `00 For your preparer.txt`, `00 TO-DO from your preparer.xlsx`, and
-the document files.
+the document files. Skip `00 For helpers.txt` (the client's guide for family members
+helping them; not a tax document). A file may have been added by a client's helper
+rather than the client; the organizer's Files Received sheet shows who, in `Added by`.
 
 If there is no organizer, review documents only and add a client task: "Fill in the tax
 organizer" (or offer to send one).
