@@ -49,6 +49,10 @@ they send; the plugin only tracks whether they were sent and signed.
   responsible for adapting them to your practice and the current rules before sending."
   Record "Samples" in Settings. No further reminders.
 
+If someone else works with the preparer (a partner, a second preparer, an assistant or
+a reviewer), say once at the end of setup: "If others work with you, say 'set up my
+team' any time." Don't ask about a team otherwise; a solo practice needs nothing more.
+
 ## 3. Add calendar dates (if a calendar is connected)
 
 From `structure/deadlines.json`, offer to add the season dates as all-day events on the
@@ -60,7 +64,8 @@ already exist with the same title and date.
 A one-page outline with headings to fill in: responsible person; where client data is
 stored (Practice folder, client folders, tax software, email); who has access; device
 security (encryption, screen lock, updates, multi-factor sign-in); how client files are
-shared (shared folders or portal, never plain email for documents); AI and cloud tools
+shared (shared folders or portal, never plain email for documents); with a team, the
+Staff list and who can open the Practice folder; AI and cloud tools
 used and what they may see; incident response steps; retention and secure deletion;
 annual review date. Say plainly that this is a starting outline, not a compliant plan by
 itself.

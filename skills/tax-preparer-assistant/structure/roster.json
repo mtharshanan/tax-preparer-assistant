@@ -1,17 +1,18 @@
 {
-  "_about": "Layout of 'Client Roster <year>.xlsx' in the preparer's Practice folder. Claude builds it with the built-in xlsx skill following references/client-roster.md. One row per client household. Never store full SSNs or SINs, bank or brokerage account numbers, or passwords.",
+  "_about": "Layout of 'Client Roster <year>.xlsx' in the preparer's Practice folder. Claude builds it with the built-in xlsx skill following references/client-roster.md. One row per client household. Never store full SSNs or SINs, bank or brokerage account numbers, or passwords. Entries marked \"team\": true are added only when the firm turns on team mode (references/team.md); a solo preparer's roster never has them.",
   "file_name": "Client Roster {year}.xlsx",
   "stages": [
     {"name": "Invited", "waiting_on": "Client", "next": "Consent signed", "meaning": "Invite email sent"},
     {"name": "Consent signed", "waiting_on": "Client", "next": "Collecting docs", "meaning": "Engagement letter and consent signed; folder shared or organizer sent"},
     {"name": "Collecting docs", "waiting_on": "Client", "next": "Ready to prep", "meaning": "Client is filling in the organizer and adding documents"},
     {"name": "Ready to prep", "waiting_on": "Preparer", "next": "In prep", "meaning": "Review found nothing blocking; all needed documents received"},
-    {"name": "In prep", "waiting_on": "Preparer", "next": "Client review", "meaning": "Return being prepared in the preparer's tax software"},
+    {"name": "In prep", "waiting_on": "Preparer", "next": "Client review", "meaning": "Return being prepared in the preparer's tax software; with second-person review on, goes to In review first", "next_with_review": "In review"},
     {"name": "Waiting on client", "waiting_on": "Client", "next": "In prep", "meaning": "Questions or documents requested during review or prep; returns to In prep when answered"},
+    {"name": "In review", "team": true, "waiting_on": "Reviewer", "next": "Client review", "back": "In prep", "meaning": "Only with second-person review on: prepared return waiting for a reviewer's approval; back to In prep when changes are requested"},
     {"name": "Client review", "waiting_on": "Client", "next": "8879 signed", "meaning": "Draft return sent to the client through the shared folder"},
-    {"name": "8879 signed", "waiting_on": "Preparer", "next": "E-filed", "meaning": "Signed Form 8879 (and state equivalent) received"},
-    {"name": "E-filed", "waiting_on": "IRS", "next": "Accepted", "meaning": "Return transmitted"},
-    {"name": "Accepted", "waiting_on": "None", "next": "Post-filing", "meaning": "IRS and state acknowledged acceptance"},
+    {"name": "8879 signed", "waiting_on": "Preparer", "next": "E-filed", "meaning": "Signed e-file authorization received: Form 8879 (and state equivalent) in the US, T183 (and TP-1000 for Quebec) in Canada"},
+    {"name": "E-filed", "waiting_on": "IRS", "next": "Accepted", "meaning": "Return transmitted (IRS and state, or CRA and province)", "waiting_on_canada": "CRA"},
+    {"name": "Accepted", "waiting_on": "None", "next": "Post-filing", "meaning": "Tax agencies acknowledged acceptance"},
     {"name": "Post-filing", "waiting_on": "None", "next": "", "meaning": "Refund, balance due, next year's estimates and any IRS notices"}
   ],
   "sheets": [
@@ -33,12 +34,12 @@
         {"id": "shared_on", "header": "Folder shared on", "type": "date"},
         {"id": "engagement", "header": "Engagement letter", "type": "choice", "choices": ["Not sent", "Sent", "Signed"]},
         {"id": "engagement_date", "header": "Engagement date", "type": "date"},
-        {"id": "consent", "header": "Consent (7216)", "type": "choice", "choices": ["Not sent", "Sent", "Signed", "Declined"]},
+        {"id": "consent", "header": "Consent (7216)", "type": "choice", "choices": ["Not sent", "Sent", "Signed", "Declined"], "note": "US: section 7216 consent. Canada: the firm's privacy consent and T183 authorization as the preparer uses them."},
         {"id": "consent_date", "header": "Consent date", "type": "date"},
         {"id": "consent_expires", "header": "Consent expires", "type": "date", "note": "Default one year after signing unless the form says otherwise"},
         {"id": "read_documents", "header": "May open documents?", "type": "choice", "choices": ["No", "Yes"], "note": "Yes only when the signed consent covers it and the client agreed. Default No."},
         {"id": "stage", "header": "Stage", "type": "stage"},
-        {"id": "waiting_on", "header": "Waiting on", "type": "choice", "choices": ["Client", "Preparer", "IRS", "None"]},
+        {"id": "waiting_on", "header": "Waiting on", "type": "choice", "choices": ["Client", "Preparer", "IRS", "CRA", "None"], "note": "IRS or CRA while a filed return awaits acceptance. Team mode adds Reviewer.", "team_choices": ["Reviewer"]},
         {"id": "next_action", "header": "Next action", "type": "text"},
         {"id": "next_due", "header": "Next due", "type": "date"},
         {"id": "last_check", "header": "Last folder check", "type": "date"},
@@ -50,16 +51,49 @@
         {"id": "fee_quote", "header": "Fee quote", "type": "currency"},
         {"id": "invoice", "header": "Invoice", "type": "choice", "choices": ["Not sent", "Sent", "Paid"]},
         {"id": "workpaper", "header": "Workpaper", "type": "text", "note": "Path or link to the client's workpaper"},
-        {"id": "notes", "header": "Notes", "type": "text", "note": "No SSNs, account numbers or amounts from documents"}
+        {"id": "notes", "header": "Notes", "type": "text", "note": "No SSNs, account numbers or amounts from documents"},
+        {"id": "assigned_to", "header": "Assigned to", "type": "staff", "team": true, "note": "Initials from the Staff sheet; blank = Unassigned"},
+        {"id": "review_needed", "header": "Review needed?", "type": "choice", "choices": ["Yes", "No"], "team": true, "note": "Used when Settings Second-person review = Per client"},
+        {"id": "reviewer", "header": "Reviewer", "type": "staff", "team": true, "note": "Initials; never the same person as Prepared by"},
+        {"id": "review_status", "header": "Review status", "type": "choice", "choices": ["Not started", "Ready for review", "Changes requested", "Approved"], "team": true},
+        {"id": "prepared_by", "header": "Prepared by", "type": "staff", "team": true},
+        {"id": "reviewed_by", "header": "Reviewed by", "type": "staff", "team": true},
+        {"id": "reviewed_on", "header": "Reviewed on", "type": "date", "team": true}
       ]
     },
     {
       "name": "Dashboard",
-      "about": "Formulas only. Count of clients per stage (COUNTIF on Clients!Stage), clients with Next due in the past (overdue), due in the next 14 days, waiting on client for more than 7 days since Last folder check, consent not signed, and extensions planned. Each count links to a filtered view instruction."
+      "about": "Formulas only. Count of clients per stage (COUNTIF on Clients!Stage), clients with Next due in the past (overdue), due in the next 14 days, waiting on client for more than 7 days since Last folder check, consent not signed, and extensions planned. Each count links to a filtered view instruction.",
+      "team_about": "Team mode adds a block with one row per active Staff member: open clients (COUNTIFS on Assigned to, Stage not Post-filing), overdue, waiting on client, in review as reviewer, plus an Unassigned count."
     },
     {
       "name": "Email Intake",
       "about": "Log of every client email attachment seen by email intake (references/email-intake.md). Columns in structure/email-intake.json log_sheet. Added the first time email intake runs."
+    },
+    {
+      "name": "Staff",
+      "team": true,
+      "about": "One row per person in the firm. Initials are what other sheets use; never reuse initials. Never delete a row: set Active = No.",
+      "columns": [
+        {"id": "name", "header": "Name", "type": "text"},
+        {"id": "initials", "header": "Initials", "type": "text"},
+        {"id": "email", "header": "Work email", "type": "text", "note": "Used to recognise who is working and to share the Practice folder"},
+        {"id": "role", "header": "Role", "type": "choice", "choices": ["Owner", "Preparer", "Reviewer", "Assistant"]},
+        {"id": "active", "header": "Active", "type": "choice", "choices": ["Yes", "No"]},
+        {"id": "added_on", "header": "Added on", "type": "date"}
+      ]
+    },
+    {
+      "name": "Change Log",
+      "team": true,
+      "about": "One row per write Claude makes for a team member (references/team.md section 6). No SSNs, SINs, account numbers, amounts or document content.",
+      "columns": [
+        {"id": "when", "header": "Date and time", "type": "datetime"},
+        {"id": "who", "header": "Who", "type": "staff"},
+        {"id": "client_id", "header": "Client ID", "type": "text"},
+        {"id": "file", "header": "File", "type": "choice", "choices": ["Roster", "Workpaper", "Organizer", "TO-DO", "Client folder", "Practice folder"]},
+        {"id": "what", "header": "What changed", "type": "text"}
+      ]
     },
     {
       "name": "Settings",
@@ -80,7 +114,11 @@
         {"id": "nudge_days", "label": "Days before a follow-up nudge", "default": 7},
         {"id": "doc_deadline", "label": "Ask clients for documents by", "default": "{year+1}-03-01"},
         {"id": "label_filed_emails", "label": "Label emails after filing their attachments", "choices": ["No", "Yes"], "default": "No"},
-        {"id": "signature", "label": "Email signature"}
+        {"id": "signature", "label": "Email signature"},
+        {"id": "team_mode", "label": "Team mode", "choices": ["Off", "On"], "default": "Off"},
+        {"id": "share_with", "label": "Address clients share their folders with", "team": true, "note": "A firm address every preparer can use; blank = the assigned preparer's email"},
+        {"id": "review_mode", "label": "Second-person review", "team": true, "choices": ["No", "Yes", "Per client"], "default": "No"},
+        {"id": "review_days", "label": "Business days for a review", "team": true, "default": 2}
       ]
     }
   ]

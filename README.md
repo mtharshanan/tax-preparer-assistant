@@ -6,7 +6,8 @@ each client still owes you, and what you still need to do.
 
 The workflow (roster, invites, consent, document review, TO-DO files, follow-ups) is not
 tied to one country. The review rules, due-diligence checks, sample consent and deadlines
-included today are for US federal and state returns.
+included today are for US federal and state returns; email intake and the team features
+also cover Canadian practices.
 
 > **Preview.** Built for the 2026 tax year (returns filed in 2027). Values marked
 > `verify` in `structure/` should be confirmed before relying on them. The plugin is a tool the
@@ -45,6 +46,13 @@ included today are for US federal and state returns.
   plus a private **workpaper** per client for your notes and task lists.
 - **Follow-ups**: nudge, consent reminder, ready-for-review and accepted emails, all as
   drafts you approve.
+- **Teams (optional)** for small firms: a staff list, an "Assigned to" column, "show my
+  clients", a change log of who changed what, and an optional second-person review
+  before a return goes to the client or is filed. Clients share their folder with one
+  firm address and deal with one firm. A solo preparer sees none of this.
+- **Safe saves**: before saving the roster, a workpaper, or a client's organizer or
+  To-Do file, Claude checks whether someone else (a colleague, the client or a client's
+  helper) saved it first, and adds its change to the newer copy instead of overwriting it.
 
 It does not prepare or e-file returns, compute tax, or contact clients on its own.
 
@@ -60,6 +68,24 @@ in the client's `Tax-<year>` folder, defined in
 folder with you. The invite emails in `templates/` already say this; if you write your
 own, include that phrase. Ask for editor access so you can leave the client a To-Do
 list, which their organizer reads back to them on every folder check.
+
+## Working as a team
+
+Say **"set up my team"** and list who works with you (name, initials, work email, and
+role: Owner, Preparer, Reviewer or Assistant). Claude adds a Staff sheet and team
+columns to your roster, shares the Practice folder with them after you confirm, and asks
+for one firm address for clients to share their folders with (for example
+`tax@yourfirm.com`), so a client's folder reaches whoever is assigned. Then:
+
+- "Assign the Patels to Priya", "show my clients", "unassigned clients",
+  "what changed today?"
+- With review on: "send the Patels to review" (runs a ready-for-review check),
+  "review notes for the Patels: ...", "send the Patels back", "approve the Patels".
+  The person who prepared a return can't approve it, and Claude won't move a return to
+  client review or e-filed until it's approved.
+
+Works the same for US and Canadian firms (the e-file gate is Form 8879 in the US and
+T183 in Canada). See [`team.md`](skills/tax-preparer-assistant/references/team.md).
 
 ## Install
 

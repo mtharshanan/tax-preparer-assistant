@@ -1,6 +1,6 @@
 ---
 name: tax-preparer-assistant
-description: Season assistant for solo and small-firm tax preparers. Keeps a client roster with each client's shared folder (Google Drive, OneDrive, local or zip), files documents clients send by email into that folder (Gmail or Outlook; several addresses per client, duplicates and corrected slips handled, US and Canadian slips), drafts invite and follow-up emails, tracks engagement letters and client consent (section 7216 in the US), reviews a client's tax organizer and documents, flags due-diligence and other concerns, writes a private workpaper, a Questions from Preparer sheet and a client TO-DO file, and keeps preparer and client task lists with deadlines. Use when a tax preparer, CPA, accountant or enrolled agent asks to set up their practice for tax season, add or invite clients, file or sort documents clients emailed, check or review a client's documents, see who's stuck or what's pending, send reminders, or track a client's return.
+description: Season assistant for solo and small-firm tax preparers. Keeps a client roster with each client's shared folder (Google Drive, OneDrive, local or zip), files documents clients email into that folder (Gmail or Outlook; US and Canadian slips), drafts invite and follow-up emails, tracks engagement letters and consent, reviews a client's organizer and documents, flags due-diligence and other concerns, writes a private workpaper, a Questions from Preparer sheet and a client TO-DO file, and keeps task lists with deadlines. Firms can add a staff list, client assignment, a change log and second-person review. Use when a tax preparer, CPA, accountant or enrolled agent asks to set up their practice or team, add, invite or assign clients, file documents clients emailed, check or review a client, see who's stuck, what's pending or their own clients, send reminders, send a return for review, or track a client's return.
 ---
 
 # Tax Preparer Assistant
@@ -38,7 +38,13 @@ skill and uses the preparer's connected Google (Drive, Gmail, Calendar) or Micro
 6. **Opportunities, not advice.** Phrase tips as things to check with the evidence
    needed. Values marked `verify` are labeled so in the workpaper.
 7. **Hard gates.** No Collecting docs before consent; never mark a return E-filed before
-   the signed Form 8879 is logged.
+   the signed e-file authorization is logged (Form 8879 in the US, T183 in Canada). With
+   second-person review on, no Client review or E-filed before a different person
+   approves (`references/team.md`).
+8. **Never save over a newer copy.** Before writing the roster, a workpaper, a client's
+   organizer or TO-DO file, check whether someone saved it since it was opened, and if
+   so redo the change on the newer copy (`references/team.md`, section 5). This applies
+   to solo preparers too, since clients and their helpers share the organizer.
 
 ## Commands
 
@@ -59,9 +65,15 @@ Match the preparer's words to one of these. Ask only what's missing.
 | "Check all clients" | Folder crosscheck for everyone collecting documents, one line each | `references/client-roster.md` |
 | "Move the Patels to In prep" / "8879 signed" / "e-filed" / "accepted" | Stage change, respecting the gates | `references/client-roster.md` |
 | "Extension for the Patels" | Extension = Planned or Filed, adjust Next due | `structure/deadlines.json` |
+| "Set up my team" / "add Priya to the team" / "Priya has left" | Staff list, team columns, firm share address, review setting, share the Practice folder | `references/team.md` |
+| "Assign the Patels to Priya" / "move Priya's clients to Sam" | Assigned to (and Reviewer), folder access check | `references/team.md` |
+| "Show my clients" / "unassigned clients" / "team dashboard" / "what changed today?" | Filtered roster views and the Change Log | `references/team.md` |
+| "Send the Patels to review" / "approve the Patels" / "send the Patels back" | Ready-for-review check, Firm Review notes, sign-off | `references/team.md` |
 
 Every command that touches a client ends by updating that client's roster row (Stage,
-Waiting on, Next action, Next due, open-item counts) and saying what changed in one line.
+Waiting on, Next action, Next due, open-item counts) and saying what changed in one line. In team mode it also adds a Change Log row
+(`references/team.md`). A solo preparer never sees team questions, columns or sheets
+unless they ask for a team.
 
 ## If something's missing
 
@@ -81,6 +93,7 @@ Waiting on, Next action, Next due, open-item counts) and saying what changed in 
 - `references/review.md`: the review, step by step.
 - `references/email-intake.md`: filing documents clients send by email.
 - `references/workpaper.md`: the private workpaper and prior-year summary.
+- `references/team.md`: several people in one firm, safe saves, change log, review.
 - `references/file-contract.md`: the files shared with tax-intake-organizer-us.
 - `references/annual-update.md`: what to update each year.
 - `structure/`: roster, workpaper, review rules, deadline and email intake data.

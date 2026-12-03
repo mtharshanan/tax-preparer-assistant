@@ -5,8 +5,8 @@
 ## Building it
 
 - **Clients** sheet: one column per `columns` entry, header row bold, frozen at C2,
-  filter on. `choice` columns get data validation lists; `stage` gets the 11 stage names
-  from `stages`; `date` columns a date format; `currency` a currency format. Yellow
+  filter on. `choice` columns get data validation lists; `stage` gets the stage names
+  from `stages` (11; In review is added only in team mode); `date` columns a date format; `currency` a currency format. Yellow
   input style as in the organizer (yellow fill, blue text) on every column except
   Client ID.
 - **Dashboard** sheet: formulas only.
@@ -17,6 +17,13 @@
     `nudge_days` old.
 - **Settings** sheet: label in column A, value in column B, each value named
   `S_<id>` so other formulas can use it.
+- Entries marked `"team": true` in `roster.json` (Staff and Change Log sheets, the team
+  columns, In review, team Settings rows, the Dashboard team block) are left out unless
+  the firm has turned on team mode (`team.md`).
+
+**Saving.** Read the roster, change only the rows and cells the command touches, and
+check for a newer copy before saving (`team.md`, section 5). Never write back a whole
+roster from an earlier read.
 
 ## Adding a client
 
@@ -25,7 +32,8 @@ from (spouse, work account; see `email-intake.md`), last-4 SSN or SIN (optional)
 returning client, and how they will share (Drive / OneDrive / local / zip / email /
 not yet). For clients who will email documents, set Folder type to Not shared yet; email
 intake makes the folder when the first documents arrive. Give the next free
-Client ID. Set Stage to blank until the invite is drafted, then Invited. Create
+Client ID. In team mode, also ask who it's assigned to (default: the person adding
+it). Set Stage to blank until the invite is drafted, then Invited. Create
 `Clients/<Client ID> <Household>/` in the Practice folder.
 
 Never store a full SSN or SIN, date of birth, bank or brokerage numbers, or anything copied out
@@ -50,15 +58,20 @@ Store the link exactly as given. When a link stops working, say so and draft the
 
 Every command that changes a client updates Stage, Waiting on, Next action, Next due and
 the open-item counts in the same edit. Stage moves only forward along `next`, except
-In prep ↔ Waiting on client. Two hard gates:
+In prep ↔ Waiting on client and, with second-person review, In prep ↔ In review
+(In prep's next is then In review). Hard gates:
 
 - **Collecting docs** needs Consent = Signed (or the preparer confirms it is on file
   elsewhere).
-- **E-filed** needs Stage 8879 signed first. Claude never marks a return e-filed
-  without it.
+- **E-filed** needs Stage 8879 signed first (the signed Form 8879 in the US, T183 in
+  Canada). Claude never marks a return e-filed without it.
+- **With second-person review** (`team.md`, section 7): Client review and E-filed need
+  Review status = Approved by someone other than Prepared by.
 
 ## "Who's stuck?" and "Check all clients"
 
+- In team mode, each line also shows the assignee's initials, and "my" versions
+  ("check my clients") cover only clients Assigned to the person working (`team.md`).
 - "Who's stuck?": read the Dashboard and list, oldest first, clients overdue or waiting
   more than `nudge_days`, with one suggested action each.
 - "Check all clients": run the folder crosscheck (`review.md`, steps 1 to 3 only) for

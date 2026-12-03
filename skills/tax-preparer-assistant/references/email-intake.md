@@ -174,7 +174,9 @@ picks up where this one stopped.
 `Label filed emails`), add the label `Tax <year>/Filed` (Gmail) or category (Outlook)
 to processed messages. The log, not the label, decides what was processed.
 
-**Update the roster:** Last folder check stays as is; set Next action to "Review new
+**Update the roster** (check for a newer copy first, `team.md` section 5; in team mode
+add one Change Log row per client, such as "Filed 3 emailed documents"): Last folder
+check stays as is; set Next action to "Review new
 documents" when anything was saved, and Stage to Collecting docs if it was Consent
 signed. Then offer "check the Patels" (`review.md`), which now finds the files in the
 folder like any other.
@@ -196,11 +198,17 @@ For a folder the preparer made:
 For a folder the client shared, offer the same email without step 1 only if the preparer
 wants the client told; otherwise the regular nudge after review covers it.
 
+In team mode, share with the client's addresses as above; colleagues reach the folder
+through the Practice folder, since `Client Folders/` sits inside it.
+
 ## Running it for everyone
 
 "Check email for all clients" / "file emailed documents": run steps 2 to 4 for every
 client in Consent signed, Collecting docs or Waiting on client, plus one unknown-sender
-search, then one combined approval. Report one line per client afterwards ("Patel: 5
+search, then one combined approval. In team mode, each person searches their own
+mailbox (or the firm mailbox if that is the one connected). "Check my clients' email"
+covers only clients Assigned to them, plus unknown senders; the log's Message ID keeps
+two colleagues from filing the same attachment twice. Report one line per client afterwards ("Patel: 5
 saved, 1 duplicate, 1 waiting on you").
 
 ## Privacy

@@ -29,7 +29,7 @@ plugin that builds a personal checklist and organizer for you, so nothing gets m
 - In Claude, open the plugin directory and add **tax-intake-organizer-us**
   (https://github.com/mtharshanan/tax-intake-organizer-US).
 - Say: "Build my {tax_year} tax organizer and set up a Tax-{tax_year} folder in
-  {storage_hint}. My preparer is {preparer_name}, {preparer_email}."
+  {storage_hint}. My preparer is {preparer_name}, {share_email}."
 - Claude asks a few questions, builds the organizer, and creates the folder.
 
 **3. Add your documents as they arrive**
@@ -38,7 +38,7 @@ plugin that builds a personal checklist and organizer for you, so nothing gets m
 
 **4. When you're done, type: share with my preparer**
 - Claude writes me a one-page summary of what's in and what's missing, and helps you
-  share the Tax-{tax_year} folder with me ({preparer_email}). Editor access lets me
+  share the Tax-{tax_year} folder with me ({share_email}). Editor access lets me
   leave a To-Do list for you, which Claude shows you whenever you check your folder.
 
 Please try to have everything in by {docs_by}. If you'd rather not use Claude, reply and
@@ -75,6 +75,10 @@ Thank you,
 
 ---
 
+`{share_email}`: the Settings address clients share their folders with, if set (a firm
+in team mode), otherwise the reply-to email. `{preparer_name}`: the preparer's name, or
+in team mode the firm name, so the client deals with one firm whoever works on the
+return.
 `{storage_hint}`: "Google Drive" or "OneDrive" if the preparer knows, otherwise
 "Google Drive, OneDrive, or a folder on your computer".
 `{return_method}`: the preparer's secure upload, a shared folder link, or "as a zip file
