@@ -1,7 +1,7 @@
 {
   "name": "tax-preparer-assistant",
-  "description": "A season assistant for solo and small-firm tax preparers: keeps a client roster with each client's shared folder, files documents clients send by email (Gmail or Outlook) into the client's folder, drafts invite and follow-up emails, tracks engagement letters and client consent, reviews each client's organizer and documents, writes a private workpaper plus a client TO-DO file, and keeps preparer and client task lists with deadlines. Works with clients who use the free tax-intake-organizer-us plugin or a plain Excel organizer. The workflow is not tied to one country; the review rules and deadlines included today are for US federal and state returns.",
-  "version": "0.3.1",
+  "description": "A season assistant for solo and small-firm tax preparers: keeps a client roster with each client's shared folder, files documents clients send by email (Gmail or Outlook) into the client's folder, drafts invite and follow-up emails, tracks engagement letters and client consent, reviews each client's organizer and documents, writes a private workpaper plus a client TO-DO file, and keeps preparer and client task lists with deadlines. Small firms can add a staff list, client assignment, a change log and an optional second-person review; a solo preparer needs no extra setup. Works with clients who use the free tax-intake-organizer-us plugin or a plain Excel organizer. The workflow is not tied to one country; the review rules and deadlines included today are for US federal and state returns.",
+  "version": "0.4.0",
   "author": {
     "name": "mtharshanan",
     "url": "https://github.com/mtharshanan"

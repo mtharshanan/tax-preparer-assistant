@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **Tax Preparer Assistant** Claude plugin
-Last updated: December 3, 2026
+Last updated: December 3, 2026 (team features added)
 
 ## Summary
 
@@ -14,6 +14,11 @@ it. The plugin has no server, database, analytics, or tracking.
 - **Roster and workpapers** (the preparer's own files): client names, contact details,
   the last 4 digits of the primary taxpayer's SSN or SIN, the client's email addresses, folder links, stages, dates, task
   lists, review findings and the preparer's notes.
+- **Team details** (only when a firm turns on team mode): each staff member's name,
+  initials, work email and role on the roster's Staff sheet, and a Change Log of what
+  Claude changed, when and for whom (one plain line per change, never SSNs, SINs,
+  account numbers, amounts or document content). The Practice folder is shared only
+  with the staff the preparer confirms.
 - **Client organizers**: Claude reads the organizer a client prepared for the preparer,
   and writes only a Questions from Preparer sheet and comments.
 - **Client emails** (email intake, only when the preparer runs it): Claude searches the

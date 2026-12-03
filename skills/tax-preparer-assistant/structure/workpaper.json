@@ -1,10 +1,11 @@
 {
-  "_about": "Layout of a client's private workpaper, 'Workpaper <year> - <Client ID> <Household>.xlsx', kept in the Practice folder under Clients/<Client ID> <Household>/. Preparer only; never put it in the client's folder. Built with the xlsx skill following references/workpaper.md.",
+  "_about": "Layout of a client's private workpaper, 'Workpaper <year> - <Client ID> <Household>.xlsx', kept in the Practice folder under Clients/<Client ID> <Household>/. Preparer only; never put it in the client's folder. Built with the xlsx skill following references/workpaper.md. Entries marked \"team\" are added only in team mode with second-person review (references/team.md).",
   "file_name": "Workpaper {year} - {client_id} {household}.xlsx",
   "sheets": [
     {
       "name": "Summary",
-      "rows": ["Client ID", "Household", "Tax year", "Filing status (from organizer)", "Home state and other states", "Stage", "Consent signed / expires", "May open documents?", "Folder link or path", "Organizer file", "Last review", "Docs received", "Open flags", "Open client items", "Open preparer items", "Due dates (from Deadlines in structure/deadlines.json)"]
+      "rows": ["Client ID", "Household", "Tax year", "Filing status (from organizer)", "Home state and other states", "Stage", "Consent signed / expires", "May open documents?", "Folder link or path", "Organizer file", "Last review", "Docs received", "Open flags", "Open client items", "Open preparer items", "Due dates (from Deadlines in structure/deadlines.json)"],
+      "team_rows": ["Assigned to", "Prepared by", "Reviewer", "Review status", "Reviewed by / on"]
     },
     {
       "name": "Documents",
@@ -27,6 +28,12 @@
         {"name": "Last year's payers", "columns": ["Form (W-2, 1099-INT, 1099-DIV, 1099-B, 1099-R, 1099-NEC, K-1, SSA-1099, 1098 ...)", "Payer", "Seen this year? (formula from Documents)"]},
         {"name": "Carryforwards", "columns": ["Item (capital loss, passive loss, charity, NOL, residential energy credit, AMT credit, other)", "Amount into this year", "Shown in organizer? (Yes / No)"]}
       ]
+    },
+    {
+      "name": "Firm Review",
+      "team": true,
+      "about": "Reviewer's notes on the prepared return and the preparer's answers (references/team.md section 7). Added the first time the client is sent to review. No SSNs, SINs or account numbers; amounts only as the reviewer types them from the tax software.",
+      "columns": ["#", "Area", "Reviewer note", "Raised by", "Raised on", "Preparer response", "Status (Open / Fixed / Accepted as is)", "Closed on"]
     },
     {
       "name": "Preparer Tasks",

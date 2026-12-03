@@ -37,7 +37,7 @@ A quick reminder to sign and return the engagement letter and consent form I sen
 Hi {first_name},
 
 I haven't received access to your Tax-{tax_year} folder yet. In Claude you can say
-"share with my preparer", or share it with {preparer_email} directly from
+"share with my preparer", or share it with {share_email} directly from
 {storage_hint}. If sharing is a hassle, I can send you an Excel organizer instead.
 
 {signature}
@@ -86,7 +86,8 @@ Good news: the IRS{and_state} accepted your {tax_year} return on {accepted_on}.
 
 ---
 
-Placeholders: `{n}` open To-Do rows; `{is_are}` "is" or "are" to match; `{earliest_due}`
+Placeholders: `{share_email}` as in `invite-email.md` (the firm's share address in team
+mode, else the reply-to email); `{n}` open To-Do rows; `{is_are}` "is" or "are" to match; `{earliest_due}`
 the earliest Due among them; `{folder_link_sentence}` " (link: <folder link>)" when the
 roster has a shareable link, else empty; `{sent_on}` the date the forms were sent;
 `{review_location}` the subfolder holding the draft; `{signing_instructions}` how the
