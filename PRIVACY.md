@@ -37,7 +37,8 @@ does not copy amounts or identifiers out of client documents.
 
 ## Where it is stored
 
-In the preparer's Practice folder (Google Drive, OneDrive or local) and in each client's
+In the preparer's Practice folder (Google Drive, OneDrive, Dropbox, Box, iCloud
+Drive or local) and in each client's
 own Tax folder. Files stay in those services under their own terms.
 
 ## Connectors

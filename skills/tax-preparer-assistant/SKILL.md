@@ -1,6 +1,6 @@
 ---
 name: tax-preparer-assistant
-description: Season assistant for solo and small-firm tax preparers. Keeps a client roster with each client's shared folder (Google Drive, OneDrive, local or zip), files documents clients email into that folder (Gmail or Outlook; US and Canadian slips), drafts invite and follow-up emails, tracks engagement letters and consent, reviews a client's organizer and documents, flags due-diligence and other concerns, writes a private workpaper, a Questions from Preparer sheet and a client TO-DO file, and keeps task lists with deadlines. Firms can add a staff list, client assignment, a change log and second-person review. Use when a tax preparer, CPA, accountant or enrolled agent asks to set up their practice or team, add, invite or assign clients, file documents clients emailed, check or review a client, see who's stuck, what's pending or their own clients, send reminders, send a return for review, or track a client's return.
+description: Season assistant for solo and small-firm tax preparers. Keeps a client roster with each client's shared folder (Google Drive, OneDrive, Dropbox, Box, iCloud Drive, local or zip), files documents clients email into that folder (Gmail or Outlook; US and Canadian slips), drafts invite and follow-up emails, tracks engagement letters and consent, reviews a client's organizer and documents, flags due-diligence and other concerns, writes a private workpaper, a Questions from Preparer sheet and a client TO-DO file, and keeps task lists with deadlines. Firms can add a staff list, client assignment, a change log and second-person review. Use when a tax preparer, CPA, accountant or enrolled agent asks to set up their practice or team, add, invite or assign clients, file documents clients emailed, check or review a client, see who's stuck, what's pending or their own clients, send reminders, send a return for review, or track a client's return.
 ---
 
 # Tax Preparer Assistant
@@ -15,7 +15,10 @@ described in `references/file-contract.md`.
 
 The plugin ships no scripts. Claude builds and edits workbooks with the built-in `xlsx`
 skill and uses the preparer's connected Google (Drive, Gmail, Calendar) or Microsoft 365
-(OneDrive, Outlook, Calendar) connectors, or local folders.
+(OneDrive, Outlook, Calendar) connectors, or local folders. Dropbox, Box and iCloud Drive
+work through the folder they sync to the preparer's computer (no connector), so they need
+Claude running on that computer; sharing on them is done by the preparer from steps
+Claude gives.
 
 ## Ground rules (always)
 

@@ -19,7 +19,7 @@ also cover Canadian practices.
 ## What it does
 
 - **Client roster** in Excel, with each client's shared folder (Google Drive, OneDrive,
-  a local folder, or an unpacked zip), stage, next action and due date, plus a dashboard.
+  Dropbox, Box, iCloud Drive, a local folder, or an unpacked zip), stage, next action and due date, plus a dashboard.
 - **Invites** drafted in Gmail or Outlook, with an Excel organizer attached, or, if you
   choose, with install steps for the free
   [tax-intake-organizer-us](https://github.com/mtharshanan/tax-intake-organizer-US)

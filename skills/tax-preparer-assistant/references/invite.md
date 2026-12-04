@@ -36,5 +36,7 @@ May open documents? from the consent's checkbox, Stage = Collecting docs.
 ## Sharing
 
 The client shares their Tax-<year> folder from their side (the organizer's "share with
-my preparer" step, or from Drive/OneDrive). When the preparer says it arrived, record
-the link, Folder shared on, and run a first crosscheck.
+my preparer" step, or from Drive, OneDrive, Dropbox, Box or iCloud Drive). When the
+preparer says it arrived, record the link, Folder shared on, and run a first crosscheck.
+For Dropbox, Box or iCloud Drive, remind the preparer to accept the share first so it
+syncs to their computer.

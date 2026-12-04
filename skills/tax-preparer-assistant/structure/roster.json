@@ -29,7 +29,7 @@
         {"id": "ssn4", "header": "SSN/SIN last 4", "type": "text", "note": "Last 4 digits of the primary taxpayer's SSN or SIN only"},
         {"id": "returning", "header": "Returning client?", "type": "choice", "choices": ["Yes", "No"]},
         {"id": "client_tool", "header": "Client organizer", "type": "choice", "choices": ["Organizer plugin", "Excel from preparer", "None yet"]},
-        {"id": "folder_type", "header": "Folder type", "type": "choice", "choices": ["Google Drive", "OneDrive", "Local folder", "Zip file", "Made by preparer", "Not shared yet"], "note": "Made by preparer: a Tax-<year> folder the preparer created (for example from emailed documents) under Client Folders/ and shared with the client"},
+        {"id": "folder_type", "header": "Folder type", "type": "choice", "choices": ["Google Drive", "OneDrive", "Dropbox", "Box", "iCloud Drive", "Local folder", "Zip file", "Made by preparer", "Not shared yet"], "note": "Made by preparer: a Tax-<year> folder the preparer created (for example from emailed documents) under Client Folders/ and shared with the client"},
         {"id": "folder", "header": "Folder link or path", "type": "text", "note": "Shared link, or the local path where a zip was unpacked"},
         {"id": "shared_on", "header": "Folder shared on", "type": "date"},
         {"id": "engagement", "header": "Engagement letter", "type": "choice", "choices": ["Not sent", "Sent", "Signed"]},

@@ -164,7 +164,8 @@ type to `Made by preparer`, Folder link, and leave Folder shared on blank until 
   `disableConversionToGoogleType: true`, and the subfolder as parent. Check first that no
   file of that name exists; never overwrite.
 - OneDrive: `sharepoint_upload_file` with `conflictBehavior: fail` into the subfolder.
-- Local folder: write the file; never overwrite.
+- Local folder (also a Dropbox, Box or iCloud Drive synced folder): write the file;
+  never overwrite.
 
 Write a log row for every attachment in the batch, saved or not, with Processed on =
 today. Stop and report if a connector fails; rows already written stay, so the next run
@@ -190,6 +191,11 @@ For a folder the preparer made:
    client can add documents and fill the organizer) or viewer. List the addresses and
    wait for a yes; sharing reaches outside the practice. Then share the `Tax-<year>`
    folder only, never `Client Folders/` or `C001 Patel/`. Set Folder shared on.
+   Dropbox, Box or iCloud Drive: nothing is shared from here, so give the steps and set
+   Folder shared on when the preparer says it's done. Dropbox: right-click `Tax-<year>` >
+   Share > email > "Can edit" > Share. Box: right-click > Share (or box.com > Share >
+   Invite) > email > Editor > Send. iCloud Drive (Mac): right-click > Share > Collaborate,
+   "Only invited people", "Can make changes"; the client needs an Apple Account.
 2. **Draft** the "Documents filed in your folder" email from
    `templates/follow-up-emails.md`, to the addresses chosen above, and save it as a
    draft. The email names how many documents were filed and the folder link, never
