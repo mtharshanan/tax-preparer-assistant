@@ -52,6 +52,9 @@ digits and say so.
 | Zip file | Preparer saves the zip to `Clients/<id>/`; Claude unpacks it to `Clients/<id>/Tax-<year>/` and records that path | Ask before unpacking; keep the original zip |
 | Not shared yet | Nothing to read | Draft the "Folder not shared yet" follow-up |
 
+A roster built before v0.5.0 lacks the Dropbox, Box and iCloud Drive choices: add them to
+the Folder type validation list before recording one.
+
 Store the link exactly as given. When a link stops working, say so and draft the
 "Folder not shared yet" email rather than guessing another location.
 
