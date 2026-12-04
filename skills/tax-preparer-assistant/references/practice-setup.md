@@ -7,7 +7,12 @@ Run once per preparer, and again at the start of each season.
 1. Your name, firm name, credentials, and the email clients should reply to.
 2. Email and calendar: Gmail + Google Calendar, Outlook + Outlook Calendar, or neither
    (drafts shown for copy and paste).
-3. Where to keep the **Practice folder**: Google Drive, OneDrive, or a local folder.
+3. Where to keep the **Practice folder**: Google Drive, OneDrive, Dropbox, Box, iCloud
+   Drive, or a local folder. Dropbox, Box and iCloud Drive use the folder they sync to
+   this computer (no connector), so they need Claude running there (desktop app or Claude
+   Code); find it (`~/Dropbox`, `~/Box`, `~/Library/CloudStorage/...`, iCloud Drive in
+   `~/Library/Mobile Documents/com~apple~CloudDocs` or `~/iCloudDrive`) and ask for
+   access. Ask them to keep it downloaded (available offline).
    This is the preparer's private space. It never goes inside a client's folder.
 4. Tax year (default: the latest year in `structure/deadlines.json`).
 5. Do you have a written information security plan (WISP)? The FTC Safeguards Rule

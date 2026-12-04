@@ -79,7 +79,8 @@ Thank you,
 in team mode), otherwise the reply-to email. `{preparer_name}`: the preparer's name, or
 in team mode the firm name, so the client deals with one firm whoever works on the
 return.
-`{storage_hint}`: "Google Drive" or "OneDrive" if the preparer knows, otherwise
-"Google Drive, OneDrive, or a folder on your computer".
+`{storage_hint}`: the client's service (Google Drive, OneDrive, Dropbox, Box or iCloud
+Drive) if the preparer knows, otherwise "Google Drive, OneDrive, Dropbox, or a folder on
+your computer".
 `{return_method}`: the preparer's secure upload, a shared folder link, or "as a zip file
 through {secure_channel}". Prefer a shared folder or the preparer's portal over email.
