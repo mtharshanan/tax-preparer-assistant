@@ -10,7 +10,9 @@
    - **B** otherwise, and when unsure ask. B never mentions a plugin.
 3. For **B**, build the organizer for the client:
    - If the `tax-intake-organizer-us` plugin is installed, use its skill to build a
-     blank or lightly pre-filled organizer (name, filing status, state only).
+     blank or lightly pre-filled organizer (name, filing status, state only). For a
+     Canadian client use `tax-intake-organizer-ca` instead (name, marital status,
+     province only).
    - If it isn't, say so and offer to: send template A only, or have the preparer
      attach their own organizer. Do not try to recreate the organizer from memory.
    - Save the file to `Clients/<id>/` in the Practice folder and attach it.

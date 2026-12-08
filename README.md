@@ -23,8 +23,9 @@ also cover Canadian practices.
 - **Invites** drafted in Gmail or Outlook, with an Excel organizer attached, or, if you
   choose, with install steps for the free
   [tax-intake-organizer-us](https://github.com/mtharshanan/tax-intake-organizer-US)
-  plugin.
-  **Disclosure:** that organizer plugin is by the same author. Only the "client uses
+  plugin (or [tax-intake-organizer-ca](https://github.com/mtharshanan/tax-intake-organizer-ca)
+  for Canadian clients).
+  **Disclosure:** those organizer plugins are by the same author. Only the "client uses
   Claude" invite (template A in `templates/invite-email.md`) names it and links to it,
   and only when you pick that invite. No other email or file this plugin writes
   mentions either plugin.

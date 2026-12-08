@@ -9,8 +9,9 @@ Helps a tax preparer run the season for many clients: invite, collect, review, f
 up. It **organizes and reviews**; it does not prepare or e-file returns, compute tax, or
 decide what a client qualifies for. The preparer's own tax software and judgment do that.
 
-It works on its own. Clients may use the free `tax-intake-organizer-us` plugin, an
-Excel organizer the preparer sends, or neither. The two plugins share files only, as
+It works on its own. Clients may use the free `tax-intake-organizer-us` plugin (or
+`tax-intake-organizer-ca` for Canadian returns), an Excel organizer the preparer sends,
+or neither. The two plugins share files only, as
 described in `references/file-contract.md`.
 
 The plugin ships no scripts. Claude builds and edits workbooks with the built-in `xlsx`
@@ -97,7 +98,8 @@ unless they ask for a team.
 - `references/email-intake.md`: filing documents clients send by email.
 - `references/workpaper.md`: the private workpaper and prior-year summary.
 - `references/team.md`: several people in one firm, safe saves, change log, review.
-- `references/file-contract.md`: the files shared with tax-intake-organizer-us.
+- `references/file-contract.md`: the files shared with tax-intake-organizer-us and
+  tax-intake-organizer-ca.
 - `references/annual-update.md`: what to update each year.
 - `structure/`: roster, workpaper, review rules, deadline and email intake data.
 - `templates/`: emails, plus optional sample engagement letter and consent (the preparer

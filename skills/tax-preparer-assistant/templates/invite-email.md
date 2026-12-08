@@ -9,6 +9,11 @@ Pick **A** only when the preparer says the client uses Claude and the preparer w
 them to use the organizer plugin; **B** otherwise (it never mentions any plugin). When
 unsure, ask the preparer. Don't add plugin names or links to B or to any other email.
 
+For a **Canadian client** (the roster or Settings say Canada), template A names
+**tax-intake-organizer-ca** (https://github.com/mtharshanan/tax-intake-organizer-ca)
+instead of the US plugin, and step 3 says "each T4, T5, RRSP receipt and other slip"
+instead of "each W-2, 1099 and other form".
+
 ---
 
 ## A. Client uses Claude
