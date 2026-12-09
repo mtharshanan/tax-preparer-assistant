@@ -73,8 +73,8 @@ FIXES = [
      "   clients.\"",
      "add the free organizer skill from Agensi:\n"
      "   Tax Organizer & Document Checklist (US) for US clients, Tax Organizer & Document\n"
-     "   Checklist (Canada) for Canadian clients. The same organizer is also in Claude's\n"
-     "   plugin directory as tax-intake-organizer-us and tax-intake-organizer-ca.\""),
+     "   Checklist (Canada) for Canadian clients. The same organizer is also in\n"
+     "   Claude's plugin directory as tax-intake-organizer-us and tax-intake-organizer-ca.\""),
     ("references/client-roster.md", "needs Claude on that computer",
      "needs an assistant running on that computer"),
 ]
