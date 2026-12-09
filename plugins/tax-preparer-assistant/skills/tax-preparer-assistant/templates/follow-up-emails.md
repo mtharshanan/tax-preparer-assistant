@@ -44,7 +44,8 @@ I haven't received access to your Tax-{tax_year} folder yet. In Claude you can s
 
 ## Documents filed in your folder
 
-For clients who email their documents (`references/email-intake.md`).
+For clients who email their documents (`references/email-intake.md`). For documents
+that came by WhatsApp, write "you sent" instead of "you emailed".
 
 **Subject:** Your {tax_year} tax documents are in one folder
 
@@ -59,6 +60,20 @@ into a shared Tax-{tax_year} folder, sorted by type:
 email and keeps everything in one place. {duplicate_sentence}
 
 {signature}
+
+## WhatsApp reply
+
+For clients who send documents by WhatsApp (`references/whatsapp-intake.md`). A short
+text the preparer pastes into the chat; Claude never sends it. Only the count and the
+link, never document names, payers or amounts.
+
+Thanks {first_name}, I've saved the {doc_count} documents you sent into your Tax-{tax_year}
+folder: {folder_link}
+{resend_sentence}Next time you can add them to that folder directly; it's safer than chat
+for tax documents.
+
+`{resend_sentence}`: blank, or "Could you resend the {n} that didn't come through? " for
+files missing from the export.
 
 ## Ready for your review
 

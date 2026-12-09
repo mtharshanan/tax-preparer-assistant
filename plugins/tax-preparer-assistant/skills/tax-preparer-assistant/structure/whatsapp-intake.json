@@ -1,0 +1,129 @@
+{
+  "_about": "Data for references/whatsapp-intake.md: filing documents clients send by WhatsApp. Claude cannot reach WhatsApp itself; the preparer saves attachments or exported chats into one practice-wide WhatsApp Inbox folder, and Claude files them into each client's Tax-<year> folder. Document types, folders, correction markers and naming come from structure/email-intake.json (documents, folders, correction_markers, naming); this file holds only what is specific to WhatsApp. Chat export formats differ by phone, app version and the phone's date settings: treat the patterns below as examples to recognise, not exact rules, and ask the preparer when a file doesn't fit.",
+  "contract_version": 1,
+  "inbox": {
+    "folder": "WhatsApp Inbox",
+    "location": "Inside the Practice folder: Tax Practice <year>/WhatsApp Inbox/. Private to the practice; never shared with a client.",
+    "client_subfolders": "A subfolder of the inbox named for a client (Client ID, household name, or both, e.g. 'C001 Patel' or 'Patel') means every file in it belongs to that client. Matching is case-insensitive; a name that fits two clients is asked about.",
+    "done_folder": "Filed",
+    "downloads_note": "On a computer with WhatsApp Desktop or WhatsApp Web, files clicked to download land in the computer's Downloads folder (or wherever the browser saves). Claude may look there only when the preparer points to it, and then only at files whose names match media_names below; anything else in Downloads is ignored."
+  },
+  "chat_export": {
+    "how_to": {
+      "iPhone": "Open the client's chat > tap the name at the top > Export Chat > Attach Media > Save to Files (or share to Google Drive or OneDrive) into the WhatsApp Inbox folder.",
+      "Android": "Open the client's chat > More options (three dots) > More > Export chat > Include media > choose Google Drive, OneDrive or Save to device, into the WhatsApp Inbox folder.",
+      "Desktop": "WhatsApp Desktop and WhatsApp Web can't export a chat. Use the phone, or download each document from the chat into the inbox (in a client subfolder, so Claude knows whose it is)."
+    },
+    "zip_names": [
+      "WhatsApp Chat - {name}.zip",
+      "WhatsApp Chat with {name}.zip"
+    ],
+    "text_names": [
+      "_chat.txt",
+      "WhatsApp Chat with {name}.txt"
+    ],
+    "line_examples": [
+      "[21/02/2027, 10:15:33] Anita Patel: <attached: 00000012-PHOTO-2027-02-21-10-15-33.jpg>",
+      "[2027-02-21, 10:15:33] Anita Patel: T4 from work",
+      "21/02/2027, 10:15 - Anita Patel: DOC-20270221-WA0003.pdf (file attached)",
+      "2/21/27, 10:15 AM - +1 416 555 0123: IMG-20270221-WA0004.jpg (file attached)"
+    ],
+    "line_rules": "A message starts with a date and time (in brackets on iPhone, followed by ' - ' on Android), then the sender, a colon and the text. Lines that don't start with a date continue the message above. The sender is the name saved in the preparer's phone contacts, or the phone number when the contact isn't saved. Read the date order (day/month or month/day) from the whole file: a day above 12 settles it; if nothing does, ask. An attachment line names a file followed by '(file attached)' or inside '<attached: ...>'. '<Media omitted>', 'image omitted', 'document omitted' and the like mean the file is not in the export: list it as Missing from export.",
+    "caption_window_seconds": 120,
+    "caption_rule": "The caption of an attachment is the text on its own message line after the file name, or else a text message from the same sender within caption_window_seconds before or after it that names a document (keywords from email-intake.json). Use the caption the way email intake uses an email's subject. A caption names one document for one attachment only; for several attachments in a row, it applies to all of them only when they are photos sent together (pages of one document).",
+    "limits_note": "WhatsApp exports only the most recent messages (tens of thousands) and attaches media only for the most recent part of the chat. Older attachments show as omitted: ask the client to resend, or download them one by one from the chat."
+  },
+  "media_names": {
+    "_about": "File names WhatsApp gives media. They say nothing about the document, so the caption, a client subfolder or (with consent) the first page decides the type. A file with one of these names is never kept under that name in the client's folder (the dates in them would look like wrong-year documents to the organizer); it gets the naming pattern, or generic_name when unrecognised.",
+    "patterns": [
+      "IMG-YYYYMMDD-WA####",
+      "DOC-YYYYMMDD-WA####",
+      "VID-YYYYMMDD-WA####",
+      "PTT-YYYYMMDD-WA####",
+      "AUD-YYYYMMDD-WA####",
+      "STK-YYYYMMDD-WA####",
+      "########-PHOTO-YYYY-MM-DD-HH-MM-SS",
+      "########-VIDEO-YYYY-MM-DD-HH-MM-SS",
+      "########-AUDIO-YYYY-MM-DD-HH-MM-SS",
+      "WhatsApp Image YYYY-MM-DD at HH.MM.SS",
+      "WhatsApp Video YYYY-MM-DD at HH.MM.SS",
+      "WhatsApp Audio YYYY-MM-DD at HH.MM.SS",
+      "WhatsApp Document YYYY-MM-DD at HH.MM.SS",
+      "WhatsApp Unknown YYYY-MM-DD at HH.MM.SS"
+    ],
+    "prefix_note": "iPhone exports put an 8-digit number and a dash in front of a document's own name ('00000015-T4 Acme.pdf'): drop that prefix and use the rest as the file name. A document a client sends 'as a document' usually keeps its own name; one shared from another app on Android may arrive as DOC-...-WA#### without an extension: add the extension that fits its type (pdf for a PDF) when saving.",
+    "generic_name": "WhatsApp {kind} - {person} - {n}.{ext}",
+    "generic_about": "{kind} is photo or document; {person} the sender's first name as the roster links it (leave out, with its dash, when unclear); {n} counts up per client across the season (1, 2, 3 ...), never a date. Saved to 09 Unsorted."
+  },
+  "attachments": {
+    "take_extensions": [
+      "pdf",
+      "jpg",
+      "jpeg",
+      "png",
+      "heic",
+      "webp",
+      "tif",
+      "tiff",
+      "xlsx",
+      "xls",
+      "csv",
+      "docx",
+      "doc"
+    ],
+    "skip_extensions": [
+      "opus",
+      "m4a",
+      "mp3",
+      "aac",
+      "ogg",
+      "mp4",
+      "mov",
+      "3gp",
+      "vcf",
+      "gif"
+    ],
+    "skip_note": "Voice notes, videos, contact cards and GIFs are not filed. Stickers (STK- names, or small .webp images under sticker_under_bytes) are skipped. A voice note or video is listed once per client as 'Not filed: 2 voice notes' so the preparer can listen in WhatsApp if needed; Claude doesn't open them.",
+    "sticker_under_bytes": 100000,
+    "page_photos_rule": "Several photos from the same sender within caption_window_seconds of each other, with one caption or no caption between them, are treated as pages of one document: same name with ' - p1', ' - p2' ... before the extension. The preparer can say they are separate documents."
+  },
+  "matching": {
+    "phone_rule": "Compare phone numbers as digits only. Numbers with a country code other than 1 are compared in full; for +1 numbers (US and Canada) compare the last 10 digits.",
+    "name_rule": "A sender name matches a client when it equals (case-insensitive, extra spaces ignored) an entry in the roster's WhatsApp column. A name that only resembles the household, contact or a first name in Other emails is a hint to show, never a match.",
+    "one_client": "A number or chat name belongs to exactly one client. If the preparer adds one already on another client's row, say which client has it and ask which one is right."
+  },
+  "log_sheet": {
+    "name": "WhatsApp Intake",
+    "workbook": "Client Roster {year}.xlsx",
+    "columns": [
+      {"id": "received", "header": "Received", "type": "date", "note": "Message date from the chat export; for a loose file, the date in its WhatsApp name or the date it reached the inbox"},
+      {"id": "source", "header": "Source", "type": "text", "note": "Inbox path of the zip, chat text or loose file, such as 'WhatsApp Chat - Anita Patel.zip' or 'Patel/DOC-20270221-WA0003.pdf'"},
+      {"id": "item", "header": "Item", "type": "text", "note": "Media file name inside the export; blank for a loose file"},
+      {"id": "sender", "header": "Sender", "type": "text", "note": "Chat name or phone number as the export shows it; 'Client subfolder' for a file found in a client subfolder; blank for an unknown loose file"},
+      {"id": "client_id", "header": "Client ID", "type": "text", "note": "Blank until the preparer names the client of an unknown sender"},
+      {"id": "caption", "header": "Caption", "type": "text", "note": "Digit runs that look like an SSN, SIN or account number replaced with ###"},
+      {"id": "bytes", "header": "Size (bytes)", "type": "number"},
+      {"id": "document", "header": "Document", "type": "text"},
+      {"id": "saved_as", "header": "Saved as", "type": "text"},
+      {"id": "folder", "header": "Folder", "type": "text"},
+      {"id": "link", "header": "Link", "type": "text", "note": "Web link or path of the saved file"},
+      {
+        "id": "result",
+        "header": "Result",
+        "type": "choice",
+        "choices": [
+          "Saved",
+          "Corrected version",
+          "Duplicate",
+          "Skipped",
+          "Held",
+          "Unknown sender",
+          "Missing from export",
+          "Not a client"
+        ]
+      },
+      {"id": "processed_on", "header": "Processed on", "type": "date"},
+      {"id": "notes", "header": "Notes", "type": "text", "note": "No SSNs, SINs, account numbers or amounts"}
+    ]
+  }
+}

@@ -82,6 +82,9 @@ described. The Claude plugin in this repository stays free and MIT licensed eith
 >   household uses, and files each attachment into the client's folder by form type
 >   (W-2, 1099, T4, T5, T3, T2202 and more), skipping resent duplicates. You approve
 >   every batch.
+> - **WhatsApp intake**: save a client's exported WhatsApp chat (or single files) into
+>   one WhatsApp Inbox folder, and the assistant matches each document to the client by
+>   phone number or chat name and files it the same way.
 > - **Client review**: crosschecks the client's organizer and folder, lists what's
 >   received and missing, flags due-diligence items, crypto, foreign accounts, K-1s and
 >   other concerns, and notes opportunities to check. Writes a private workpaper for

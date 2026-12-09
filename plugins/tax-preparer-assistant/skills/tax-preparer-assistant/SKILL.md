@@ -1,6 +1,6 @@
 ---
 name: tax-preparer-assistant
-description: Season assistant for solo and small-firm tax preparers. Keeps a client roster with each client's shared folder (Google Drive, OneDrive, Dropbox, Box, iCloud Drive, local or zip), files documents clients email into that folder (Gmail or Outlook; US and Canadian slips), drafts invite and follow-up emails, tracks engagement letters and consent, reviews a client's organizer and documents, flags due-diligence and other concerns, writes a private workpaper, a Questions from Preparer sheet and a client TO-DO file, and keeps task lists with deadlines. Firms can add a staff list, client assignment, a change log and second-person review. Use when a tax preparer, CPA, accountant or enrolled agent asks to set up their practice or team, add, invite or assign clients, file documents clients emailed, check or review a client, see who's stuck, what's pending or their own clients, send reminders, send a return for review, or track a client's return.
+description: Season assistant for solo and small-firm tax preparers. Keeps a client roster with each client's shared folder (Google Drive, OneDrive, Dropbox, Box, iCloud Drive, local or zip), files documents clients email (Gmail or Outlook) or send by WhatsApp (through a WhatsApp inbox folder) into that folder (US and Canadian slips), drafts invite and follow-up emails, tracks engagement letters and consent, reviews a client's organizer and documents, flags due-diligence and other concerns, writes a private workpaper, a Questions from Preparer sheet and a client TO-DO file, and keeps task lists with deadlines. Firms can add a staff list, client assignment, a change log and second-person review. Use when a tax preparer, CPA, accountant or enrolled agent asks to set up their practice or team, add, invite or assign clients, file documents clients emailed or sent by WhatsApp, check or review a client, see who's stuck, what's pending or their own clients, send reminders, send a return for review, or track a client's return.
 ---
 
 # Tax Preparer Assistant
@@ -31,8 +31,8 @@ Claude gives.
 3. **Names, not contents.** Match a client's documents by file and folder name. Open an
    uploaded document only when the roster says May open documents? = Yes, and then only
    to identify the form type. Reading the client's organizer is fine; it was written for
-   the preparer. Emailed attachments follow the same rule: sorted by attachment name and
-   subject; saving one into the client's folder is not reading it.
+   the preparer. Emailed and WhatsApp attachments follow the same rule: sorted by file
+   name and subject or caption; saving one into the client's folder is not reading it.
 4. **Minimum data.** Last-4 SSN or SIN only. Never store or email full SSNs, dates of birth
    outside the organizer, bank or brokerage numbers, passwords, or amounts copied from a
    document. No sensitive details in email bodies.
@@ -62,6 +62,7 @@ Match the preparer's words to one of these. Ask only what's missing.
 | "The Patels signed" / "folder shared, here's the link" | Update consent, folder link, stage | `references/invite.md` |
 | "File the Patels' emails" / "check email for client documents" | Find emails from all of the client's addresses, sort attachments into the client folder (make one if needed), skip duplicates, keep corrected slips, one approval per batch; then share the folder and draft the email back | `references/email-intake.md`, `structure/email-intake.json` |
 | "Add anita@work.com to the Patels" / "who sent this?" | Add an address to Other emails; assign an unknown sender to a client | `references/email-intake.md` |
+| "Check the WhatsApp inbox" / "file the Patels' WhatsApp documents" / "set up WhatsApp" | Read chat exports and files the preparer saved in the practice's WhatsApp Inbox folder, match each to a client by number, chat name or client subfolder, file into the client folder, one approval per batch | `references/whatsapp-intake.md`, `structure/whatsapp-intake.json` |
 | "Check the Patels" / "review the Patels" | Crosscheck, review rules, workpaper, Questions from Preparer, TO-DO, roster update | `references/review.md` |
 | "What's pending for the Patels?" | Open client and preparer tasks with due dates, from the workpaper | `references/workpaper.md` |
 | "Nudge the Patels" / "remind the Patels Friday" | Draft the matching follow-up email; optional calendar reminder for the preparer | `templates/follow-up-emails.md` |
@@ -96,11 +97,12 @@ unless they ask for a team.
 - `references/invite.md`: invites, forms coming back, sharing.
 - `references/review.md`: the review, step by step.
 - `references/email-intake.md`: filing documents clients send by email.
+- `references/whatsapp-intake.md`: filing documents clients send by WhatsApp.
 - `references/workpaper.md`: the private workpaper and prior-year summary.
 - `references/team.md`: several people in one firm, safe saves, change log, review.
 - `references/file-contract.md`: the files shared with tax-intake-organizer-us and
   tax-intake-organizer-ca.
 - `references/annual-update.md`: what to update each year.
-- `structure/`: roster, workpaper, review rules, deadline and email intake data.
+- `structure/`: roster, workpaper, review rules, deadline, email and WhatsApp intake data.
 - `templates/`: emails, plus optional sample engagement letter and consent (the preparer
   is responsible for the forms they send).

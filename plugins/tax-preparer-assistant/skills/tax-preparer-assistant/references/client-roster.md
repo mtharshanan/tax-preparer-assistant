@@ -28,10 +28,11 @@ roster from an earlier read.
 ## Adding a client
 
 Ask for household name, contact name, email, any other addresses the household emails
-from (spouse, work account; see `email-intake.md`), last-4 SSN or SIN (optional),
+from (spouse, work account; see `email-intake.md`), for WhatsApp senders their numbers
+and chat names (`whatsapp-intake.md`), last-4 SSN or SIN (optional),
 returning client, and how they will share (Drive / OneDrive / Dropbox / Box / iCloud
-Drive / local / zip / email / not yet). For clients who will email documents, set Folder type to Not shared yet; email
-intake makes the folder when the first documents arrive. Give the next free
+Drive / local / zip / email / WhatsApp / not yet). For clients who will email or WhatsApp documents, set Folder type to Not shared yet;
+email or WhatsApp intake makes the folder when the first documents arrive. Give the next free
 Client ID. In team mode, also ask who it's assigned to (default: the person adding
 it). Set Stage to blank until the invite is drafted, then Invited. Create
 `Clients/<Client ID> <Household>/` in the Practice folder.
@@ -48,7 +49,7 @@ digits and say so.
 | OneDrive | Microsoft 365 connector: list the shared folder | Shared folders may appear under "Shared with me" |
 | Dropbox, Box, iCloud Drive | Local file access to the preparer's synced copy: once the preparer accepts the share it syncs to their computer (Dropbox folder, Box Drive, iCloud Drive "Shared") | No connector; needs Claude on that computer. Record the local path; keep the client's web link in Notes if they sent one |
 | Local folder | Local file access to the path | For clients who handed over files in person |
-| Made by preparer | Same connector as the Practice folder, at `Client Folders/<Client ID> <Household>/Tax-<year>/` | Made by email intake (`email-intake.md`) and shared with the client; never inside `Clients/` |
+| Made by preparer | Same connector as the Practice folder, at `Client Folders/<Client ID> <Household>/Tax-<year>/` | Made by email or WhatsApp intake and shared with the client; never inside `Clients/` |
 | Zip file | Preparer saves the zip to `Clients/<id>/`; Claude unpacks it to `Clients/<id>/Tax-<year>/` and records that path | Ask before unpacking; keep the original zip |
 | Not shared yet | Nothing to read | Draft the "Folder not shared yet" follow-up |
 
