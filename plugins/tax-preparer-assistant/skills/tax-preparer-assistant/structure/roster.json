@@ -114,6 +114,7 @@
         {"id": "nudge_days", "label": "Days before a follow-up nudge", "default": 7},
         {"id": "doc_deadline", "label": "Ask clients for documents by", "default": "{year+1}-03-01"},
         {"id": "label_filed_emails", "label": "Label emails after filing their attachments", "choices": ["No", "Yes"], "default": "No"},
+        {"id": "organizers_for_clients", "label": "Organizers for clients", "choices": ["No", "US", "Canada", "Both"], "default": "No", "note": "Whether the preparer builds organizers for clients themselves (practice-setup.md question 8); blank in older rosters = ask at the first template B invite"},
         {"id": "signature", "label": "Email signature"},
         {"id": "team_mode", "label": "Team mode", "choices": ["Off", "On"], "default": "Off"},
         {"id": "share_with", "label": "Address clients share their folders with", "team": true, "note": "A firm address every preparer can use; blank = the assigned preparer's email"},

@@ -105,6 +105,12 @@ Or add the marketplace first, then install:
 
 Then say "set up my practice".
 
+**Building organizers for clients yourself?** For clients who won't use an AI
+assistant, or to fill one in with them, also install the free organizer:
+`tax-intake-organizer-us` for US clients and `tax-intake-organizer-ca` for Canadian
+clients (both by the same author). The preparer assistant then uses it to build the
+Excel organizer it attaches to invite B. Setup asks about this once.
+
 The same skill is also packaged for the Agensi marketplace, for preparers who use
 other AI assistants; see [`agensi/README.md`](agensi/README.md).
 

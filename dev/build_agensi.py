@@ -67,6 +67,14 @@ FIXES = [
     ("references/practice-setup.md",
      "so they need Claude running there (desktop app or Claude\n   Code)",
      "so they need an assistant\n   running on this computer with access to that folder"),
+    ("references/practice-setup.md",
+     "add the free organizer from the plugin directory:\n"
+     "   tax-intake-organizer-us for US clients, tax-intake-organizer-ca for Canadian\n"
+     "   clients.\"",
+     "add the free organizer skill from Agensi:\n"
+     "   Tax Organizer & Document Checklist (US) for US clients, Tax Organizer & Document\n"
+     "   Checklist (Canada) for Canadian clients. The same organizer is also in Claude's\n"
+     "   plugin directory as tax-intake-organizer-us and tax-intake-organizer-ca.\""),
     ("references/client-roster.md", "needs Claude on that computer",
      "needs an assistant running on that computer"),
 ]
@@ -92,7 +100,7 @@ def rename(text):
         cap = not before or new_paragraph or before[-1] in '.!?:"(`-|#*'
         return "Your assistant" if cap else "your assistant"
 
-    return re.sub(r"\bClaude\b(?! Code)", sub, text)
+    return re.sub(r"\bClaude\b(?! Code)(?!'s plugin)", sub, text)
 
 
 def collect():

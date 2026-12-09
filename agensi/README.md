@@ -90,7 +90,8 @@ described. The Claude plugin in this repository stays free and MIT licensed eith
 >   optional second-person review before a return goes to the client.
 >
 > Works with clients who use a free AI tax organizer, an Excel organizer you send, or
-> nothing at all. Privacy first: documents are matched by file name, opened only with
+> nothing at all. To build Excel organizers for clients yourself, also add the free
+> Tax Organizer & Document Checklist skill (US or Canada) here on Agensi. Privacy first: documents are matched by file name, opened only with
 > the client's consent, and only to identify the form; last 4 digits of an SSN or SIN
 > at most; no account numbers or passwords in any file or email.
 >

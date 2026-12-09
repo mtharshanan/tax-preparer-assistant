@@ -121,7 +121,8 @@ The roster's Client organizer choice "Organizer plugin" means any of the first t
 **Building an organizer for template B** (`invite.md` step 3): if the organizer skill
 is also available to you in this assistant, use it for a blank or lightly pre-filled
 organizer. If not, say so and offer template A, or ask the preparer to attach their own
-organizer file. Never recreate the organizer from memory.
+organizer file, and give the install line from `practice-setup.md` question 8 once.
+Never recreate the organizer from memory.
 
 ## Privacy
 
