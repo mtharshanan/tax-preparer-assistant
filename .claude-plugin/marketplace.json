@@ -6,7 +6,7 @@
   "plugins": [
     {
       "name": "tax-preparer-assistant",
-      "source": "./",
+      "source": "./plugins/tax-preparer-assistant",
       "description": "Client roster, invites, consent tracking, filing of emailed client documents, organizer review, client TO-DO files and task lists for tax preparers, solo or in a small team.",
       "category": "productivity",
       "author": {"name": "mtharshanan", "url": "https://github.com/mtharshanan"},
