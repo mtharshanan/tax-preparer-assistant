@@ -16,4 +16,4 @@ Each year (October to November):
    keyword that misfiled something last season.
 5. Re-read the legal templates for law changes and ask the preparer to have them
    reviewed again.
-6. Bump the plugin version in `.claude-plugin/plugin.json`.
+6. Bump the plugin version in `plugins/tax-preparer-assistant/.claude-plugin/plugin.json`, then rebuild the Agensi package (`python3 dev/build_agensi.py`).

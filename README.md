@@ -61,7 +61,7 @@ It does not prepare or e-file returns, compute tax, or contact clients on its ow
 
 The two plugins are independent. Each is useful alone. They cooperate only through files
 in the client's `Tax-<year>` folder, defined in
-[`file-contract.md`](skills/tax-preparer-assistant/references/file-contract.md).
+[`file-contract.md`](plugins/tax-preparer-assistant/skills/tax-preparer-assistant/references/file-contract.md).
 
 **Tell your clients one phrase.** Clients who use the organizer plugin finish by typing
 **"share with my preparer"** in Claude. It writes you a one-page summary
@@ -86,7 +86,7 @@ for one firm address for clients to share their folders with (for example
   client review or e-filed until it's approved.
 
 Works the same for US and Canadian firms (the e-file gate is Form 8879 in the US and
-T183 in Canada). See [`team.md`](skills/tax-preparer-assistant/references/team.md).
+T183 in Canada). See [`team.md`](plugins/tax-preparer-assistant/skills/tax-preparer-assistant/references/team.md).
 
 ## Install
 
@@ -105,6 +105,15 @@ Or add the marketplace first, then install:
 
 Then say "set up my practice".
 
+**Building organizers for clients yourself?** For clients who won't use an AI
+assistant, or to fill one in with them, also install the free organizer:
+`tax-intake-organizer-us` for US clients and `tax-intake-organizer-ca` for Canadian
+clients (both by the same author). The preparer assistant then uses it to build the
+Excel organizer it attaches to invite B. Setup asks about this once.
+
+The same skill is also packaged for the Agensi marketplace, for preparers who use
+other AI assistants; see [`agensi/README.md`](agensi/README.md).
+
 This plugin was called `tax-preparer-assistant-us` up to version 0.1.4. If you
 installed it under that name, uninstall it and install `tax-preparer-assistant`; your
 roster, workpapers and client folders are files you own and carry over unchanged.
@@ -118,16 +127,21 @@ the plugin's author.
 ## Layout
 
 ```
-.claude-plugin/          plugin and marketplace manifests
-skills/tax-preparer-assistant/
-  SKILL.md               commands and ground rules
-  references/            step-by-step procedures and the file contract
-  structure/             roster, workpaper, review rules, deadlines (JSON)
-  templates/             emails, engagement letter, consent
+.claude-plugin/marketplace.json     marketplace manifest
+plugins/tax-preparer-assistant/     the plugin (the only folder that gets installed)
+  .claude-plugin/plugin.json
+  skills/tax-preparer-assistant/
+    SKILL.md               commands and ground rules
+    references/            step-by-step procedures and the file contract
+    structure/             roster, workpaper, review rules, deadlines (JSON)
+    templates/             emails, engagement letter, consent
+agensi/                   the same skill packaged for the Agensi marketplace (see agensi/README.md)
+dev/build_agensi.py       builds that package; not part of the plugin
 ```
 
-No scripts: everything is Markdown and JSON, so yearly updates are data-only changes
-(see `references/annual-update.md`).
+The plugin has no scripts: everything is Markdown and JSON, so yearly updates are
+data-only changes (see `references/annual-update.md`). `agensi/` and `dev/` stay outside
+the plugin folder, because the plugin directory refuses scripts.
 
 ## License
 

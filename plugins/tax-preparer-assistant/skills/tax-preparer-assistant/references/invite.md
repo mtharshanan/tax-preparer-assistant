@@ -14,7 +14,8 @@
      Canadian client use `tax-intake-organizer-ca` instead (name, marital status,
      province only).
    - If it isn't, say so and offer to: send template A only, or have the preparer
-     attach their own organizer. Do not try to recreate the organizer from memory.
+     attach their own organizer. If Settings `Organizers for clients` is not No (or
+     blank), also repeat the install line from `practice-setup.md` question 8 once. Do not try to recreate the organizer from memory.
    - Save the file to `Clients/<id>/` in the Practice folder and attach it.
 4. Attach the engagement letter and consent from `Templates/`, filled in for this
    client (the preparer's own forms, or the samples they chose at setup).
