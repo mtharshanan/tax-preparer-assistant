@@ -77,7 +77,7 @@
       "outlook-"
     ],
     "skip_inline_images_under_bytes": 30000,
-    "max_bytes_note": "Gmail attachment download refuses files over 12 MB; OneDrive upload through the connector takes about 1 MB per call (up to 10 MB with a file reference). Larger files are listed for the preparer to save by hand."
+    "max_bytes_note": "Gmail's attachment tool refuses files over 12 MB; OneDrive upload through the connector takes about 1 MB per call (up to 10 MB with a file reference). Larger files are listed for the preparer to save by hand."
   },
   "correction_markers": [
     "corrected",
@@ -91,13 +91,12 @@
     "re-issued"
   ],
   "link_markers": [
-    "drive.google.com",
-    "onedrive.live.com",
-    "1drv.ms",
-    "sharepoint.com",
-    "dropbox.com",
-    "wetransfer",
-    "box.com"
+    "Google Drive",
+    "OneDrive",
+    "SharePoint",
+    "Dropbox",
+    "WeTransfer",
+    "Box"
   ],
   "documents": [
     {
