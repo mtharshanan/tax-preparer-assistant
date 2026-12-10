@@ -22,7 +22,9 @@ Run once per preparer, and again at the start of each season.
 6. The date you want client documents by (default March 1).
 7. Do any clients email you their documents? If yes, email intake can file them
    (`references/email-intake`). Ask whether to label processed emails `Tax <year>/Filed`
-   (Settings `Label filed emails`, default No).
+   (Settings `Label filed emails`, default No). Do any send them by WhatsApp? If yes,
+   make a `WhatsApp Inbox/` folder and record it in Settings `WhatsApp inbox`
+   (`references/whatsapp-intake` section 0).
 8. Will you build organizers for clients yourself (for clients who won't use an AI
    assistant, or to fill one in with them)? Record US, Canada, Both or No in Settings
    `Organizers for clients`. If yes and the organizer isn't available here, say once:
@@ -46,6 +48,7 @@ Tax Practice <year>/
     C001 Patel/                      one per client: workpaper, unpacked zips, notes
   Client Folders/                    only if needed: Tax-<year> folders made for clients
     C001 Patel/Tax-<year>/           who email documents, shared with that client only
+  WhatsApp Inbox/                    only if needed: WhatsApp files to be filed, never shared
 ```
 
 Build `Client Roster <year>.xlsx` from `structure/roster.json` (see

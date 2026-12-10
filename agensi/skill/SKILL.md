@@ -1,7 +1,7 @@
 ---
 name: tax-preparer-assistant
-description: Season assistant for solo and small-firm tax preparers (US and Canada). Keeps a client roster in Excel with each client's shared folder, files documents clients email into that folder (US and Canadian slips), drafts invite and follow-up emails, tracks engagement letters and consent, reviews a client's organizer and documents, flags due-diligence and other concerns, writes a private workpaper, a Questions from Preparer sheet and a client TO-DO file, and keeps task lists with deadlines. Firms can add a staff list, client assignment, a change log and second-person review. Use when a tax preparer, CPA, accountant or enrolled agent asks to set up their practice or team, add, invite or assign clients, file documents clients emailed, check or review a client, see who's stuck, what's pending or their own clients, send reminders, send a return for review, or track a client's return.
-summary: Runs tax season for a preparer's clients - roster, invites, consent, emailed documents, organizer review, client TO-DO lists and follow-ups - for US and Canadian practices.
+description: Season assistant for solo and small-firm tax preparers (US and Canada). Keeps a client roster in Excel with each client's shared folder, files documents clients email or send by WhatsApp into that folder (US and Canadian slips), drafts invite and follow-up emails, tracks engagement letters and consent, reviews a client's organizer and documents, flags due-diligence and other concerns, writes a private workpaper, a Questions from Preparer sheet and a client TO-DO file, and keeps task lists with deadlines. Firms can add a staff list, client assignment, a change log and second-person review. Use when a tax preparer, CPA, accountant or enrolled agent asks to set up their practice or team, add, invite or assign clients, file documents clients emailed or sent by WhatsApp, check or review a client, see who's stuck, what's pending or their own clients, send reminders, send a return for review, or track a client's return.
+summary: Runs tax season for a preparer's clients - roster, invites, consent, emailed and WhatsApp documents, organizer review, client TO-DO lists and follow-ups - for US and Canadian practices.
 version: {{VERSION}}
 tags: [tax, tax-preparer, cpa, accountant, practice-management, client-intake, excel]
 ---
@@ -25,9 +25,9 @@ use an Excel organizer the preparer sends, or neither. Both sides share files on
   (run code, reach files, cloud storage, mail or calendar), and what to do instead when
   you can't. If another reference and this file or `assistant-differences.md`
   disagree, these two win.
-- `references/`: step-by-step procedures (setup, roster, invites, email intake, review,
+- `references/`: step-by-step procedures (setup, roster, invites, email and WhatsApp intake, review,
   workpaper, team, file contract, annual update).
-- `structure/`: roster, workpaper, review rules, deadlines and email intake data. Use
+- `structure/`: roster, workpaper, review rules, deadlines, email and WhatsApp intake data. Use
   them as they are; never invent review rules, deadlines or limits from memory. Values
   marked `verify` are labeled so in the workpaper.
 - `templates/`: emails, plus an optional sample engagement letter and consent (the
@@ -45,8 +45,8 @@ If a file of this skill can't be read, stop and say so.
 3. **Names, not contents.** Match a client's documents by file and folder name. Open an
    uploaded document only when the roster says May open documents? = Yes, and then only
    to identify the form type. Reading the client's organizer is fine; it was written for
-   the preparer. Emailed attachments follow the same rule: sorted by attachment name and
-   subject; saving one into the client's folder is not reading it.
+   the preparer. Emailed and WhatsApp attachments follow the same rule: sorted by file
+   name and subject or caption; saving one into the client's folder is not reading it.
 4. **Minimum data.** Last-4 SSN or SIN only. Never store or email full SSNs, dates of birth
    outside the organizer, bank or brokerage numbers, passwords, or amounts copied from a
    document. No sensitive details in email bodies.
@@ -76,6 +76,7 @@ Match the preparer's words to one of these. Ask only what's missing.
 | "The Patels signed" / "folder shared, here's the link" | Update consent, folder link, stage | `references/invite.md` |
 | "File the Patels' emails" / "check email for client documents" | Find emails from all of the client's addresses, sort attachments into the client folder (make one if needed), skip duplicates, keep corrected slips, one approval per batch; then share the folder and draft the email back | `references/email-intake.md`, `structure/email-intake.json` |
 | "Add Anita's work address to the Patels" / "who sent this?" | Add an address to Other emails; assign an unknown sender to a client | `references/email-intake.md` |
+| "Check the WhatsApp inbox" / "file the Patels' WhatsApp documents" / "set up WhatsApp" | Read chat exports and files the preparer saved in the practice's WhatsApp Inbox folder, match each to a client by number, chat name or client subfolder, file into the client folder, one approval per batch | `references/whatsapp-intake.md`, `structure/whatsapp-intake.json` |
 | "Check the Patels" / "review the Patels" | Crosscheck, review rules, workpaper, Questions from Preparer, TO-DO, roster update | `references/review.md` |
 | "What's pending for the Patels?" | Open client and preparer tasks with due dates, from the workpaper | `references/workpaper.md` |
 | "Nudge the Patels" / "remind the Patels Friday" | Draft the matching follow-up email; optional calendar reminder for the preparer | `templates/follow-up-emails.md` |
