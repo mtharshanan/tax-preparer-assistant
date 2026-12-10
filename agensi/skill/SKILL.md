@@ -1,6 +1,6 @@
 ---
 name: tax-preparer-assistant
-description: Season assistant for solo and small-firm tax preparers (US and Canada). Keeps a client roster in Excel with each client's shared folder, files documents clients email into that folder (US and Canadian slips), drafts invite and follow-up emails, tracks engagement letters and consent, reviews a client's organizer and documents, flags due-diligence and other concerns, writes a private workpaper, a Questions from Preparer sheet and a client TO-DO file, and keeps task lists with deadlines. Firms can add a staff list, client assignment, a change log and second-person review. Use when a tax preparer, CPA, accountant or enrolled agent asks to set up their practice or team, add, invite or assign clients, file documents clients emailed, check or review a client, see who's stuck, what's pending or their own clients, send reminders, send a return for review, or track a client's return.
+description: Season assistant for solo and small-firm tax preparers (US and Canada). Keeps a client roster in Excel with each client's shared folder, files documents clients email into that folder (US and Canadian slips), drafts invite and follow-up emails, tracks engagement letters and consent, reviews a client's organizer and documents, consolidates bank and card statements, flags due-diligence and other concerns, writes a private workpaper, a Questions from Preparer sheet and a client TO-DO file, and keeps task lists with deadlines. Firms can add a staff list, client assignment, a change log and second-person review. Use when a tax preparer, CPA, accountant or enrolled agent asks to set up their practice or team, add, invite or assign clients, file documents clients emailed, consolidate bank statements, check or review a client, see who's stuck, what's pending or their own clients, send reminders, send a return for review, or track a client's return.
 summary: Runs tax season for a preparer's clients - roster, invites, consent, emailed documents, organizer review, client TO-DO lists and follow-ups - for US and Canadian practices.
 version: {{VERSION}}
 tags: [tax, tax-preparer, cpa, accountant, practice-management, client-intake, excel]
@@ -26,8 +26,9 @@ use an Excel organizer the preparer sends, or neither. Both sides share files on
   you can't. If another reference and this file or `assistant-differences.md`
   disagree, these two win.
 - `references/`: step-by-step procedures (setup, roster, invites, email intake, review,
-  workpaper, team, file contract, annual update).
-- `structure/`: roster, workpaper, review rules, deadlines and email intake data. Use
+  workpaper, bank statements, team, file contract, annual update).
+- `structure/`: roster, workpaper, review rules, deadlines, email intake and bank
+  statement data. Use
   them as they are; never invent review rules, deadlines or limits from memory. Values
   marked `verify` are labeled so in the workpaper.
 - `templates/`: emails, plus an optional sample engagement letter and consent (the
@@ -46,10 +47,14 @@ If a file of this skill can't be read, stop and say so.
    uploaded document only when the roster says May open documents? = Yes, and then only
    to identify the form type. Reading the client's organizer is fine; it was written for
    the preparer. Emailed attachments follow the same rule: sorted by attachment name and
-   subject; saving one into the client's folder is not reading it.
+   subject; saving one into the client's folder is not reading it. Bank and card
+   statements are read in full only by the statement command, with its own consent
+   (`references/bank-statements.md`).
 4. **Minimum data.** Last-4 SSN or SIN only. Never store or email full SSNs, dates of birth
    outside the organizer, bank or brokerage numbers, passwords, or amounts copied from a
-   document. No sensitive details in email bodies.
+   document. No sensitive details in email bodies. The one exception is the preparer-only
+   bank statement workbook, which copies transactions with account numbers masked to the
+   last 4 digits.
 5. **Client answers stay untouched.** In a client's organizer, write only the
    `Questions from Preparer` sheet and comments starting `Preparer:`. Private notes go in
    the workpaper, which never goes in the client's folder.
@@ -77,6 +82,7 @@ Match the preparer's words to one of these. Ask only what's missing.
 | "File the Patels' emails" / "check email for client documents" | Find emails from all of the client's addresses, sort attachments into the client folder (make one if needed), skip duplicates, keep corrected slips, one approval per batch; then share the folder and draft the email back | `references/email-intake.md`, `structure/email-intake.json` |
 | "Add anita@work.com to the Patels" / "who sent this?" | Add an address to Other emails; assign an unknown sender to a client | `references/email-intake.md` |
 | "Check the Patels" / "review the Patels" | Crosscheck, review rules, workpaper, Questions from Preparer, TO-DO, roster update | `references/review.md` |
+| "Consolidate the Patels' bank statements" / "categorize their card statements" | With May read statements? = Yes: read the statements (originals untouched), mask account numbers, one workbook with transactions, suggested categories, totals for Schedule C / E or T2125 / T776, and flags to ask about | `references/bank-statements.md`, `structure/bank-statements.json` |
 | "What's pending for the Patels?" | Open client and preparer tasks with due dates, from the workpaper | `references/workpaper.md` |
 | "Nudge the Patels" / "remind the Patels Friday" | Draft the matching follow-up email; optional calendar reminder for the preparer | `templates/follow-up-emails.md` |
 | "Who's stuck?" / "dashboard" | Overdue and waiting clients from the roster Dashboard | `references/client-roster.md` |

@@ -86,6 +86,12 @@ described. The Claude plugin in this repository stays free and MIT licensed eith
 >   received and missing, flags due-diligence items, crypto, foreign accounts, K-1s and
 >   other concerns, and notes opportunities to check. Writes a private workpaper for
 >   you, a Questions from Preparer sheet and a plain To-Do file for the client.
+> - **Bank and card statements**: with the client's consent, reads the statements a
+>   self-employed or rental client sent (PDF or CSV) and builds one private workbook:
+>   every transaction with a suggested category, totals ready for Schedule C or E
+>   (T2125 or T776 in Canada), a balance check per statement, and a list of deposits,
+>   transfers and possible personal items to ask about. Account numbers are shortened
+>   to the last 4 digits; the original statements are never changed.
 > - **Small firms**: staff list, client assignment, "show my clients", a change log and
 >   optional second-person review before a return goes to the client.
 >
@@ -93,7 +99,8 @@ described. The Claude plugin in this repository stays free and MIT licensed eith
 > nothing at all. To build Excel organizers for clients yourself, also add the free
 > Tax Organizer & Document Checklist skill (US or Canada) here on Agensi. Privacy first: documents are matched by file name, opened only with
 > the client's consent, and only to identify the form; last 4 digits of an SSN or SIN
-> at most; no account numbers or passwords in any file or email.
+> at most; no account numbers or passwords in any file or email (statement workbooks keep the
+> last 4 digits only).
 >
 > It organizes and reviews; it doesn't prepare or e-file returns, compute tax, or give
 > tax advice. Your tax software and judgment do that. Sample engagement letter and

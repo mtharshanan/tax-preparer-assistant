@@ -124,10 +124,21 @@ organizer. If not, say so and offer template A, or ask the preparer to attach th
 organizer file, and give the install line from `practice-setup.md` question 8 once.
 Never recreate the organizer from memory.
 
+## Bank and card statements
+
+`bank-statements.md` needs an assistant that can read PDFs or CSV files and build
+`.xlsx` with formulas. Long statements: read one account at a time and keep a running
+row count, so nothing is dropped between turns. In a chat-only assistant, the preparer
+attaches the statements and gets the workbook back; say that the attached files are
+read in full, and only after May read statements? = Yes. If you can't read a scanned
+statement reliably, say so and ask for the bank's CSV export instead of guessing.
+
 ## Privacy
 
 All the ground rules apply in every assistant: consent before review, names not
 contents, last 4 digits of an SSN or SIN at most, no account numbers, passwords or
-amounts copied from documents, the workpaper never in the client's folder. If the
+amounts copied from documents (apart from the bank statement workbook, with its own
+consent and masked account numbers), the workpaper and that workbook never in the
+client's folder. If the
 preparer attaches a client document when you only needed its name, copy nothing from it
 into any file; say you used the file name only.

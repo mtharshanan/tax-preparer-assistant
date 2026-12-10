@@ -58,6 +58,10 @@ workpaper's Documents sheet: Received, Missing, Wrong folder, Duplicate, Wrong y
 (a year other than the tax year in the name), or Not needed. Unrecognised files are
 listed, not opened.
 
+If the folder holds bank or card statements (names in `structure/bank-statements.json`)
+and the client is self-employed or has a rental, end the review by offering to
+consolidate them (`bank-statements.md`). The review itself never reads them.
+
 ## 4. Apply the review rules
 
 For each rule in `structure/review-rules.json`, in file order:
