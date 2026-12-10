@@ -32,7 +32,7 @@ Look in the client's folder (`client-roster.md` for the folder types) and its
 subfolders, usually `04 Business` and `05 Home & Property`. A statement is a file whose
 name holds one of the `statement_name_words` in `structure/bank-statements.json`, or a
 CSV, OFX, QFX or QBO export, or a file the preparer points to. If the preparer
-downloaded statements somewhere else (for example the Practice folder's
+saved statements somewhere else (for example the Practice folder's
 `Clients/<Client ID> <Household>/Statements/`), they can name that folder instead.
 
 **Originals stay untouched.** Never rename, move, convert, edit or delete a statement
