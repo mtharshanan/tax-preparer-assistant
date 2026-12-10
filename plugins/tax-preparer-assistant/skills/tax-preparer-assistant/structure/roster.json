@@ -24,7 +24,7 @@
         {"id": "household", "header": "Household", "type": "text", "note": "e.g. Patel, Ravi & Anita"},
         {"id": "contact", "header": "Primary contact", "type": "text"},
         {"id": "email", "header": "Email", "type": "text", "note": "Primary contact's address"},
-        {"id": "other_emails", "header": "Other emails", "type": "text", "note": "More addresses the household writes from, separated by ;, each optionally followed by the first name in parentheses: anita@work.com (Anita); ravi@gmail.com (Ravi). Used by email intake. An address belongs to one client only."},
+        {"id": "other_emails", "header": "Other emails", "type": "text", "note": "More addresses the household writes from, separated by ;, each optionally followed by the first name in parentheses: <Anita's work address> (Anita); <Ravi's address> (Ravi). Used by email intake. An address belongs to one client only."},
         {"id": "phone", "header": "Phone", "type": "text"},
         {"id": "ssn4", "header": "SSN/SIN last 4", "type": "text", "note": "Last 4 digits of the primary taxpayer's SSN or SIN only"},
         {"id": "returning", "header": "Returning client?", "type": "choice", "choices": ["Yes", "No"]},

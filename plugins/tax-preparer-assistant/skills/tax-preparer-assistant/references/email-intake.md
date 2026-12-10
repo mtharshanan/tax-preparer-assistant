@@ -14,7 +14,7 @@ saved, shared or emailed before the preparer approves the batch.
 
 - **Consent.** Roster Consent must be Signed and not expired, as for a review. Without
   it, list only what arrived (sender, date, number of attachments) and offer the consent
-  reminder email. Don't download anything.
+  reminder email. Don't save anything.
 - **Mailbox.** Settings `Email platform` = Gmail or Outlook, and that connector is
   connected. Otherwise say which connector is missing and stop.
 - **Folder.** The client's folder from the roster (`client-roster.md`, Folder types).
@@ -31,12 +31,12 @@ adult child sending for a parent. The roster holds them all:
 - `Email`: the primary contact's address.
 - `Other emails`: further addresses, separated by `;`, each optionally followed by the
   person's first name in parentheses, for example
-  `anita.patel@work.com (Anita); ravi.p@gmail.com (Ravi)`.
+  `<Anita's work address> (Anita); <Ravi's personal address> (Ravi)`.
 
 An address belongs to exactly one client. If the preparer adds an address already on
 another client's row, say which client has it and ask which one is right.
 
-"Add anita@... to the Patels" adds it to `Other emails`. Copy addresses from the email's
+"Add Anita's work address to the Patels" adds it to `Other emails`. Copy addresses from the email's
 sender field as the connector shows it in the full message (Gmail `get_thread`, Outlook
 `read_resource`), never from a search preview.
 
@@ -52,7 +52,7 @@ its sender, subject, date and attachment list (name, MIME type, size, attachment
 thread can mix senders: keep only messages from the client's addresses.
 
 **Outlook.** `outlook_email_search` with `sender` = each address and `afterDateTime`,
-then `read_resource` on each `mail:///messages/<id>` for the attachment list. Page
+then `read_resource` on each message for the attachment list. Page
 through `nextOffset` / `nextCursor`.
 
 **Unknown senders** (only when the preparer runs intake for all clients, or asks): search
@@ -62,8 +62,8 @@ the `gmail_unknown_senders` query in `email-intake.json`. Outlook: a `query` sea
 the keywords, dropping known senders from the results. These are never filed
 automatically (step 3).
 
-Also collect, per message, any links in the body to `link_markers` sites (shared Drive,
-Dropbox, WeTransfer ...). They are listed, not followed.
+Also note, per message, any share links in the body from the `link_markers` services
+(Google Drive, Dropbox, WeTransfer ...). They are listed, not opened.
 
 ## 3. Sort every attachment
 
@@ -117,19 +117,19 @@ Work through messages oldest first, so later corrections land after the original
 
 ## 4. Show the batch and get one approval
 
-One message per client, before anything is downloaded or saved:
+One message per client, before anything is saved:
 
 ```
 Patel (C001), 4 emails from 3 addresses, 7 attachments
   Save (5):
-    02 Income / T4 - Acme Ltd - Anita.pdf          from anita.patel@work.com, Feb 21
-    02 Income / T4 - City of Toronto - Ravi.pdf    from ravi.p@gmail.com, Feb 23
-    03 Investments / T5 - TD.pdf                    from ravi.p@gmail.com, Feb 23
+    02 Income / T4 - Acme Ltd - Anita.pdf          from Anita (work), Feb 21
+    02 Income / T4 - City of Toronto - Ravi.pdf    from Ravi, Feb 23
+    03 Investments / T5 - TD.pdf                    from Ravi, Feb 23
     02 Income / T4 - Acme Ltd - Anita - corrected.pdf  ("amended" in subject), Mar 2
     09 Unsorted / scan001.pdf                       not recognised
   Duplicate, not saved (1): T4 - City of Toronto - Ravi.pdf (resent Mar 1)
   Your call (1): Charity receipts - Red Cross.pdf already there, different size
-  Links in emails, not followed (1): a Dropbox link from ravi.p@gmail.com, Mar 3
+  Links in emails, not followed (1): a Dropbox link from Ravi, Mar 3
 ```
 
 The preparer can rename, move, drop or reassign any line. With several clients, show
@@ -157,9 +157,9 @@ type to `Made by preparer`, Folder link, and leave Folder shared on blank until 
 
 **Save each file.**
 
-- Gmail attachment: `download_gmail_attachment` (message id, attachment id, file name,
-  MIME type).
-- Outlook attachment: `read_resource` on the attachment URI with `?as=file`.
+- Gmail attachment: the Gmail connector's attachment tool (message id, attachment id,
+  file name, MIME type).
+- Outlook attachment: `read_resource` on the attachment, asking for it as a file.
 - Google Drive: `create_file` with the file's content, the original MIME type,
   `disableConversionToGoogleType: true`, and the subfolder as parent. Check first that no
   file of that name exists; never overwrite.
@@ -193,7 +193,7 @@ For a folder the preparer made:
    folder only, never `Client Folders/` or `C001 Patel/`. Set Folder shared on.
    Dropbox, Box or iCloud Drive: nothing is shared from here, so give the steps and set
    Folder shared on when the preparer says it's done. Dropbox: right-click `Tax-<year>` >
-   Share > email > "Can edit" > Share. Box: right-click > Share (or box.com > Share >
+   Share > email > "Can edit" > Share. Box: right-click > Share (or the Box website > Share >
    Invite) > email > Editor > Send. iCloud Drive (Mac): right-click > Share > Collaborate,
    "Only invited people", "Can make changes"; the client needs an Apple Account.
 2. **Draft** the "Documents filed in your folder" email from
