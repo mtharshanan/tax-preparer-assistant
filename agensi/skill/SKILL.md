@@ -75,7 +75,7 @@ Match the preparer's words to one of these. Ask only what's missing.
 | "Invite the Patels" / "invite all returning clients" | Draft invite (A: client uses an AI tax organizer, B: Excel organizer) with engagement letter and consent | `references/invite.md`, `templates/invite-email.md` |
 | "The Patels signed" / "folder shared, here's the link" | Update consent, folder link, stage | `references/invite.md` |
 | "File the Patels' emails" / "check email for client documents" | Find emails from all of the client's addresses, sort attachments into the client folder (make one if needed), skip duplicates, keep corrected slips, one approval per batch; then share the folder and draft the email back | `references/email-intake.md`, `structure/email-intake.json` |
-| "Add anita@work.com to the Patels" / "who sent this?" | Add an address to Other emails; assign an unknown sender to a client | `references/email-intake.md` |
+| "Add Anita's work address to the Patels" / "who sent this?" | Add an address to Other emails; assign an unknown sender to a client | `references/email-intake.md` |
 | "Check the WhatsApp inbox" / "file the Patels' WhatsApp documents" / "set up WhatsApp" | Read chat exports and files the preparer saved in the practice's WhatsApp Inbox folder, match each to a client by number, chat name or client subfolder, file into the client folder, one approval per batch | `references/whatsapp-intake.md`, `structure/whatsapp-intake.json` |
 | "Check the Patels" / "review the Patels" | Crosscheck, review rules, workpaper, Questions from Preparer, TO-DO, roster update | `references/review.md` |
 | "What's pending for the Patels?" | Open client and preparer tasks with due dates, from the workpaper | `references/workpaper.md` |

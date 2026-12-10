@@ -6,13 +6,13 @@
     "location": "Inside the Practice folder: Tax Practice <year>/WhatsApp Inbox/. Private to the practice; never shared with a client.",
     "client_subfolders": "A subfolder of the inbox named for a client (Client ID, household name, or both, e.g. 'C001 Patel' or 'Patel') means every file in it belongs to that client. Matching is case-insensitive; a name that fits two clients is asked about.",
     "done_folder": "Filed",
-    "downloads_note": "On a computer with WhatsApp Desktop or WhatsApp Web, files clicked to download land in the computer's Downloads folder (or wherever the browser saves). Claude may look there only when the preparer points to it, and then only at files whose names match media_names below; anything else in Downloads is ignored."
+    "saved_files_note": "On a computer with WhatsApp Desktop or WhatsApp Web, files the preparer saves from a chat land in the computer's usual folder for saved files (or wherever the browser saves them). Claude may look there only when the preparer points to it, and then only at files whose names match media_names below; anything else in that folder is ignored."
   },
   "chat_export": {
     "how_to": {
       "iPhone": "Open the client's chat > tap the name at the top > Export Chat > Attach Media > Save to Files (or share to Google Drive or OneDrive) into the WhatsApp Inbox folder.",
       "Android": "Open the client's chat > More options (three dots) > More > Export chat > Include media > choose Google Drive, OneDrive or Save to device, into the WhatsApp Inbox folder.",
-      "Desktop": "WhatsApp Desktop and WhatsApp Web can't export a chat. Use the phone, or download each document from the chat into the inbox (in a client subfolder, so Claude knows whose it is)."
+      "Desktop": "WhatsApp Desktop and WhatsApp Web can't export a chat. Use the phone, or save each document from the chat into the inbox (in a client subfolder, so Claude knows whose it is)."
     },
     "zip_names": [
       "WhatsApp Chat - {name}.zip",
@@ -23,15 +23,15 @@
       "WhatsApp Chat with {name}.txt"
     ],
     "line_examples": [
-      "[21/02/2027, 10:15:33] Anita Patel: <attached: 00000012-PHOTO-2027-02-21-10-15-33.jpg>",
+      "[21/02/2027, 10:15:33] Anita Patel: attached: 00000012-PHOTO-2027-02-21-10-15-33.jpg (iPhone; the attached part sits in angle brackets)",
       "[2027-02-21, 10:15:33] Anita Patel: T4 from work",
       "21/02/2027, 10:15 - Anita Patel: DOC-20270221-WA0003.pdf (file attached)",
-      "2/21/27, 10:15 AM - +1 416 555 0123: IMG-20270221-WA0004.jpg (file attached)"
+      "2/21/27, 10:15 AM - (phone number of an unsaved contact): IMG-20270221-WA0004.jpg (file attached)"
     ],
-    "line_rules": "A message starts with a date and time (in brackets on iPhone, followed by ' - ' on Android), then the sender, a colon and the text. Lines that don't start with a date continue the message above. The sender is the name saved in the preparer's phone contacts, or the phone number when the contact isn't saved. Read the date order (day/month or month/day) from the whole file: a day above 12 settles it; if nothing does, ask. An attachment line names a file followed by '(file attached)' or inside '<attached: ...>'. '<Media omitted>', 'image omitted', 'document omitted' and the like mean the file is not in the export: list it as Missing from export.",
+    "line_rules": "A message starts with a date and time (in brackets on iPhone, followed by ' - ' on Android), then the sender, a colon and the text. Lines that don't start with a date continue the message above. The sender is the name saved in the preparer's phone contacts, or the phone number when the contact isn't saved. Read the date order (day/month or month/day) from the whole file: a day above 12 settles it; if nothing does, ask. An attachment line names a file followed by '(file attached)' or after 'attached:' inside angle brackets. 'Media omitted', 'image omitted', 'document omitted' and the like mean the file is not in the export: list it as Missing from export.",
     "caption_window_seconds": 120,
     "caption_rule": "The caption of an attachment is the text on its own message line after the file name, or else a text message from the same sender within caption_window_seconds before or after it that names a document (keywords from email-intake.json). Use the caption the way email intake uses an email's subject. A caption names one document for one attachment only; for several attachments in a row, it applies to all of them only when they are photos sent together (pages of one document).",
-    "limits_note": "WhatsApp exports only the most recent messages (tens of thousands) and attaches media only for the most recent part of the chat. Older attachments show as omitted: ask the client to resend, or download them one by one from the chat."
+    "limits_note": "WhatsApp exports only the most recent messages (tens of thousands) and attaches media only for the most recent part of the chat. Older attachments show as omitted: ask the client to resend, or save them one by one from the chat."
   },
   "media_names": {
     "_about": "File names WhatsApp gives media. They say nothing about the document, so the caption, a client subfolder or (with consent) the first page decides the type. A file with one of these names is never kept under that name in the client's folder (the dates in them would look like wrong-year documents to the organizer); it gets the naming pattern, or generic_name when unrecognised.",

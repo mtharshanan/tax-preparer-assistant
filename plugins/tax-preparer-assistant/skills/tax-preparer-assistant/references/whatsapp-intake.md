@@ -19,7 +19,7 @@ saved, moved or shared before the preparer approves the batch.
 - **Roster.** Fill the `WhatsApp` column for clients who use WhatsApp: the phone
   numbers they message from and the chat names as they appear in the preparer's phone,
   separated by `;`, each optionally followed by the first name in parentheses:
-  `+1 416 555 0123 (Anita); Ravi Patel (Ravi)`. Matching rules: `matching` in
+  `<Anita's mobile number> (Anita); Ravi Patel (Ravi)`. Matching rules: `matching` in
   `whatsapp-intake.json`. An entry belongs to one client only.
 - **Tell the preparer how to get files in**, once, in plain steps
   (`chat_export.how_to`):
@@ -30,9 +30,9 @@ saved, moved or shared before the preparer approves the batch.
   2. **Single files:** save the attachment from WhatsApp into a subfolder of the inbox
      named for the client (`WhatsApp Inbox/Patel/`). The subfolder tells Claude whose it
      is. Files saved loose in the inbox root, with no chat export, are asked about.
-  3. **WhatsApp Desktop or Web:** documents downloaded there land in the computer's
-     Downloads folder. Either move them into a client subfolder, or say "check my
-     Downloads for WhatsApp files" (only when Claude runs on that computer). Claude
+  3. **WhatsApp Desktop or Web:** documents saved there land in the computer's usual
+     folder for saved files. Either move them into a client subfolder, or say "check my
+     saved WhatsApp files" (only when Claude runs on that computer). Claude
      then looks only at files with WhatsApp's own names (`media_names`), and asks
      whose each one is.
 - Suggest, once and only if it comes up: a separate WhatsApp Business number (the free
@@ -62,7 +62,8 @@ the `Filed/` subfolder and anything the log already has (same Source and Item).
   of each attachment from `line_rules`.
 - **Files in a client subfolder**: client known; sender = "Client subfolder".
 - **Loose files in the inbox root** with no chat text: client unknown (step 3, rule 4).
-- **Downloads folder** (only when the preparer points to it): `downloads_note`.
+- **The computer's saved-files folder** (only when the preparer points to it):
+  `saved_files_note`.
 
 ## 3. Sort every file
 
@@ -134,7 +135,7 @@ reassign any line. With several clients, one approval for the whole run.
   longer than needed. Offer to move what was filed into `WhatsApp Inbox/Filed/` (where
   the storage allows moving; Google Drive may refuse to move files Claude didn't make,
   so then list them for the preparer). Never delete. Suggest once per season that the
-  preparer deletes `Filed/` and the same files from their phone or Downloads when the
+  preparer deletes `Filed/` and the same files from their phone or computer when the
   return is accepted, as their WISP says.
 - **Roster** (check for a newer copy first, `team.md` section 5; in team mode one
   Change Log row per client, such as "Filed 4 WhatsApp documents"): Next action

@@ -16,7 +16,7 @@ only noticed when two people save the same file.
 1. Each person's name, initials, work email and role (table below). The person running
    the setup is added first, as Owner unless they say otherwise.
 2. **The address clients share their folders with.** Recommend one firm address that
-   every preparer can use (a shared mailbox or group, such as `tax@firm.com`), so a
+   every preparer can use (a shared mailbox or group, such as the firm's tax address), so a
    client's folder reaches whoever is assigned, and nothing changes for the client when
    work moves between people. Without one, clients share with their assigned preparer.
 3. **Second-person review before returns go out?** No (default), Yes for every client,
@@ -108,13 +108,14 @@ more than one place: a colleague, the client, or a client's helper. Before writi
 of them:
 
 - **Cloud file** (Google Drive, OneDrive): note the file's modified time (and who
-  modified it, when the storage shows it) as you download it. Just before uploading,
-  read the modified time again. If it changed, someone else saved in between: download
+  modified it, when the storage shows it) as you open it. Just before saving it back,
+  read the modified time again. If it changed, someone else saved in between: open
   the newer copy, redo only your change on it (the cells for this client, the rows you
-  were adding), then upload. Never upload over a newer version and never write back the
+  were adding), then save. Never save over a newer version and never write back the
   whole older copy.
-- **Local or synced folder**: a file starting `~$` next to the workbook means it is open
-  in Excel. Ask the person to close it, or to check with whoever has it open, before
+- **Local or synced folder**: an Excel lock file next to the workbook (same name with a
+  tilde and dollar sign in front, which Excel makes while the file is open) means it is
+  open in Excel. Ask the person to close it, or to check with whoever has it open, before
   writing. Write nothing to it until then.
 - If the newer copy came from someone else and the storage shows who, say so in one line
   ("Priya updated the roster a minute ago; I added my change to her version").
@@ -123,8 +124,8 @@ of them:
   work the workpaper doesn't have.
 
 For the client's organizer this replaces "if the organizer is open or locked, write
-nothing": for a cloud organizer, use the newer copy; for a local one, wait for the `~$`
-file to go.
+nothing": for a cloud organizer, use the newer copy; for a local one, wait for the Excel
+lock file to go.
 
 ## 6. Change Log (team mode)
 
