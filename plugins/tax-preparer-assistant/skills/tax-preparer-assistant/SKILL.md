@@ -88,10 +88,10 @@ unless they ask for a team.
 
 - No Practice folder or roster yet: offer setup first.
 - A connector isn't connected: say which one and offer copy and paste or a local folder.
-  Never install anything.
+  Never add tools or connectors yourself.
 - The client's folder link doesn't work: say so, and offer the "Folder not shared yet"
   email. Don't search other locations.
-- The organizer plugin isn't installed and an Excel organizer is wanted: say so; offer
+- The organizer plugin isn't available here and an Excel organizer is wanted: say so; offer
   invite template A or ask the preparer for their own organizer file.
 
 ## Reference files

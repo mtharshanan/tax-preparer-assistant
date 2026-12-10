@@ -50,7 +50,7 @@ Take the needed documents and each one's subfolder from the organizer's Document
 Checklist (`Needed?` = Needed; `Save in folder`), not from the organizer plugin's data
 files, which don't hold state documents. Match files with the rules in
 tax-intake-organizer-us document-folder reference (Step D) when that plugin is
-installed. Otherwise match each Needed document to file names by its form number and
+available here. Otherwise match each Needed document to file names by its form number and
 common words (W-2, 1099-INT, 1098, 1095-A ...). A consolidated or composite brokerage
 1099 counts for 1099-INT, 1099-DIV and 1099-B and is in the right folder in either
 Income or Investments. Record each document's status on the

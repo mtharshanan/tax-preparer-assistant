@@ -5,17 +5,17 @@
 1. Find or add the client in the roster (`references/client-roster`).
 2. Pick the template in `templates/invite-email`:
    - **A** only if the preparer says the client uses Claude and wants them to use the
-     organizer plugin. A names and links that plugin (same author; disclosed in the
+     organizer plugin. A names that plugin (same author; disclosed in the
      README), so tell the preparer that before they pick it.
    - **B** otherwise, and when unsure ask. B never mentions a plugin.
 3. For **B**, build the organizer for the client:
-   - If the `tax-intake-organizer-us` plugin is installed, use its skill to build a
+   - If the `tax-intake-organizer-us` plugin is available here, use its skill to build a
      blank or lightly pre-filled organizer (name, filing status, state only). For a
      Canadian client use `tax-intake-organizer-ca` instead (name, marital status,
      province only).
    - If it isn't, say so and offer to: send template A only, or have the preparer
      attach their own organizer. If Settings `Organizers for clients` is not No (or
-     blank), also repeat the install line from `references/practice-setup` question 8 once. Do not try to recreate the organizer from memory.
+     blank), also repeat the note from `references/practice-setup` question 8 once. Do not try to recreate the organizer from memory.
    - Save the file to `Clients/<id>/` in the Practice folder and attach it.
 4. Attach the engagement letter and consent from `Templates/`, filled in for this
    client (the preparer's own forms, or the samples they chose at setup).

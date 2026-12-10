@@ -7,5 +7,5 @@ statement consolidation for Schedule C / E (T2125 / T776), a private
 workpaper, a client TO-DO file and task lists with deadlines. Optional team features for
 small firms.
 
-Full description, installation, usage and privacy are in the plugin's listing and
+Full description, setup, usage and privacy are in the plugin's listing and
 its source repository (tax-preparer-assistant by mtharshanan on GitHub).

@@ -2,7 +2,7 @@
 
 `tax-intake-organizer-us` and `tax-intake-organizer-ca` (the client's plugins, for US
 and Canadian returns) and `tax-preparer-assistant` (the preparer's plugin) are
-**independent**. None needs another installed. They work together only through files in
+**independent**. None needs the others. They work together only through files in
 the client's `Tax-<year>` folder, described here. All three repositories keep an
 identical copy of this file. A change to anything below bumps the contract version in
 all of them. "The organizer" below means either client plugin.
