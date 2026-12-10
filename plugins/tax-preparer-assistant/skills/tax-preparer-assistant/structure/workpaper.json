@@ -1,5 +1,5 @@
 {
-  "_about": "Layout of a client's private workpaper, 'Workpaper <year> - <Client ID> <Household>.xlsx', kept in the Practice folder under Clients/<Client ID> <Household>/. Preparer only; never put it in the client's folder. Built with the xlsx skill following references/workpaper.md. Entries marked \"team\" are added only in team mode with second-person review (references/team.md).",
+  "_about": "Layout of a client's private workpaper, 'Workpaper <year> - <Client ID> <Household>.xlsx', kept in the Practice folder under Clients/<Client ID> <Household>/. Preparer only; never put it in the client's folder. Built with the xlsx skill following references/workpaper. Entries marked \"team\" are added only in team mode with second-person review (references/team).",
   "file_name": "Workpaper {year} - {client_id} {household}.xlsx",
   "sheets": [
     {
@@ -32,7 +32,7 @@
     {
       "name": "Firm Review",
       "team": true,
-      "about": "Reviewer's notes on the prepared return and the preparer's answers (references/team.md section 7). Added the first time the client is sent to review. No SSNs, SINs or account numbers; amounts only as the reviewer types them from the tax software.",
+      "about": "Reviewer's notes on the prepared return and the preparer's answers (references/team section 7). Added the first time the client is sent to review. No SSNs, SINs or account numbers; amounts only as the reviewer types them from the tax software.",
       "columns": ["#", "Area", "Reviewer note", "Raised by", "Raised on", "Preparer response", "Status (Open / Fixed / Accepted as is)", "Closed on"]
     },
     {

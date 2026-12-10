@@ -16,7 +16,7 @@ Layout and category data: `structure/bank-statements.json`.
 This is the one command that reads amounts out of client documents, so it has its own
 consent, on top of the review's.
 
-1. Roster Consent must be Signed and not expired (as in `review.md`).
+1. Roster Consent must be Signed and not expired (as in `review`).
 2. Roster **May read statements?** must be Yes. It is Yes only when the client's signed
    consent covers reading statement transactions (the sample consent has its own
    checkbox for this, separate from opening documents) and the preparer has recorded
@@ -28,7 +28,7 @@ consent, on top of the review's.
 
 ## 1. Find the statements
 
-Look in the client's folder (`client-roster.md` for the folder types) and its
+Look in the client's folder (`client-roster` for the folder types) and its
 subfolders, usually `04 Business` and `05 Home & Property`. A statement is a file whose
 name holds one of the `statement_name_words` in `structure/bank-statements.json`, or a
 CSV, OFX, QFX or QBO export, or a file the preparer points to. If the preparer
@@ -123,7 +123,7 @@ With the `xlsx` skill, following `structure/bank-statements.json`. Save it as
 `Bank Statements <year> - <Client ID> <Household>.xlsx` in the Practice folder under
 `Clients/<Client ID> <Household>/`, next to the workpaper. It is preparer-only, like the
 workpaper: never put it in, or link it from, the client's folder, and never attach it
-to an email. Check for a newer copy before saving over an earlier build (`team.md`,
+to an email. Check for a newer copy before saving over an earlier build (`team`,
 section 5).
 
 - Totals are formulas over the Transactions sheet (SUMIFS on Final category, Activity
@@ -143,7 +143,7 @@ typed. Never wipe the preparer's work. Say how many rows were added.
   Bank statements), and a Summary note "Bank statements: <n> accounts, <n>
   transactions, <n> flags, built <date>".
 - **Client questions:** questions the preparer picks go to the organizer's `Questions
-  from Preparer` sheet or the client's TO-DO file (`review.md`, sections 5 and 6), as
+  from Preparer` sheet or the client's TO-DO file (`review`, sections 5 and 6), as
   "Deposit of 4,500.00 on Mar 3 into checking ••1234: what was it?". Only the ones the
   preparer approves, never all flags automatically. Missing months become a TO-DO
   ("Send the April and May statements for checking ••1234").
@@ -160,4 +160,4 @@ typed. Never wipe the preparer's work. Say how many rows were added.
 - Statement amounts are copied as read; every total depends on the statements being
   complete, which the reconciliation and missing-month checks are there to show.
 - Line numbers in `structure/bank-statements.json` are marked `verify` until checked
-  against the year's forms (`annual-update.md`).
+  against the year's forms (`annual-update`).

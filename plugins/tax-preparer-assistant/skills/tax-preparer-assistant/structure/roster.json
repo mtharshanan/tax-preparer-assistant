@@ -1,5 +1,5 @@
 {
-  "_about": "Layout of 'Client Roster <year>.xlsx' in the preparer's Practice folder. Claude builds it with the built-in xlsx skill following references/client-roster.md. One row per client household. Never store full SSNs or SINs, bank or brokerage account numbers, or passwords. Entries marked \"team\": true are added only when the firm turns on team mode (references/team.md); a solo preparer's roster never has them.",
+  "_about": "Layout of 'Client Roster <year>.xlsx' in the preparer's Practice folder. Claude builds it with the built-in xlsx skill following references/client-roster. One row per client household. Never store full SSNs or SINs, bank or brokerage account numbers, or passwords. Entries marked \"team\": true are added only when the firm turns on team mode (references/team); a solo preparer's roster never has them.",
   "file_name": "Client Roster {year}.xlsx",
   "stages": [
     {"name": "Invited", "waiting_on": "Client", "next": "Consent signed", "meaning": "Invite email sent"},
@@ -38,7 +38,7 @@
         {"id": "consent_date", "header": "Consent date", "type": "date"},
         {"id": "consent_expires", "header": "Consent expires", "type": "date", "note": "Default one year after signing unless the form says otherwise"},
         {"id": "read_documents", "header": "May open documents?", "type": "choice", "choices": ["No", "Yes"], "note": "Yes only when the signed consent covers it and the client agreed. Default No."},
-        {"id": "read_statements", "header": "May read statements?", "type": "choice", "choices": ["No", "Yes"], "note": "Yes only when the signed consent covers reading bank and card statement transactions (its own checkbox) and the preparer recorded it. Default No. Needed for references/bank-statements.md."},
+        {"id": "read_statements", "header": "May read statements?", "type": "choice", "choices": ["No", "Yes"], "note": "Yes only when the signed consent covers reading bank and card statement transactions (its own checkbox) and the preparer recorded it. Default No. Needed for references/bank-statements."},
         {"id": "stage", "header": "Stage", "type": "stage"},
         {"id": "waiting_on", "header": "Waiting on", "type": "choice", "choices": ["Client", "Preparer", "IRS", "CRA", "None"], "note": "IRS or CRA while a filed return awaits acceptance. Team mode adds Reviewer.", "team_choices": ["Reviewer"]},
         {"id": "next_action", "header": "Next action", "type": "text"},
@@ -69,7 +69,7 @@
     },
     {
       "name": "Email Intake",
-      "about": "Log of every client email attachment seen by email intake (references/email-intake.md). Columns in structure/email-intake.json log_sheet. Added the first time email intake runs."
+      "about": "Log of every client email attachment seen by email intake (references/email-intake). Columns in structure/email-intake.json log_sheet. Added the first time email intake runs."
     },
     {
       "name": "Staff",
@@ -87,7 +87,7 @@
     {
       "name": "Change Log",
       "team": true,
-      "about": "One row per write Claude makes for a team member (references/team.md section 6). No SSNs, SINs, account numbers, amounts or document content.",
+      "about": "One row per write Claude makes for a team member (references/team section 6). No SSNs, SINs, account numbers, amounts or document content.",
       "columns": [
         {"id": "when", "header": "Date and time", "type": "datetime"},
         {"id": "who", "header": "Who", "type": "staff"},
@@ -115,7 +115,7 @@
         {"id": "nudge_days", "label": "Days before a follow-up nudge", "default": 7},
         {"id": "doc_deadline", "label": "Ask clients for documents by", "default": "{year+1}-03-01"},
         {"id": "label_filed_emails", "label": "Label emails after filing their attachments", "choices": ["No", "Yes"], "default": "No"},
-        {"id": "organizers_for_clients", "label": "Organizers for clients", "choices": ["No", "US", "Canada", "Both"], "default": "No", "note": "Whether the preparer builds organizers for clients themselves (practice-setup.md question 8); blank in older rosters = ask at the first template B invite"},
+        {"id": "organizers_for_clients", "label": "Organizers for clients", "choices": ["No", "US", "Canada", "Both"], "default": "No", "note": "Whether the preparer builds organizers for clients themselves (references/practice-setup question 8); blank in older rosters = ask at the first template B invite"},
         {"id": "signature", "label": "Email signature"},
         {"id": "team_mode", "label": "Team mode", "choices": ["Off", "On"], "default": "Off"},
         {"id": "share_with", "label": "Address clients share their folders with", "team": true, "note": "A firm address every preparer can use; blank = the assigned preparer's email"},

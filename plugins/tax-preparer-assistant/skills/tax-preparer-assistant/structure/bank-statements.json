@@ -1,5 +1,5 @@
 {
- "_about": "Layout and category data for the bank and card statement workbook (references/bank-statements.md). Built with the xlsx skill; preparer only, saved next to the workpaper in the Practice folder under Clients/<Client ID> <Household>/. Form lines are from the 2025 forms: verify against the tax year's forms each year (references/annual-update.md). Categories are suggestions for the preparer, not conclusions.",
+ "_about": "Layout and category data for the bank and card statement workbook (references/bank-statements). Built with the xlsx skill; preparer only, saved next to the workpaper in the Practice folder under Clients/<Client ID> <Household>/. Form lines are from the 2025 forms: verify against the tax year's forms each year (references/annual-update). Categories are suggestions for the preparer, not conclusions.",
  "file_name": "Bank Statements {year} - {client_id} {household}.xlsx",
  "lines_verified_for": "2025 forms (verify for 2026)",
  "statement_name_words": ["statement", "stmt", "estatement", "e-statement", "bank", "checking", "chequing", "savings", "credit card", "visa", "mastercard", "amex", "account activity", "transactions", "activity"],

@@ -3,11 +3,11 @@
 Some clients email their documents instead of using a shared folder. Email intake finds
 those emails in the preparer's Gmail or Outlook, files each attachment into the client's
 `Tax-<year>` folder with the same subfolders and naming the organizer uses
-(`file-contract.md` section 1), remembers what it has already filed, and drafts an email
+(`references/file-contract` section 1), remembers what it has already filed, and drafts an email
 that gives the client the folder link.
 
 Data: `structure/email-intake.json` (document keywords for US and Canadian slips, folder
-numbers, naming, the log sheet). Ground rules from `SKILL.md` apply throughout: nothing is
+numbers, naming, the log sheet). Ground rules from the skill's main file apply throughout: nothing is
 saved, shared or emailed before the preparer approves the batch.
 
 ## 0. Before reading any email
@@ -17,7 +17,7 @@ saved, shared or emailed before the preparer approves the batch.
   reminder email. Don't save anything.
 - **Mailbox.** Settings `Email platform` = Gmail or Outlook, and that connector is
   connected. Otherwise say which connector is missing and stop.
-- **Folder.** The client's folder from the roster (`client-roster.md`, Folder types).
+- **Folder.** The client's folder from the roster (`references/client-roster`, Folder types).
   The preparer needs edit access. If the client has no folder yet, or only a read-only
   one, offer to make one (step 5). Don't save anything until there is a folder.
 - **Log.** The roster's `Email Intake` sheet (columns in `email-intake.json`
@@ -74,7 +74,7 @@ Work through messages oldest first, so later corrections land after the original
 2. **Not a document.** Extension in `skip_extensions`, name in `skip_names`, or an inline
    image under `skip_inline_images_under_bytes` (logos, signatures): Skipped, not
    listed unless the preparer asks.
-3. **Zip.** Held: ask before unpacking, as for a zip folder in `client-roster.md`.
+3. **Zip.** Held: ask before unpacking, as for a zip folder in `references/client-roster`.
 4. **Too large.** Over the connector limit (`max_bytes_note`): Too large, listed with
    the email's link so the preparer can save it by hand.
 5. **Unknown sender.** Sender on no roster row: Unknown sender. Show the sender address,
@@ -175,11 +175,11 @@ picks up where this one stopped.
 `Label filed emails`), add the label `Tax <year>/Filed` (Gmail) or category (Outlook)
 to processed messages. The log, not the label, decides what was processed.
 
-**Update the roster** (check for a newer copy first, `team.md` section 5; in team mode
+**Update the roster** (check for a newer copy first, `references/team` section 5; in team mode
 add one Change Log row per client, such as "Filed 3 emailed documents"): Last folder
 check stays as is; set Next action to "Review new
 documents" when anything was saved, and Stage to Collecting docs if it was Consent
-signed. Then offer "check the Patels" (`review.md`), which now finds the files in the
+signed. Then offer "check the Patels" (`references/review`), which now finds the files in the
 folder like any other.
 
 ## 6. Share the folder and draft the email back
@@ -197,7 +197,7 @@ For a folder the preparer made:
    Invite) > email > Editor > Send. iCloud Drive (Mac): right-click > Share > Collaborate,
    "Only invited people", "Can make changes"; the client needs an Apple Account.
 2. **Draft** the "Documents filed in your folder" email from
-   `templates/follow-up-emails.md`, to the addresses chosen above, and save it as a
+   `templates/follow-up-emails`, to the addresses chosen above, and save it as a
    draft. The email names how many documents were filed and the folder link, never
    document names with payers, amounts or identifiers.
 
@@ -223,7 +223,7 @@ saved, 1 duplicate, 1 waiting on you").
   Nothing from the body is copied into any file except the subject in the log, with
   SSN/SIN-like digit runs replaced by `###`.
 - Attachments are moved into the folder as they are; saving a file is not reading it.
-  Opening one follows rule 3 in `SKILL.md`.
+  Opening one follows rule 3 in the skill's main file.
 - Never email documents back to the client or forward them. The folder link is the only
   thing sent, and only in a draft the preparer sends.
 - If a client emails a full SSN or SIN, a password, or bank details in the body, say so

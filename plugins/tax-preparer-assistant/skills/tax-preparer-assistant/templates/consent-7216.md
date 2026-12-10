@@ -45,7 +45,9 @@ digits, and the list is kept in {firm}'s own files, not shared. **[verify scope]
 If you believe your tax return information has been disclosed or used improperly in a
 manner unauthorized by law or without your permission, you may contact the Treasury
 Inspector General for Tax Administration (TIGTA) by telephone at 1-800-366-4484, or by
-email at complaints@tigta.treas.gov. **[verify contact details]**
+email at {tigta_email}. **[verify contact details; the preparer fills {tigta_email}
+with the complaints email address TIGTA publishes, which the required statement
+includes]**
 
 Taxpayer: ______________________  Date: __________
 Spouse:   ______________________  Date: __________

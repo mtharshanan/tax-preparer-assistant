@@ -17,8 +17,8 @@ Build it with the `xlsx` skill the first time a client is reviewed:
 
 **Team mode.** The Summary gets the `team_rows` (Assigned to, Prepared by, Reviewer,
 Review status, Reviewed by / on), and the Firm Review sheet is added the first time the
-client is sent to review (`team.md`, section 7). Colleagues may have the workpaper open:
-check for a newer copy before saving (`team.md`, section 5).
+client is sent to review (`references/team`, section 7). Colleagues may have the workpaper open:
+check for a newer copy before saving (`references/team`, section 5).
 
 Keep it small: findings and decisions, not copies of client documents. No full SSNs,
 account numbers, or amounts copied from documents. Prior Year figures are typed by the

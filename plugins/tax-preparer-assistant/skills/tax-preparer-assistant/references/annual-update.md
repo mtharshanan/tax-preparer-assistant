@@ -9,7 +9,7 @@ Each year (October to November):
 2. Review `structure/review-rules.json`: update `tax_year`, refresh every rule marked
    `verify` against the new year's law, add rules for new provisions, and retire
    expired ones (keep the id unused).
-3. Check `references/file-contract.md` still matches the current organizer release.
+3. Check `references/file-contract` still matches the current organizer release.
    If the organizer changed a sheet name, defined name or column, bump the contract
    version in both repositories.
 4. Review `structure/email-intake.json`: new or renamed US and Canadian slips, and any
