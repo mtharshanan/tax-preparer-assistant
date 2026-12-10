@@ -19,17 +19,17 @@
   `S_<id>` so other formulas can use it.
 - Entries marked `"team": true` in `roster.json` (Staff and Change Log sheets, the team
   columns, In review, team Settings rows, the Dashboard team block) are left out unless
-  the firm has turned on team mode (`team.md`).
+  the firm has turned on team mode (`references/team`).
 
 **Saving.** Read the roster, change only the rows and cells the command touches, and
-check for a newer copy before saving (`team.md`, section 5). Never write back a whole
+check for a newer copy before saving (`references/team`, section 5). Never write back a whole
 roster from an earlier read.
 
 ## Adding a client
 
 Ask for household name, contact name, email, any other addresses the household emails
-from (spouse, work account; see `email-intake.md`), for WhatsApp senders their numbers
-and chat names (`whatsapp-intake.md`), last-4 SSN or SIN (optional),
+from (spouse, work account; see `references/email-intake`), for WhatsApp senders their numbers
+and chat names (`references/whatsapp-intake`), last-4 SSN or SIN (optional),
 returning client, and how they will share (Drive / OneDrive / Dropbox / Box / iCloud
 Drive / local / zip / email / WhatsApp / not yet). For clients who will email or WhatsApp documents, set Folder type to Not shared yet;
 email or WhatsApp intake makes the folder when the first documents arrive. Give the next free
@@ -70,16 +70,16 @@ In prep ↔ Waiting on client and, with second-person review, In prep ↔ In rev
   elsewhere).
 - **E-filed** needs Stage 8879 signed first (the signed Form 8879 in the US, T183 in
   Canada). Claude never marks a return e-filed without it.
-- **With second-person review** (`team.md`, section 7): Client review and E-filed need
+- **With second-person review** (`references/team`, section 7): Client review and E-filed need
   Review status = Approved by someone other than Prepared by.
 
 ## "Who's stuck?" and "Check all clients"
 
 - In team mode, each line also shows the assignee's initials, and "my" versions
-  ("check my clients") cover only clients Assigned to the person working (`team.md`).
+  ("check my clients") cover only clients Assigned to the person working (`references/team`).
 - "Who's stuck?": read the Dashboard and list, oldest first, clients overdue or waiting
   more than `nudge_days`, with one suggested action each.
-- "Check all clients": run the folder crosscheck (`review.md`, steps 1 to 3 only) for
+- "Check all clients": run the folder crosscheck (`references/review`, steps 1 to 3 only) for
   every client in Collecting docs or Waiting on client, update their roster rows, and
   report one line per client. Offer the full review only for clients whose documents
   are all in. Work through clients one at a time and stop to report if a connector

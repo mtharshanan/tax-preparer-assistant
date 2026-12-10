@@ -8,13 +8,13 @@ return, compute tax, or tell anyone they qualify for anything.
 
 - Roster Consent must be Signed and not expired. If not, stop, say so, and offer the
   consent reminder email.
-- Find the folder from the roster's Folder type and link (`client-roster.md`). If it
+- Find the folder from the roster's Folder type and link (`references/client-roster`). If it
   can't be reached, say which step failed and offer the "Folder not shared yet" email.
-- Open or create the workpaper (`workpaper.md`).
+- Open or create the workpaper (`references/workpaper`).
 
 ## 1. Find the files (names only)
 
-List the folder and its subfolders. Identify by name (`file-contract.md` section 1):
+List the folder and its subfolders. Identify by name (`references/file-contract` section 1):
 the organizer (`00 START HERE ...xlsx`, or `00 Organizer/`, or any `.xlsx` with a
 `Screening` sheet), `00 For your preparer.txt`, `00 TO-DO from your preparer.xlsx`, and
 the document files. Skip `00 For helpers.txt` (the client's guide for family members
@@ -29,7 +29,7 @@ organizer" (or offer to send one).
 
 ## 2. Read the organizer
 
-Read by defined name and sheet name, never by cell address (`file-contract.md`
+Read by defined name and sheet name, never by cell address (`references/file-contract`
 section 2):
 
 - Every `Q_<id>` screening answer.
@@ -49,7 +49,7 @@ account numbers from a document into any file.
 Take the needed documents and each one's subfolder from the organizer's Document
 Checklist (`Needed?` = Needed; `Save in folder`), not from the organizer plugin's data
 files, which don't hold state documents. Match files with the rules in
-tax-intake-organizer-us `references/document-folder.md` Step D when that plugin is
+tax-intake-organizer-us document-folder reference (Step D) when that plugin is
 installed. Otherwise match each Needed document to file names by its form number and
 common words (W-2, 1099-INT, 1098, 1095-A ...). A consolidated or composite brokerage
 1099 counts for 1099-INT, 1099-DIV and 1099-B and is in the right folder in either
@@ -99,14 +99,14 @@ reword items. Nothing is written to the client's folder before they approve.
 1. **Workpaper**: Documents, Review, Due Diligence, Preparer Tasks, Client Tasks (with
    First asked = today), Summary.
 2. **Organizer**: add or replace the `Questions from Preparer` sheet only, columns as in
-   `file-contract.md`. Keep existing rows and the client's answers; append new
+   `references/file-contract`. Keep existing rows and the client's answers; append new
    questions; mark rows whose issue is resolved as Done. Optionally add a cell comment
    starting `Preparer:` on a specific organizer cell the question is about. Never change
    any other cell. The client, their helpers or a colleague may have it open: check for
    a newer copy just before saving and redo the change on it; if a local copy is open in
-   Excel (an Excel lock file next to it), write nothing until it's closed (`team.md`, section 5).
+   Excel (an Excel lock file next to it), write nothing until it's closed (`references/team`, section 5).
 3. **TO-DO file**: write `00 TO-DO from your preparer.xlsx` in the folder root per
-   `file-contract.md` section 3. Re-read it just before writing, so rows the client
+   `references/file-contract` section 3. Re-read it just before writing, so rows the client
    marked Sent a moment ago are kept; replace the rest with the current list. Set
    `TODO_open_count`.
 4. **Roster**: Last folder check, Docs received ("14 of 17"), Open client items, Open
@@ -122,7 +122,7 @@ the client list in the nudge email draft instead (still no amounts or SSNs).
 
 One short message: documents received, top 3 client items, flags count, due diligence
 open, and the next step. Offer to draft the nudge email
-(`templates/follow-up-emails.md`).
+(`templates/follow-up-emails`).
 
 ## When the client answers
 

@@ -7,7 +7,7 @@ document into the right client's `Tax-<year>` folder, the same way email intake 
 
 Data: `structure/whatsapp-intake.json` (inbox, chat export formats, WhatsApp file names,
 the log sheet) plus `structure/email-intake.json` for document keywords, folders,
-correction markers and naming. Ground rules from `SKILL.md` apply throughout: nothing is
+correction markers and naming. Ground rules from the skill's main file apply throughout: nothing is
 saved, moved or shared before the preparer approves the batch.
 
 ## 0. Setup (once)
@@ -44,7 +44,7 @@ saved, moved or shared before the preparer approves the batch.
   client without it, list only what arrived (sender, date, number of files) and offer
   the consent reminder email. Don't move or save anything for that client.
 - **Folder.** The client's folder from the roster, with edit access. No folder yet, or a
-  read-only one: offer to make one, as in `email-intake.md` step 5.
+  read-only one: offer to make one, as in `references/email-intake` step 5.
 - **Log.** The roster's `WhatsApp Intake` sheet (`log_sheet` columns). Add it the first
   time, after the Email Intake sheet if there is one, else after Settings.
 
@@ -88,7 +88,7 @@ Oldest message first, so later corrections land after the originals.
    rules: the file name first (after dropping an iPhone number prefix,
    `prefix_note`), then the caption. WhatsApp's own names (`media_names`) say nothing,
    so for those the caption is all there is. Prefer the client's country on a tie.
-6. **Opt-in content check**, exactly as in `email-intake.md` step 3.7: only with May
+6. **Opt-in content check**, exactly as in `references/email-intake` step 3.7: only with May
    open documents? = Yes, only for files still unrecognised or without a payer or
    person, first page only, form type, issuer, whose slip, corrected or not. Never copy
    amounts or identifiers.
@@ -97,7 +97,7 @@ Oldest message first, so later corrections land after the originals.
    `generic_name` (`WhatsApp photo - Anita - 3.jpg`) in 09 Unsorted, never its WhatsApp
    name, since the date in it would look like a wrong-year document. Other unrecognised
    files keep their own name, cleaned of SSN/SIN-like digit runs.
-8. **Duplicate or correction**: the same rules as `email-intake.md` step 3.9, against
+8. **Duplicate or correction**: the same rules as `references/email-intake` step 3.9, against
    the log, the Email Intake log and the files already in the target subfolder. A
    client who sends the same slip by email and by WhatsApp gets it filed once.
 
@@ -124,7 +124,7 @@ reassign any line. With several clients, one approval for the whole run.
 
 ## 5. Save (after approval)
 
-- Make the client's folder first if needed (`email-intake.md` step 5).
+- Make the client's folder first if needed (`references/email-intake` step 5).
 - Copy each file into its subfolder under its new name: Google Drive `create_file`
   with the content, the original MIME type and `disableConversionToGoogleType: true`;
   OneDrive `sharepoint_upload_file` with `conflictBehavior: fail`; a local or synced
@@ -137,17 +137,17 @@ reassign any line. With several clients, one approval for the whole run.
   so then list them for the preparer). Never delete. Suggest once per season that the
   preparer deletes `Filed/` and the same files from their phone or computer when the
   return is accepted, as their WISP says.
-- **Roster** (check for a newer copy first, `team.md` section 5; in team mode one
+- **Roster** (check for a newer copy first, `references/team` section 5; in team mode one
   Change Log row per client, such as "Filed 4 WhatsApp documents"): Next action
   "Review new documents" when anything was saved; Stage Collecting docs if it was
-  Consent signed. Then offer "check the Patels" (`review.md`).
+  Consent signed. Then offer "check the Patels" (`references/review`).
 
 ## 6. Let the client know
 
 Nothing is sent from here, and never by WhatsApp. Offer either:
 
-- the "Documents filed in your folder" email (`templates/follow-up-emails.md`), as a
-  draft, after sharing a folder the preparer made (`email-intake.md` step 6); or
+- the "Documents filed in your folder" email (`templates/follow-up-emails`), as a
+  draft, after sharing a folder the preparer made (`references/email-intake` step 6); or
 - the short "WhatsApp reply" text from the same file, for the preparer to paste into
   the chat. It gives the count and the folder link, never document names with payers,
   amounts or identifiers.
@@ -167,7 +167,7 @@ per client ("Patel: 6 saved, 1 duplicate, 1 to resend").
   digit runs replaced by `###`. The chat text and zip are never copied into a client's
   folder.
 - Saving a file into the client's folder is not reading it; opening one follows rule 3
-  in `SKILL.md`.
+  in the skill's main file.
 - If a caption or nearby message holds a full SSN or SIN, a password or bank details,
   tell the preparer once (without repeating it), suggest asking the client to use the
   shared folder or a call instead, and copy none of it.

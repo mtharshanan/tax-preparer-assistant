@@ -37,7 +37,7 @@ Then, after the owner's yes on the list of changes:
 - **Share the Practice folder** with each new staff email as editor, after the owner
   confirms the list. Share the `Tax Practice <year>` folder only, never a parent folder,
   and never with "anyone with the link". Clients never get access to it. On Dropbox,
-  Box or iCloud Drive, give the owner the service's share steps (`email-intake.md`
+  Box or iCloud Drive, give the owner the service's share steps (`references/email-intake`
   section 6) instead; each colleague then uses their own synced copy.
 - Add the staff to the WISP outline's "who has access" line if the firm keeps one.
 

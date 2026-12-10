@@ -21,10 +21,10 @@ Run once per preparer, and again at the start of each season.
    (section 4) and record "In progress".
 6. The date you want client documents by (default March 1).
 7. Do any clients email you their documents? If yes, email intake can file them
-   (`email-intake.md`). Ask whether to label processed emails `Tax <year>/Filed`
+   (`references/email-intake`). Ask whether to label processed emails `Tax <year>/Filed`
    (Settings `Label filed emails`, default No). Do any send them by WhatsApp? If yes,
    make a `WhatsApp Inbox/` folder and record it in Settings `WhatsApp inbox`
-   (`whatsapp-intake.md` section 0).
+   (`references/whatsapp-intake` section 0).
 8. Will you build organizers for clients yourself (for clients who won't use an AI
    assistant, or to fill one in with them)? Record US, Canada, Both or No in Settings
    `Organizers for clients`. If yes and the organizer isn't available here, say: "To
@@ -42,8 +42,8 @@ Never install anything.
 Tax Practice <year>/
   Client Roster <year>.xlsx          roster, dashboard, settings
   Templates/
-    Engagement letter.md             from templates/engagement-letter.md
-    Consent.md                       from templates/consent-7216.md
+    Engagement letter.docx           from templates/engagement-letter
+    Consent.docx                     from templates/consent-7216
   Clients/
     C001 Patel/                      one per client: workpaper, unpacked zips, notes
   Client Folders/                    only if needed: Tax-<year> folders made for clients
@@ -52,15 +52,15 @@ Tax Practice <year>/
 ```
 
 Build `Client Roster <year>.xlsx` from `structure/roster.json` (see
-`client-roster.md`) and fill the Settings sheet.
+`references/client-roster`) and fill the Settings sheet.
 
 Ask once: "Do you want to use your own engagement letter and consent form, or start
 from the plugin's samples?" The preparer chooses and is responsible for the documents
 they send; the plugin only tracks whether they were sent and signed.
 
 - **Own forms** (recommended for established practices): record their paths in Settings.
-- **Samples**: copy the two files from `templates/` into `Templates/` with the firm
-  details filled in, and say once: "These are samples, not legal advice. You're
+- **Samples**: make the two Word documents in `Templates/` from the samples in
+  `templates/` (the `docx` skill), with the firm details filled in, and say once: "These are samples, not legal advice. You're
   responsible for adapting them to your practice and the current rules before sending."
   Record "Samples" in Settings. No further reminders.
 

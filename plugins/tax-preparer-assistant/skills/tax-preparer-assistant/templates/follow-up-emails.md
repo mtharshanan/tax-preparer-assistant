@@ -44,7 +44,7 @@ I haven't received access to your Tax-{tax_year} folder yet. In Claude you can s
 
 ## Documents filed in your folder
 
-For clients who email their documents (`references/email-intake.md`). For documents
+For clients who email their documents (`references/email-intake`). For documents
 that came by WhatsApp, write "you sent" instead of "you emailed".
 
 **Subject:** Your {tax_year} tax documents are in one folder
@@ -63,7 +63,7 @@ email and keeps everything in one place. {duplicate_sentence}
 
 ## WhatsApp reply
 
-For clients who send documents by WhatsApp (`references/whatsapp-intake.md`). A short
+For clients who send documents by WhatsApp (`references/whatsapp-intake`). A short
 text the preparer pastes into the chat; Claude never sends it. Only the count and the
 link, never document names, payers or amounts.
 
@@ -101,7 +101,7 @@ Good news: the IRS{and_state} accepted your {tax_year} return on {accepted_on}.
 
 ---
 
-Placeholders: `{share_email}` as in `invite-email.md` (the firm's share address in team
+Placeholders: `{share_email}` as in `templates/invite-email` (the firm's share address in team
 mode, else the reply-to email); `{n}` open To-Do rows; `{is_are}` "is" or "are" to match; `{earliest_due}`
 the earliest Due among them; `{folder_link_sentence}` " (link: <folder link>)" when the
 roster has a shareable link, else empty; `{sent_on}` the date the forms were sent;
