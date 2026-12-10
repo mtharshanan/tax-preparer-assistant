@@ -29,9 +29,8 @@ plugin that builds a personal checklist and organizer for you, so nothing gets m
 - Consent form: lets me use your information to prepare your return, including with
   the software tools I use. Please read it before signing.
 
-**2. Install the organizer (5 minutes)**
-- In Claude, open the plugin directory and add **tax-intake-organizer-us**.
-- Say: "Build my {tax_year} tax organizer and set up a Tax-{tax_year} folder in
+**2. Build your organizer (5 minutes)**
+- With the free **tax-intake-organizer-us** organizer in Claude, say: "Build my {tax_year} tax organizer and set up a Tax-{tax_year} folder in
   {storage_hint}. My preparer is {preparer_name}, {share_email}."
 - Claude asks a few questions, builds the organizer, and creates the folder.
 

@@ -54,24 +54,24 @@ FIXES = [
     ("templates/follow-up-emails.md", "In Claude you can say", "In your AI assistant you can say"),
     ("references/invite.md",
      "the preparer says the client uses Claude and wants them to use the\n"
-     "     organizer plugin. A names and links that plugin (same author; disclosed in the\n"
+     "     organizer plugin. A names that plugin (same author; disclosed in the\n"
      "     README), so tell the preparer that before they pick it.",
      "the preparer says the client uses an AI assistant and wants them to use\n"
      "     the tax organizer. A names that organizer (same author as this skill; disclosed\n"
      "     in the listing), so tell the preparer that before they pick it."),
     ("references/invite.md", "B never mentions a plugin.", "B never mentions the organizer or any AI tool."),
     ("references/invite.md",
-     "If the `tax-intake-organizer-us` plugin is installed, use its skill to build a",
+     "If the `tax-intake-organizer-us` plugin is available here, use its skill to build a",
      "If a tax organizer skill is available to you (`assistant-differences.md`,\n"
      "     \"The client's organizer\"), use it to build a"),
     ("references/practice-setup.md",
      "so they need Claude running there (desktop app or Claude\n   Code)",
      "so they need an assistant\n   running on this computer with access to that folder"),
     ("references/practice-setup.md",
-     "add the free organizer from the plugin directory:\n"
+     "\"The free organizer is in the plugin directory:\n"
      "   tax-intake-organizer-us for US clients, tax-intake-organizer-ca for Canadian\n"
      "   clients.\"",
-     "add the free organizer skill from Agensi:\n"
+     "\"The free organizer skill is on Agensi:\n"
      "   Tax Organizer & Document Checklist (US) for US clients, Tax Organizer & Document\n"
      "   Checklist (Canada) for Canadian clients. The same organizer is also in\n"
      "   Claude's plugin directory as tax-intake-organizer-us and tax-intake-organizer-ca.\""),

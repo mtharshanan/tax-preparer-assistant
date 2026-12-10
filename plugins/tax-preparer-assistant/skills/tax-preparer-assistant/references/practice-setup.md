@@ -25,14 +25,14 @@ Run once per preparer, and again at the start of each season.
    (Settings `Label filed emails`, default No).
 8. Will you build organizers for clients yourself (for clients who won't use an AI
    assistant, or to fill one in with them)? Record US, Canada, Both or No in Settings
-   `Organizers for clients`. If yes and the organizer isn't available here, say: "To
-   build organizers yourself, add the free organizer from the plugin directory:
+   `Organizers for clients`. If yes and the organizer isn't available here, say once:
+   "The free organizer is in the plugin directory:
    tax-intake-organizer-us for US clients, tax-intake-organizer-ca for Canadian
-   clients." Mention it once; don't install it yourself.
+   clients." Don't add it yourself.
 
 Check the needed connectors are connected (Google Drive / Gmail / Google Calendar, or
 Microsoft 365). If one is missing, say which and offer copy-and-paste for that step.
-Never install anything.
+Never add tools or connectors yourself.
 
 ## 2. Create the Practice folder
 
