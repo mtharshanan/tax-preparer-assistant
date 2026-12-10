@@ -12,7 +12,7 @@ decide what a client qualifies for. The preparer's own tax software and judgment
 It works on its own. Clients may use the free `tax-intake-organizer-us` plugin (or
 `tax-intake-organizer-ca` for Canadian returns), an Excel organizer the preparer sends,
 or neither. The two plugins share files only, as
-described in `references/file-contract.md`.
+described in `references/file-contract`.
 
 The plugin ships no scripts. Claude builds and edits workbooks with the built-in `xlsx`
 skill and uses the preparer's connected Google (Drive, Gmail, Calendar) or Microsoft 365
@@ -44,10 +44,10 @@ Claude gives.
 7. **Hard gates.** No Collecting docs before consent; never mark a return E-filed before
    the signed e-file authorization is logged (Form 8879 in the US, T183 in Canada). With
    second-person review on, no Client review or E-filed before a different person
-   approves (`references/team.md`).
+   approves (`references/team`).
 8. **Never save over a newer copy.** Before writing the roster, a workpaper, a client's
    organizer or TO-DO file, check whether someone saved it since it was opened, and if
-   so redo the change on the newer copy (`references/team.md`, section 5). This applies
+   so redo the change on the newer copy (`references/team`, section 5). This applies
    to solo preparers too, since clients and their helpers share the organizer.
 
 ## Commands
@@ -56,27 +56,27 @@ Match the preparer's words to one of these. Ask only what's missing.
 
 | The preparer says | Do | Reference |
 |---|---|---|
-| "Set up my practice" / first use | Settings, Practice folder, roster, templates, season dates | `references/practice-setup.md` |
-| "Add the Patels" | New roster row and client folder in the Practice folder | `references/client-roster.md` |
-| "Invite the Patels" / "invite all returning clients" | Draft invite (A: organizer plugin, B: Excel organizer) with engagement letter and consent | `references/invite.md`, `templates/invite-email.md` |
-| "The Patels signed" / "folder shared, here's the link" | Update consent, folder link, stage | `references/invite.md` |
-| "File the Patels' emails" / "check email for client documents" | Find emails from all of the client's addresses, sort attachments into the client folder (make one if needed), skip duplicates, keep corrected slips, one approval per batch; then share the folder and draft the email back | `references/email-intake.md`, `structure/email-intake.json` |
-| "Add Anita's work address to the Patels" / "who sent this?" | Add an address to Other emails; assign an unknown sender to a client | `references/email-intake.md` |
-| "Check the Patels" / "review the Patels" | Crosscheck, review rules, workpaper, Questions from Preparer, TO-DO, roster update | `references/review.md` |
-| "What's pending for the Patels?" | Open client and preparer tasks with due dates, from the workpaper | `references/workpaper.md` |
-| "Nudge the Patels" / "remind the Patels Friday" | Draft the matching follow-up email; optional calendar reminder for the preparer | `templates/follow-up-emails.md` |
-| "Who's stuck?" / "dashboard" | Overdue and waiting clients from the roster Dashboard | `references/client-roster.md` |
-| "Check all clients" | Folder crosscheck for everyone collecting documents, one line each | `references/client-roster.md` |
-| "Move the Patels to In prep" / "8879 signed" / "e-filed" / "accepted" | Stage change, respecting the gates | `references/client-roster.md` |
+| "Set up my practice" / first use | Settings, Practice folder, roster, templates, season dates | `references/practice-setup` |
+| "Add the Patels" | New roster row and client folder in the Practice folder | `references/client-roster` |
+| "Invite the Patels" / "invite all returning clients" | Draft invite (A: organizer plugin, B: Excel organizer) with engagement letter and consent | `references/invite`, `templates/invite-email` |
+| "The Patels signed" / "folder shared, here's the link" | Update consent, folder link, stage | `references/invite` |
+| "File the Patels' emails" / "check email for client documents" | Find emails from all of the client's addresses, sort attachments into the client folder (make one if needed), skip duplicates, keep corrected slips, one approval per batch; then share the folder and draft the email back | `references/email-intake`, `structure/email-intake.json` |
+| "Add Anita's work address to the Patels" / "who sent this?" | Add an address to Other emails; assign an unknown sender to a client | `references/email-intake` |
+| "Check the Patels" / "review the Patels" | Crosscheck, review rules, workpaper, Questions from Preparer, TO-DO, roster update | `references/review` |
+| "What's pending for the Patels?" | Open client and preparer tasks with due dates, from the workpaper | `references/workpaper` |
+| "Nudge the Patels" / "remind the Patels Friday" | Draft the matching follow-up email; optional calendar reminder for the preparer | `templates/follow-up-emails` |
+| "Who's stuck?" / "dashboard" | Overdue and waiting clients from the roster Dashboard | `references/client-roster` |
+| "Check all clients" | Folder crosscheck for everyone collecting documents, one line each | `references/client-roster` |
+| "Move the Patels to In prep" / "8879 signed" / "e-filed" / "accepted" | Stage change, respecting the gates | `references/client-roster` |
 | "Extension for the Patels" | Extension = Planned or Filed, adjust Next due | `structure/deadlines.json` |
-| "Set up my team" / "add Priya to the team" / "Priya has left" | Staff list, team columns, firm share address, review setting, share the Practice folder | `references/team.md` |
-| "Assign the Patels to Priya" / "move Priya's clients to Sam" | Assigned to (and Reviewer), folder access check | `references/team.md` |
-| "Show my clients" / "unassigned clients" / "team dashboard" / "what changed today?" | Filtered roster views and the Change Log | `references/team.md` |
-| "Send the Patels to review" / "approve the Patels" / "send the Patels back" | Ready-for-review check, Firm Review notes, sign-off | `references/team.md` |
+| "Set up my team" / "add Priya to the team" / "Priya has left" | Staff list, team columns, firm share address, review setting, share the Practice folder | `references/team` |
+| "Assign the Patels to Priya" / "move Priya's clients to Sam" | Assigned to (and Reviewer), folder access check | `references/team` |
+| "Show my clients" / "unassigned clients" / "team dashboard" / "what changed today?" | Filtered roster views and the Change Log | `references/team` |
+| "Send the Patels to review" / "approve the Patels" / "send the Patels back" | Ready-for-review check, Firm Review notes, sign-off | `references/team` |
 
 Every command that touches a client ends by updating that client's roster row (Stage,
 Waiting on, Next action, Next due, open-item counts) and saying what changed in one line. In team mode it also adds a Change Log row
-(`references/team.md`). A solo preparer never sees team questions, columns or sheets
+(`references/team`). A solo preparer never sees team questions, columns or sheets
 unless they ask for a team.
 
 ## If something's missing
@@ -91,16 +91,19 @@ unless they ask for a team.
 
 ## Reference files
 
-- `references/practice-setup.md`: first run, Practice folder, settings, WISP outline.
-- `references/client-roster.md`: roster workbook, folder types, stages, batch commands.
-- `references/invite.md`: invites, forms coming back, sharing.
-- `references/review.md`: the review, step by step.
-- `references/email-intake.md`: filing documents clients send by email.
-- `references/workpaper.md`: the private workpaper and prior-year summary.
-- `references/team.md`: several people in one firm, safe saves, change log, review.
-- `references/file-contract.md`: the files shared with tax-intake-organizer-us and
+Names below leave off the file ending: references and templates are Markdown files,
+structure files are JSON.
+
+- `references/practice-setup`: first run, Practice folder, settings, WISP outline.
+- `references/client-roster`: roster workbook, folder types, stages, batch commands.
+- `references/invite`: invites, forms coming back, sharing.
+- `references/review`: the review, step by step.
+- `references/email-intake`: filing documents clients send by email.
+- `references/workpaper`: the private workpaper and prior-year summary.
+- `references/team`: several people in one firm, safe saves, change log, review.
+- `references/file-contract`: the files shared with tax-intake-organizer-us and
   tax-intake-organizer-ca.
-- `references/annual-update.md`: what to update each year.
+- `references/annual-update`: what to update each year.
 - `structure/`: roster, workpaper, review rules, deadline and email intake data.
 - `templates/`: emails, plus optional sample engagement letter and consent (the preparer
   is responsible for the forms they send).

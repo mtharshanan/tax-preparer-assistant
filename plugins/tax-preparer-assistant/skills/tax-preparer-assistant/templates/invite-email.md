@@ -10,8 +10,7 @@ them to use the organizer plugin; **B** otherwise (it never mentions any plugin)
 unsure, ask the preparer. Don't add plugin names or links to B or to any other email.
 
 For a **Canadian client** (the roster or Settings say Canada), template A names
-**tax-intake-organizer-ca** (https://github.com/mtharshanan/tax-intake-organizer-ca)
-instead of the US plugin, and step 3 says "each T4, T5, RRSP receipt and other slip"
+**tax-intake-organizer-ca** instead of the US plugin, and step 3 says "each T4, T5, RRSP receipt and other slip"
 instead of "each W-2, 1099 and other form".
 
 ---
@@ -31,8 +30,7 @@ plugin that builds a personal checklist and organizer for you, so nothing gets m
   the software tools I use. Please read it before signing.
 
 **2. Install the organizer (5 minutes)**
-- In Claude, open the plugin directory and add **tax-intake-organizer-us**
-  (https://github.com/mtharshanan/tax-intake-organizer-US).
+- In Claude, open the plugin directory and add **tax-intake-organizer-us**.
 - Say: "Build my {tax_year} tax organizer and set up a Tax-{tax_year} folder in
   {storage_hint}. My preparer is {preparer_name}, {share_email}."
 - Claude asks a few questions, builds the organizer, and creates the folder.

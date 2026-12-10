@@ -1,5 +1,5 @@
 {
-  "_about": "Season dates for tax year 2026 returns (filed in 2027). Dates that fall on a weekend or legal holiday move to the next business day; these already reflect that. status: statutory = set by law, verify = confirm against the IRS calendar before relying on it. Update this file each year (see references/annual-update.md).",
+  "_about": "Season dates for tax year 2026 returns (filed in 2027). Dates that fall on a weekend or legal holiday move to the next business day; these already reflect that. status: statutory = set by law, verify = confirm against the IRS calendar before relying on it. Update this file each year (see references/annual-update).",
   "tax_year": 2026,
   "dates": [
     {"id": "q4_estimate", "date": "2027-01-15", "what": "Q4 2026 estimated tax payment (individuals)", "status": "verify"},

@@ -19,16 +19,16 @@
   `S_<id>` so other formulas can use it.
 - Entries marked `"team": true` in `roster.json` (Staff and Change Log sheets, the team
   columns, In review, team Settings rows, the Dashboard team block) are left out unless
-  the firm has turned on team mode (`team.md`).
+  the firm has turned on team mode (`references/team`).
 
 **Saving.** Read the roster, change only the rows and cells the command touches, and
-check for a newer copy before saving (`team.md`, section 5). Never write back a whole
+check for a newer copy before saving (`references/team`, section 5). Never write back a whole
 roster from an earlier read.
 
 ## Adding a client
 
 Ask for household name, contact name, email, any other addresses the household emails
-from (spouse, work account; see `email-intake.md`), last-4 SSN or SIN (optional),
+from (spouse, work account; see `references/email-intake`), last-4 SSN or SIN (optional),
 returning client, and how they will share (Drive / OneDrive / Dropbox / Box / iCloud
 Drive / local / zip / email / not yet). For clients who will email documents, set Folder type to Not shared yet; email
 intake makes the folder when the first documents arrive. Give the next free
@@ -48,7 +48,7 @@ digits and say so.
 | OneDrive | Microsoft 365 connector: list the shared folder | Shared folders may appear under "Shared with me" |
 | Dropbox, Box, iCloud Drive | Local file access to the preparer's synced copy: once the preparer accepts the share it syncs to their computer (Dropbox folder, Box Drive, iCloud Drive "Shared") | No connector; needs Claude on that computer. Record the local path; keep the client's web link in Notes if they sent one |
 | Local folder | Local file access to the path | For clients who handed over files in person |
-| Made by preparer | Same connector as the Practice folder, at `Client Folders/<Client ID> <Household>/Tax-<year>/` | Made by email intake (`email-intake.md`) and shared with the client; never inside `Clients/` |
+| Made by preparer | Same connector as the Practice folder, at `Client Folders/<Client ID> <Household>/Tax-<year>/` | Made by email intake (`references/email-intake`) and shared with the client; never inside `Clients/` |
 | Zip file | Preparer saves the zip to `Clients/<id>/`; Claude unpacks it to `Clients/<id>/Tax-<year>/` and records that path | Ask before unpacking; keep the original zip |
 | Not shared yet | Nothing to read | Draft the "Folder not shared yet" follow-up |
 
@@ -69,16 +69,16 @@ In prep ↔ Waiting on client and, with second-person review, In prep ↔ In rev
   elsewhere).
 - **E-filed** needs Stage 8879 signed first (the signed Form 8879 in the US, T183 in
   Canada). Claude never marks a return e-filed without it.
-- **With second-person review** (`team.md`, section 7): Client review and E-filed need
+- **With second-person review** (`references/team`, section 7): Client review and E-filed need
   Review status = Approved by someone other than Prepared by.
 
 ## "Who's stuck?" and "Check all clients"
 
 - In team mode, each line also shows the assignee's initials, and "my" versions
-  ("check my clients") cover only clients Assigned to the person working (`team.md`).
+  ("check my clients") cover only clients Assigned to the person working (`references/team`).
 - "Who's stuck?": read the Dashboard and list, oldest first, clients overdue or waiting
   more than `nudge_days`, with one suggested action each.
-- "Check all clients": run the folder crosscheck (`review.md`, steps 1 to 3 only) for
+- "Check all clients": run the folder crosscheck (`references/review`, steps 1 to 3 only) for
   every client in Collecting docs or Waiting on client, update their roster rows, and
   report one line per client. Offer the full review only for clients whose documents
   are all in. Work through clients one at a time and stop to report if a connector
