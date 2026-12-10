@@ -108,7 +108,7 @@ reword items. Nothing is written to the client's folder before they approve.
    starting `Preparer:` on a specific organizer cell the question is about. Never change
    any other cell. The client, their helpers or a colleague may have it open: check for
    a newer copy just before saving and redo the change on it; if a local copy is open in
-   Excel (a `~$` file next to it), write nothing until it's closed (`team.md`, section 5).
+   Excel (an Excel lock file next to it), write nothing until it's closed (`team.md`, section 5).
 3. **TO-DO file**: write `00 TO-DO from your preparer.xlsx` in the folder root per
    `file-contract.md` section 3. Re-read it just before writing, so rows the client
    marked Sent a moment ago are kept; replace the rest with the current list. Set

@@ -10,9 +10,10 @@ Run once per preparer, and again at the start of each season.
 3. Where to keep the **Practice folder**: Google Drive, OneDrive, Dropbox, Box, iCloud
    Drive, or a local folder. Dropbox, Box and iCloud Drive use the folder they sync to
    this computer (no connector), so they need Claude running there (desktop app or Claude
-   Code); find it (`~/Dropbox`, `~/Box`, `~/Library/CloudStorage/...`, iCloud Drive in
-   `~/Library/Mobile Documents/com~apple~CloudDocs` or `~/iCloudDrive`) and ask for
-   access. Ask them to keep it downloaded (available offline).
+   Code); find it (the Dropbox or Box folder in their home folder, or under CloudStorage
+   in their Library folder on a Mac; iCloud Drive under Mobile Documents in the Library
+   folder, or an iCloudDrive folder on Windows) and ask for access. Ask them to keep it
+   available offline.
    This is the preparer's private space. It never goes inside a client's folder.
 4. Tax year (default: the latest year in `structure/deadlines.json`).
 5. Do you have a written information security plan (WISP)? The FTC Safeguards Rule
