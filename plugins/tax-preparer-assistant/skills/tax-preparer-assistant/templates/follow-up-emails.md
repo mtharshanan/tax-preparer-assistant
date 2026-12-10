@@ -44,7 +44,7 @@ I haven't received access to your Tax-{tax_year} folder yet. In Claude you can s
 
 ## Documents filed in your folder
 
-For clients who email their documents (`references/email-intake.md`).
+For clients who email their documents (`references/email-intake`).
 
 **Subject:** Your {tax_year} tax documents are in one folder
 
@@ -86,7 +86,7 @@ Good news: the IRS{and_state} accepted your {tax_year} return on {accepted_on}.
 
 ---
 
-Placeholders: `{share_email}` as in `invite-email.md` (the firm's share address in team
+Placeholders: `{share_email}` as in `templates/invite-email` (the firm's share address in team
 mode, else the reply-to email); `{n}` open To-Do rows; `{is_are}` "is" or "are" to match; `{earliest_due}`
 the earliest Due among them; `{folder_link_sentence}` " (link: <folder link>)" when the
 roster has a shareable link, else empty; `{sent_on}` the date the forms were sent;
