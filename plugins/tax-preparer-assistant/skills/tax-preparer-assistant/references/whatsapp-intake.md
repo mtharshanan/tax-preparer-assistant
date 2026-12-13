@@ -105,19 +105,19 @@ Oldest message first, so later corrections land after the originals.
 
 One block per client, before anything is saved, in the same shape as email intake:
 
-```
-Patel (C001), WhatsApp: 1 chat export + 2 files in Patel/, 9 files
-  Save (6):
-    02 Income / T4 - Acme Ltd - Anita.pdf             caption "T4 from work", Feb 21
-    06 Deductions & Health / Charity receipts - p1.jpg  2 photos, caption "donations"
-    06 Deductions & Health / Charity receipts - p2.jpg
-    05 Home & Property / Property tax.pdf             Patel/ subfolder
-    09 Unsorted / WhatsApp photo - Ravi - 1.jpg        no caption
-    02 Income / T4 - City of Toronto - Ravi - corrected.pdf  ("revised"), Mar 2
-  Duplicate, not saved (1): T4 - Acme Ltd - Anita.pdf (also emailed Feb 20)
-  Not filed (1): 2 voice notes, Feb 22
-  Missing from export (1): document from Ravi, Jan 30; ask him to resend
-```
+Example (one line per file):
+
+- **Patel (C001)**, WhatsApp: 1 chat export + 2 files in Patel/, 9 files
+- Save (6):
+  - 02 Income / T4 - Acme Ltd - Anita.pdf, caption "T4 from work", Feb 21
+  - 06 Deductions & Health / Charity receipts - p1.jpg, 2 photos, caption "donations"
+  - 06 Deductions & Health / Charity receipts - p2.jpg
+  - 05 Home & Property / Property tax.pdf, from the Patel/ subfolder
+  - 09 Unsorted / WhatsApp photo - Ravi - 1.jpg, no caption
+  - 02 Income / T4 - City of Toronto - Ravi - corrected.pdf, "revised", Mar 2
+- Duplicate, not saved (1): T4 - Acme Ltd - Anita.pdf (also emailed Feb 20)
+- Not filed (1): 2 voice notes, Feb 22
+- Missing from export (1): document from Ravi, Jan 30; ask him to resend
 
 Unknown senders come last, as questions. The preparer can rename, move, drop or
 reassign any line. With several clients, one approval for the whole run.

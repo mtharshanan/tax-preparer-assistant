@@ -11,16 +11,15 @@ Contract version: **1** (tax year 2026 onward).
 
 ## 1. Client folder
 
-```
-Tax-<year>/
-  00 READ ME FIRST - How to use this folder.txt     written by the organizer
-  00 START HERE - Tax Organizer <year> (<Name>).xlsx  the organizer workbook
-  00 TO-DO from your preparer.xlsx                  written by the preparer plugin
-  00 For your preparer.txt                          written by the organizer's share step
-  00 For helpers.txt                                written by the organizer's add-a-helper step
-  00 Upload list for your preparer.txt              written by the share step, portal only
-  01 Personal & Prior Year/ ... 09 Unsorted/        document subfolders
-```
+`Tax-<year>/` holds:
+
+- `00 READ ME FIRST - How to use this folder.txt`: written by the organizer
+- `00 START HERE - Tax Organizer <year> (<Name>).xlsx`: the organizer workbook
+- `00 TO-DO from your preparer.xlsx`: written by the preparer plugin
+- `00 For your preparer.txt`: written by the organizer's share step
+- `00 For helpers.txt`: written by the organizer's add-a-helper step
+- `00 Upload list for your preparer.txt`: written by the share step, portal only
+- `01 Personal & Prior Year/` ... `09 Unsorted/`: document subfolders
 
 - Subfolder names and the documents that belong in each come from the organizer's
   `structure/folders.json` and `structure/documents.json`. The preparer plugin reads
@@ -131,18 +130,15 @@ their folder and says "Your preparer has <n> open items."
 
 Plain text, under 60 lines, readable by a preparer **without** either plugin:
 
-```
-FOR YOUR PREPARER: <Name>, tax year <year>
-Contract: 1
-Organizer: 00 START HERE - Tax Organizer <year> (<Name>).xlsx
-Folder last checked: <date>
+Lines, in order:
 
-Received: <n> of <m> needed documents
-Still missing:
-  - <document>
-...
-Client questions for you: <n> (see the Questions for Preparer sheet)
-```
+1. `FOR YOUR PREPARER: <Name>, tax year <year>`
+2. `Contract: 1`
+3. `Organizer: 00 START HERE - Tax Organizer <year> (<Name>).xlsx`
+4. `Folder last checked: <date>`
+5. A blank line, then `Received: <n> of <m> needed documents`
+6. `Still missing:`, then one `  - <document>` line each
+7. `Client questions for you: <n> (see the Questions for Preparer sheet)`
 
 The file holds only the client's own summary. It never names or links either plugin.
 

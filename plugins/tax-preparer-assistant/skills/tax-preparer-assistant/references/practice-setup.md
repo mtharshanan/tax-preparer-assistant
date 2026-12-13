@@ -38,18 +38,16 @@ Never add tools or connectors yourself.
 
 ## 2. Create the Practice folder
 
-```
-Tax Practice <year>/
-  Client Roster <year>.xlsx          roster, dashboard, settings
-  Templates/
-    Engagement letter.docx           from templates/engagement-letter
-    Consent.docx                     from templates/consent-7216
-  Clients/
-    C001 Patel/                      one per client: workpaper, unpacked zips, notes
-  Client Folders/                    only if needed: Tax-<year> folders made for clients
-    C001 Patel/Tax-<year>/           who email documents, shared with that client only
-  WhatsApp Inbox/                    only if needed: WhatsApp files to be filed, never shared
-```
+`Tax Practice <year>/` holds:
+
+- `Client Roster <year>.xlsx`: roster, dashboard, settings
+- `Templates/`: `Engagement letter.docx` (from templates/engagement-letter) and
+  `Consent.docx` (from templates/consent-7216)
+- `Clients/`: one folder per client, such as `C001 Patel/`, for the workpaper, unpacked
+  zips and notes
+- `Client Folders/`: only if needed, the `Tax-<year>` folders made for clients who email
+  documents, such as `C001 Patel/Tax-<year>/`, each shared with that client only
+- `WhatsApp Inbox/`: only if needed, WhatsApp files waiting to be filed; never shared
 
 Build `Client Roster <year>.xlsx` from `structure/roster.json` (see
 `references/client-roster`) and fill the Settings sheet. Before going on, list the
