@@ -93,6 +93,16 @@ you can reach:
   your mail tools call those steps (Gmail and Outlook tool names in `email-intake.md`
   are examples).
 
+## WhatsApp
+
+No assistant can read WhatsApp chats. WhatsApp intake (`whatsapp-intake.md`) works from
+the files the preparer saves into the WhatsApp Inbox folder, so it needs access to that
+folder and write access to the client's folder, plus a way to unpack a zip (your own
+sandbox, or local file access). Without folder access, ask the preparer to attach the
+chat export or the files here: read the chat text only for attachment lines and
+captions, and give the move-and-rename list for them to apply, then the
+`WhatsApp Intake` log rows. Never send anything by WhatsApp.
+
 ## Calendar reminders
 
 With calendar tools, add the event after the preparer's yes. Otherwise give the date,

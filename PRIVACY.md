@@ -12,7 +12,7 @@ it. The plugin has no server, database, analytics, or tracking.
 ## What information is handled
 
 - **Roster and workpapers** (the preparer's own files): client names, contact details,
-  the last 4 digits of the primary taxpayer's SSN or SIN, the client's email addresses, folder links, stages, dates, task
+  the last 4 digits of the primary taxpayer's SSN or SIN, the client's email addresses, phone numbers and WhatsApp chat names (only for clients who send documents by WhatsApp), folder links, stages, dates, task
   lists, review findings and the preparer's notes.
 - **Team details** (only when a firm turns on team mode): each staff member's name,
   initials, work email and role on the roster's Staff sheet, and a Change Log of what
@@ -28,6 +28,14 @@ it. The plugin has no server, database, analytics, or tracking.
   roster keeps the sender, subject (with SSN/SIN-like numbers masked), attachment name
   and where it was saved. Nothing from an email body is copied into any file, and
   documents are never emailed or forwarded.
+- **WhatsApp documents** (WhatsApp intake, only when the preparer runs it): Claude has no
+  access to WhatsApp. It reads only what the preparer saves into the practice's WhatsApp
+  Inbox folder. In an exported chat it reads the lines that carry an attachment and
+  their captions, not the conversation. Files are saved into the client's folder after
+  the preparer approves the batch; a log in the roster keeps the sender's chat name or
+  number, the caption (SSN/SIN-like numbers masked), file name and where it was saved.
+  The chat itself is never copied into a client's folder, and Claude never deletes
+  anything from the inbox.
 - **Client documents**: matched by file and folder names. Claude opens a document only
   when the client's signed consent covers it and the preparer has recorded that, and then
   only to identify the form type.

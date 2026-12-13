@@ -48,7 +48,7 @@ Then, after the owner's yes on the list of changes:
 | Owner | Everything, including Settings, adding and removing staff, and reassigning anyone's clients |
 | Preparer | Everything for clients assigned to them; assign unassigned clients to themselves; send to review |
 | Reviewer | Everything a Preparer can, plus approve or send back returns prepared by someone else |
-| Assistant | Invites, email intake, folder checks and nudges; no stage moves past Ready to prep |
+| Assistant | Invites, email and WhatsApp intake, folder checks and nudges; no stage moves past Ready to prep |
 
 Roles guide what Claude offers; they are not file permissions. Everyone on the Staff
 list can open the whole roster and every client's workpaper, because they share the

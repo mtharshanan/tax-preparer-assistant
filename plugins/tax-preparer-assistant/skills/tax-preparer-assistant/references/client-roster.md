@@ -28,15 +28,17 @@ roster from an earlier read.
 ## Adding a client
 
 1. **Ask** for household name, contact name, email, any other addresses the household
-   emails from (spouse, work account; see `references/email-intake`), last-4 SSN or SIN
-   (optional), US or Canadian return, returning client, and how they will share (Drive /
-   OneDrive / Dropbox / Box / iCloud Drive / local / zip / email / not yet). In team
+   emails from (spouse, work account; see `references/email-intake`), for WhatsApp
+   senders their numbers and chat names (`references/whatsapp-intake`), last-4 SSN or
+   SIN (optional), US or Canadian return, returning client, and how they will share
+   (Drive / OneDrive / Dropbox / Box / iCloud Drive / local / zip / email / WhatsApp /
+   not yet). In team
    mode, also ask who it's assigned to (default: the person adding it).
 2. **Roster row.** Open `Client Roster <year>.xlsx`; if it isn't in the Practice folder,
    say so and offer practice setup first. Add the row with the next free Client ID.
    Stage stays blank until the invite is drafted, then Invited. For clients who will
-   email documents, set Folder type to Not shared yet; email intake makes their
-   `Tax-<year>` folder when the first documents arrive.
+   email or WhatsApp documents, set Folder type to Not shared yet; email or WhatsApp
+   intake makes their `Tax-<year>` folder when the first documents arrive.
 3. **Preparer folder.** Create `Clients/<Client ID> <Household>/` in the Practice folder.
 4. **Workpaper.** Build `Workpaper <year> - <Client ID> <Household>.xlsx` in that folder
    now (`references/workpaper`): Summary filled from the roster row, the other sheets
@@ -52,8 +54,8 @@ roster from an earlier read.
    invite as the next step.
 
 Adding a client never creates the client's `Tax-<year>` folder or its numbered
-subfolders: the client's organizer makes those (`references/file-contract`), or email
-intake does when documents arrive by email. Inside `Clients/<id>/` there are no numbered
+subfolders: the client's organizer makes those (`references/file-contract`), or email or
+WhatsApp intake does when documents arrive that way. Inside `Clients/<id>/` there are no numbered
 subfolders.
 
 Never store a full SSN or SIN, date of birth, bank or brokerage numbers, or anything copied out
@@ -68,7 +70,7 @@ digits and say so.
 | OneDrive | Microsoft 365 connector: list the shared folder | Shared folders may appear under "Shared with me" |
 | Dropbox, Box, iCloud Drive | Local file access to the preparer's synced copy: once the preparer accepts the share it syncs to their computer (Dropbox folder, Box Drive, iCloud Drive "Shared") | No connector; needs Claude on that computer. Record the local path; keep the client's web link in Notes if they sent one |
 | Local folder | Local file access to the path | For clients who handed over files in person |
-| Made by preparer | Same connector as the Practice folder, at `Client Folders/<Client ID> <Household>/Tax-<year>/` | Made by email intake (`references/email-intake`) and shared with the client; never inside `Clients/` |
+| Made by preparer | Same connector as the Practice folder, at `Client Folders/<Client ID> <Household>/Tax-<year>/` | Made by email or WhatsApp intake and shared with the client; never inside `Clients/` |
 | Zip file | Preparer saves the zip to `Clients/<id>/`; Claude unpacks it to `Clients/<id>/Tax-<year>/` and records that path | Ask before unpacking; keep the original zip |
 | Not shared yet | Nothing to read | Draft the "Folder not shared yet" follow-up |
 

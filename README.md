@@ -6,7 +6,7 @@ each client still owes you, and what you still need to do.
 
 The workflow (roster, invites, consent, document review, TO-DO files, follow-ups) is not
 tied to one country. The review rules, due-diligence checks, sample consent and deadlines
-included today are for US federal and state returns; email intake and the team features
+included today are for US federal and state returns; email and WhatsApp intake and the team features
 also cover Canadian practices.
 
 > **Preview.** Built for the 2026 tax year (returns filed in 2027). Values marked
@@ -37,6 +37,14 @@ also cover Canadian practices.
   for you to assign. You approve each batch before anything is saved. If the client has
   no folder, it makes one, shares it with the addresses you pick, and drafts the email
   with the link.
+- **WhatsApp intake** for clients who send documents by WhatsApp. Claude can't read
+  WhatsApp itself, so you save what arrives into one `WhatsApp Inbox` folder in your
+  Practice folder: an exported chat with its media (best, since it carries the sender,
+  date and caption), or single files in a subfolder named for the client. Claude matches
+  each file to a client by phone number, chat name or subfolder, recognises the slip
+  from its name or caption, renames WhatsApp's generic `IMG-...-WA0001` names, skips
+  voice notes and stickers, and files the rest into the client's folder after you
+  approve the batch. Nothing is sent by WhatsApp; you get a short reply to paste.
 - **Consent tracking** for the engagement letter and client consent (section 7216 in
   the US), with gates that keep review from starting before consent.
 - **Review** of each client's organizer and folder: documents received and missing,
