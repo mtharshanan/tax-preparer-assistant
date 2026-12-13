@@ -43,6 +43,13 @@ also cover Canadian practices.
   due-diligence items (Form 8867 for US returns), flags (crypto, foreign accounts, cost
   basis, K-1s ...),
   opportunities to check, and comparison with last year's summary.
+- **Bank and card statement consolidation** for self-employed and rental clients: reads
+  the statements (PDF or CSV) a client sent, with the client's consent and without
+  touching the originals, and builds one private workbook: every transaction with a
+  suggested category, totals ready for Schedule C or E (T2125 or T776 in Canada) by
+  business, property, account and month, a reconciliation of each statement, and a list
+  of items to ask the client about (large deposits, possible personal spending,
+  transfers, missing months). Account numbers are shortened to the last 4 digits.
 - **Client TO-DO file** and a **Questions from Preparer** sheet in the client's folder,
   plus a private **workpaper** per client for your notes and task lists.
 - **Follow-ups**: nudge, consent reminder, ready-for-review and accepted emails, all as
@@ -121,7 +128,7 @@ roster, workpapers and client folders are files you own and carry over unchanged
 ## Privacy
 
 See [PRIVACY.md](PRIVACY.md). In short: last-4 SSN only, document contents are not read
-without the client's consent, nothing is sent without your approval, and nothing goes to
+without the client's consent (statement transactions need their own consent), nothing is sent without your approval, and nothing goes to
 the plugin's author.
 
 ## Layout
@@ -133,7 +140,8 @@ plugins/tax-preparer-assistant/     the plugin (the only folder that gets instal
   skills/tax-preparer-assistant/
     SKILL.md               commands and ground rules
     references/            step-by-step procedures and the file contract
-    structure/             roster, workpaper, review rules, deadlines (JSON)
+    structure/             roster, workpaper, review rules, deadlines, email intake,
+                           bank statement categories (JSON)
     templates/             emails, engagement letter, consent
 agensi/                   the same skill packaged for the Agensi marketplace (see agensi/README.md)
 dev/build_agensi.py       builds that package; not part of the plugin

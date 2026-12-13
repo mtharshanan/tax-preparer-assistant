@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **Tax Preparer Assistant** Claude plugin
-Last updated: December 3, 2026 (team features added)
+Last updated: December 9, 2026 (bank statement consolidation added)
 
 ## Summary
 
@@ -28,12 +28,21 @@ it. The plugin has no server, database, analytics, or tracking.
   roster keeps the sender, subject (with SSN/SIN-like numbers masked), attachment name
   and where it was saved. Nothing from an email body is copied into any file, and
   documents are never emailed or forwarded.
+- **Bank and card statements** (only when the preparer asks to consolidate them, and
+  only when the client's signed consent covers reading statement transactions and the
+  preparer has recorded that): Claude reads the transactions and balances and writes
+  them to one workbook in the preparer's Practice folder, next to the workpaper. Account,
+  card and reference numbers are shortened to the last 4 digits; SSNs, SINs, addresses
+  and similar details printed on statements are not copied. The original statements are
+  never changed, moved or renamed. The workbook is never put in the client's folder or
+  attached to an email, and emails about it carry no amounts or account details.
 - **Client documents**: matched by file and folder names. Claude opens a document only
   when the client's signed consent covers it and the preparer has recorded that, and then
   only to identify the form type.
 
 The plugin never asks for full SSNs or SINs, bank or brokerage account numbers, or passwords, and
-does not copy amounts or identifiers out of client documents.
+does not copy amounts or identifiers out of client documents, except statement
+transactions in the bank statement workbook described above.
 
 ## Where it is stored
 

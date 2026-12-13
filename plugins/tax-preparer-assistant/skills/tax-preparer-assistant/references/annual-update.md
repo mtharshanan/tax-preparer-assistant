@@ -14,6 +14,9 @@ Each year (October to November):
    version in both repositories.
 4. Review `structure/email-intake.json`: new or renamed US and Canadian slips, and any
    keyword that misfiled something last season.
-5. Re-read the legal templates for law changes and ask the preparer to have them
+5. Review `structure/bank-statements.json`: check every Schedule C, Schedule E,
+   T2125 and T776 line against the new forms and update `lines_verified_for`, and the
+   1099-NEC and 1099-K thresholds in `flag_rules`.
+6. Re-read the legal templates for law changes and ask the preparer to have them
    reviewed again.
-6. Bump the plugin version in `plugins/tax-preparer-assistant/.claude-plugin/plugin.json`, then rebuild the Agensi package (`python3 dev/build_agensi.py`).
+7. Bump the plugin version in `plugins/tax-preparer-assistant/.claude-plugin/plugin.json`, then rebuild the Agensi package (`python3 dev/build_agensi.py`).

@@ -4,7 +4,7 @@
   "sheets": [
     {
       "name": "Summary",
-      "rows": ["Client ID", "Household", "Tax year", "Filing status (from organizer)", "Home state and other states", "Stage", "Consent signed / expires", "May open documents?", "Folder link or path", "Organizer file", "Last review", "Docs received", "Open flags", "Open client items", "Open preparer items", "Due dates (from Deadlines in structure/deadlines.json)"],
+      "rows": ["Client ID", "Household", "Tax year", "Filing status (from organizer)", "Home state and other states", "Stage", "Consent signed / expires", "May open documents?", "May read statements?", "Folder link or path", "Organizer file", "Last review", "Docs received", "Open flags", "Open client items", "Open preparer items", "Bank statements (accounts, transactions, flags, built on; link to the workbook)", "Due dates (from Deadlines in structure/deadlines.json)"],
       "team_rows": ["Assigned to", "Prepared by", "Reviewer", "Review status", "Reviewed by / on"]
     },
     {

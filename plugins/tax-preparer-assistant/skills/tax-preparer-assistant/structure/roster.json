@@ -38,6 +38,7 @@
         {"id": "consent_date", "header": "Consent date", "type": "date"},
         {"id": "consent_expires", "header": "Consent expires", "type": "date", "note": "Default one year after signing unless the form says otherwise"},
         {"id": "read_documents", "header": "May open documents?", "type": "choice", "choices": ["No", "Yes"], "note": "Yes only when the signed consent covers it and the client agreed. Default No."},
+        {"id": "read_statements", "header": "May read statements?", "type": "choice", "choices": ["No", "Yes"], "note": "Yes only when the signed consent covers reading bank and card statement transactions (its own checkbox) and the preparer recorded it. Default No. Needed for references/bank-statements."},
         {"id": "stage", "header": "Stage", "type": "stage"},
         {"id": "waiting_on", "header": "Waiting on", "type": "choice", "choices": ["Client", "Preparer", "IRS", "CRA", "None"], "note": "IRS or CRA while a filed return awaits acceptance. Team mode adds Reviewer.", "team_choices": ["Reviewer"]},
         {"id": "next_action", "header": "Next action", "type": "text"},

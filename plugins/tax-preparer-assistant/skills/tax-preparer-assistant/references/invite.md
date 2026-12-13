@@ -34,7 +34,7 @@ bulk; drafts only.
 
 "The Patels signed": set Engagement = Signed, Consent = Signed with today's date (or the
 date given), Consent expires = one year later unless the preparer gives another date,
-May open documents? from the consent's checkbox, Stage = Collecting docs.
+May open documents? and May read statements? from the consent's checkboxes, Stage = Collecting docs.
 
 ## Sharing
 

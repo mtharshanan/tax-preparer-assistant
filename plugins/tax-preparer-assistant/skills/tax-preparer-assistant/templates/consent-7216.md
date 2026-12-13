@@ -35,6 +35,11 @@ disclosures that need consent]**
 **Opening your documents.** ☐ Yes ☐ No: {firm} may use AI tools to open and read the
 documents you upload, only to identify the form type and check for missing items.
 
+**Reading your bank and card statements.** ☐ Yes ☐ No: {firm} may use AI tools to read
+the transactions in the bank, credit card and payment-app statements you provide, to
+list and categorize them for your return. Account numbers are shortened to the last 4
+digits, and the list is kept in {firm}'s own files, not shared. **[verify scope]**
+
 **Duration.** This consent is valid until {expires_on}.
 
 If you believe your tax return information has been disclosed or used improperly in a
