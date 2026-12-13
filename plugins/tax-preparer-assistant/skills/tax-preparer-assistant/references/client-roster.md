@@ -27,14 +27,34 @@ roster from an earlier read.
 
 ## Adding a client
 
-Ask for household name, contact name, email, any other addresses the household emails
-from (spouse, work account; see `references/email-intake`), last-4 SSN or SIN (optional),
-returning client, and how they will share (Drive / OneDrive / Dropbox / Box / iCloud
-Drive / local / zip / email / not yet). For clients who will email documents, set Folder type to Not shared yet; email
-intake makes the folder when the first documents arrive. Give the next free
-Client ID. In team mode, also ask who it's assigned to (default: the person adding
-it). Set Stage to blank until the invite is drafted, then Invited. Create
-`Clients/<Client ID> <Household>/` in the Practice folder.
+1. **Ask** for household name, contact name, email, any other addresses the household
+   emails from (spouse, work account; see `references/email-intake`), last-4 SSN or SIN
+   (optional), US or Canadian return, returning client, and how they will share (Drive /
+   OneDrive / Dropbox / Box / iCloud Drive / local / zip / email / not yet). In team
+   mode, also ask who it's assigned to (default: the person adding it).
+2. **Roster row.** Open `Client Roster <year>.xlsx`; if it isn't in the Practice folder,
+   say so and offer practice setup first. Add the row with the next free Client ID.
+   Stage stays blank until the invite is drafted, then Invited. For clients who will
+   email documents, set Folder type to Not shared yet; email intake makes their
+   `Tax-<year>` folder when the first documents arrive.
+3. **Preparer folder.** Create `Clients/<Client ID> <Household>/` in the Practice folder.
+4. **Workpaper.** Build `Workpaper <year> - <Client ID> <Household>.xlsx` in that folder
+   now (`references/workpaper`): Summary filled from the roster row, the other sheets
+   with headers and blank rows. The review fills it later.
+5. **Check before reporting.** List the client folder and confirm the workpaper is
+   there, and re-open the roster to confirm the new row. If either is missing (the
+   `xlsx` skill isn't available here, or a save failed), say which file wasn't made and
+   why. Never report the client as added when only folders were created.
+6. **Report** in a few lines: the Client ID, the roster row, the folder and workpaper
+   paths, then: "The client's organizer spreadsheet (`00 START HERE ...`) isn't made at
+   this step. The client builds it in their own `Tax-<year>` folder with the free
+   organizer, or say 'invite <Household>' and I'll build one to attach." Suggest the
+   invite as the next step.
+
+Adding a client never creates the client's `Tax-<year>` folder or its numbered
+subfolders: the client's organizer makes those (`references/file-contract`), or email
+intake does when documents arrive by email. Inside `Clients/<id>/` there are no numbered
+subfolders.
 
 Never store a full SSN or SIN, date of birth, bank or brokerage numbers, or anything copied out
 of a client document in the roster. If the preparer pastes one, keep only the last 4
