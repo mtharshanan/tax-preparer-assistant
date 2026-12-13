@@ -119,18 +119,18 @@ Work through messages oldest first, so later corrections land after the original
 
 One message per client, before anything is saved:
 
-```
-Patel (C001), 4 emails from 3 addresses, 7 attachments
-  Save (5):
-    02 Income / T4 - Acme Ltd - Anita.pdf          from Anita (work), Feb 21
-    02 Income / T4 - City of Toronto - Ravi.pdf    from Ravi, Feb 23
-    03 Investments / T5 - TD.pdf                    from Ravi, Feb 23
-    02 Income / T4 - Acme Ltd - Anita - corrected.pdf  ("amended" in subject), Mar 2
-    09 Unsorted / scan001.pdf                       not recognised
-  Duplicate, not saved (1): T4 - City of Toronto - Ravi.pdf (resent Mar 1)
-  Your call (1): Charity receipts - Red Cross.pdf already there, different size
-  Links in emails, not followed (1): a Dropbox link from Ravi, Mar 3
-```
+Example (one line per file):
+
+- **Patel (C001)**, 4 emails from 3 addresses, 7 attachments
+- Save (5):
+  - 02 Income / T4 - Acme Ltd - Anita.pdf, from Anita (work), Feb 21
+  - 02 Income / T4 - City of Toronto - Ravi.pdf, from Ravi, Feb 23
+  - 03 Investments / T5 - TD.pdf, from Ravi, Feb 23
+  - 02 Income / T4 - Acme Ltd - Anita - corrected.pdf, "amended" in subject, Mar 2
+  - 09 Unsorted / scan001.pdf, not recognised
+- Duplicate, not saved (1): T4 - City of Toronto - Ravi.pdf (resent Mar 1)
+- Your call (1): Charity receipts - Red Cross.pdf already there, different size
+- Links in emails, not followed (1): a Dropbox link from Ravi, Mar 3
 
 The preparer can rename, move, drop or reassign any line. With several clients, show
 them all and take one approval for the whole run. Unknown senders come last, as
@@ -142,13 +142,9 @@ questions.
 preparer's storage, separate from the private `Clients/` folder so the workpaper is never
 shared:
 
-```
-Tax Practice <year>/
-  Client Folders/
-    C001 Patel/
-      Tax-<year>/                    the folder shared with the client
-        02 Income/ ... 09 Unsorted/  only the subfolders that get a file
-```
+- `Tax Practice <year>/Client Folders/C001 Patel/Tax-<year>/`: the folder shared with
+  the client
+- Inside it, `02 Income/` ... `09 Unsorted/`: only the subfolders that get a file
 
 Create only the subfolders that receive a file, named exactly as in `folders` of
 `email-intake.json`. Don't write the organizer's READ ME or START HERE files; the
