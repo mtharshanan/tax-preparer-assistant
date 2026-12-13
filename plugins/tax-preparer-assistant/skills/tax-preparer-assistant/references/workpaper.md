@@ -4,7 +4,9 @@
 of the Practice folder. Layout: `structure/workpaper.json`. **Preparer only.** Never
 put it in, or link it from, the client's folder.
 
-Build it with the `xlsx` skill the first time a client is reviewed:
+Build it with the `xlsx` skill when the client is added (`references/client-roster`).
+If it is missing when the client is reviewed (a client added before v0.5.7, or a failed
+save), build it then:
 
 - One sheet per `sheets` entry, in order. `rows` sheets: label in A, value in B.
   `columns` sheets: a header row and a table with 20 blank rows, filter on.

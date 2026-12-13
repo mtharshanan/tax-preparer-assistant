@@ -61,7 +61,7 @@ Match the preparer's words to one of these. Ask only what's missing.
 | The preparer says | Do | Reference |
 |---|---|---|
 | "Set up my practice" / first use | Settings, Practice folder, roster, templates, season dates | `references/practice-setup` |
-| "Add the Patels" | New roster row and client folder in the Practice folder | `references/client-roster` |
+| "Add the Patels" | Roster row, client folder and workpaper in the Practice folder; check both files exist; say the client's organizer comes later | `references/client-roster` |
 | "Invite the Patels" / "invite all returning clients" | Draft invite (A: organizer plugin, B: Excel organizer) with engagement letter and consent | `references/invite`, `templates/invite-email` |
 | "The Patels signed" / "folder shared, here's the link" | Update consent, folder link, stage | `references/invite` |
 | "File the Patels' emails" / "check email for client documents" | Find emails from all of the client's addresses, sort attachments into the client folder (make one if needed), skip duplicates, keep corrected slips, one approval per batch; then share the folder and draft the email back | `references/email-intake`, `structure/email-intake.json` |
@@ -87,6 +87,8 @@ unless they ask for a team.
 ## If something's missing
 
 - No Practice folder or roster yet: offer setup first.
+- The `xlsx` skill isn't available or a workbook didn't save: say which file wasn't made.
+  Never report a step done when only folders were created.
 - A connector isn't connected: say which one and offer copy and paste or a local folder.
   Never add tools or connectors yourself.
 - The client's folder link doesn't work: say so, and offer the "Folder not shared yet"

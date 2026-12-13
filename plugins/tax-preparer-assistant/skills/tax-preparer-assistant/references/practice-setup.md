@@ -49,7 +49,8 @@ Tax Practice <year>/
 ```
 
 Build `Client Roster <year>.xlsx` from `structure/roster.json` (see
-`references/client-roster`) and fill the Settings sheet.
+`references/client-roster`) and fill the Settings sheet. Before going on, list the
+Practice folder and confirm the roster file is there; if it isn't, say so and stop.
 
 Ask once: "Do you want to use your own engagement letter and consent form, or start
 from the plugin's samples?" The preparer chooses and is responsible for the documents
