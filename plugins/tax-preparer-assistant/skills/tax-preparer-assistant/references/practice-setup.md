@@ -40,7 +40,9 @@ Never add tools or connectors yourself.
 
 - `Client Roster <year>.xlsx`: roster, dashboard, settings
 - `Templates/`: `Engagement letter.docx` (from templates/engagement-letter) and
-  `Consent.docx` (from templates/consent-7216)
+  `Consent to use.docx` and, only if the preparer decides it's needed,
+  `Consent to disclose.docx` (the two separate consents in templates/consent-7216; show
+  the preparer the decisions listed at its top, and fill in its TIGTA email placeholder)
 - `Clients/`: one folder per client, such as `C001 Patel/`, for the workpaper, unpacked
   zips and notes
 - `Client Folders/`: only if needed, the `Tax-<year>` folders made for clients who email

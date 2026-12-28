@@ -26,7 +26,7 @@ Every change sets the matching date column and, in team mode, adds a Change Log 
 
 **Gates.** Transmitted needs Stage 8879 signed first (Form 8879 in the US, T183 in
 Canada), and, with second-person review on, Review status = Approved, exactly as
-`client-roster.md` "Moving a client along" says. Never record Transmitted or Accepted
+`client-roster` "Moving a client along" says. Never record Transmitted or Accepted
 for a return the preparer hasn't told you about.
 
 **Canada.** CRA EFILE and NETFILE use the same statuses (Transmitted, Accepted,
@@ -63,7 +63,7 @@ status is Rejected. A rejected return stays flagged until it is transmitted agai
 A roster built before these columns existed (no `E-file status` header) is upgraded the
 first time any command opens it, after telling the preparer in one line:
 
-1. Check for a newer copy first (`team.md`, section 5), and work on that file. Never
+1. Check for a newer copy first (`team`, section 5), and work on that file. Never
    rebuild the roster from memory or from an earlier read.
 2. Insert Extension date, E-file status, E-file date and E-file note right after the
    Extension column. Find columns by header, never by letter; move no other data.

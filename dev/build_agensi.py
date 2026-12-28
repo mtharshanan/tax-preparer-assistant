@@ -86,6 +86,9 @@ FIXES = [
      "   Tax Organizer & Document Checklist (US) for US clients, Tax Organizer & Document\n"
      "   Checklist (Canada) for Canadian clients. The same organizer is also in\n"
      "   Claude's plugin directory as tax-intake-organizer-us and tax-intake-organizer-ca.\""),
+    ("references/practice-setup.md",
+     "the preparer the decisions listed at its top, and fill in its TIGTA email placeholder)",
+     "the preparer the decisions listed at its top)"),
     ("references/client-roster.md", "needs Claude on that computer",
      "needs an assistant running on that computer"),
 ]
