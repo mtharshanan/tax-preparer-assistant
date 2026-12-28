@@ -17,7 +17,7 @@ directory, which only reads `plugins/tax-preparer-assistant/`.
 | `agensi/skill/references/assistant-differences.md` | How to match each step to what the assistant can do (run code, reach files, cloud storage, mail or calendar), and the manual steps when it can't |
 | `agensi/skill/references/filing-status.md` | E-file and extension status tracking (Agensi only for now) |
 | `agensi/overrides/` | Agensi-only versions of plugin files: the consent samples, deadlines, review rules and email intake checked against IRS sources (2026-12-28), and the roster with the e-file columns. The Claude plugin keeps its own copies, so its directory listing doesn't change |
-| `agensi/edition.json` | The Agensi version number (its own, starting at 0.6.0) and a fingerprint of each plugin file an override was made from. When one of those plugin files changes, the build stops until the change is merged into the override |
+| `agensi/edition.json` | The Agensi version number (its own, 0.8.0 at the time of writing, above the plugin versions already used by open work) and a fingerprint of each plugin file an override was made from. When one of those plugin files changes, the build stops until the change is merged into the override |
 | `agensi/invite-email-head.md` | Replaces the part of `templates/invite-email.md` before template B: template A says "your AI assistant" and names both places to get the organizer (Claude plugin directory, Agensi) |
 | `plugins/tax-preparer-assistant/skills/tax-preparer-assistant/references/`, `structure/`, `templates/` | Shared with the Claude plugin |
 
