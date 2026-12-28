@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
-"""Tests for the Agensi edition (not shipped). Run: python3 dev/test_agensi.py
+"""Tests for the Claude plugin and the Agensi edition (not shipped). Run: python3 dev/test_agensi.py
 
+- the plugin folder passes the directory-policy checks (dev/check_plugin_policy.py)
+- no value in the plugin's structure files is still marked verify
 - the package builds and passes Agensi's packaging checks
 - the override guard stops the build when a plugin file changes under an override
 - e-file and extension transitions in roster.json are consistent
@@ -27,8 +29,8 @@ sys.path.insert(0, HERE)
 import build_agensi as B  # noqa: E402
 
 ROOT = B.ROOT
-OLD_ROSTER = os.path.join(B.SKILL, "structure", "roster.json")
-NEW_ROSTER = os.path.join(B.OVERRIDES, "structure", "roster.json")
+OLD_ROSTER = os.path.join(HERE, "fixtures", "roster-0.5.8.json")  # layout before the e-file columns
+NEW_ROSTER = os.path.join(B.SKILL, "structure", "roster.json")
 RED = PatternFill("solid", fgColor="FFC7CE")
 results = []
 
@@ -49,6 +51,7 @@ def package_builds_and_passes_checks():
     assert not bad, bad
     names = {k[len(B.TOP):] for k in files}
     assert "references/filing-status.md" in names
+    assert not [k for k in files if k.endswith(".md") and "{tigta_email}" in files[k].decode()], "Agensi keeps the address"
     consent = files[B.TOP + "templates/consent-7216.md"].decode()
     assert consent.count("complaints@tigta.treas.gov") == 2, "TIGTA statement in both consents"
     assert "one year from the date of signature" in consent
@@ -60,14 +63,14 @@ def override_guard_stops_on_plugin_change():
     try:
         skill = os.path.join(tmp, "skill")
         shutil.copytree(B.SKILL, skill)
-        with open(os.path.join(skill, "structure", "deadlines.json"), "a") as f:
+        with open(os.path.join(skill, "templates", "consent-7216.md"), "a") as f:
             f.write(" ")
         saved, B.SKILL = B.SKILL, skill
         try:
             bad = B.check_overrides()
         finally:
             B.SKILL = saved
-        assert any("structure/deadlines.json changed" in b for b in bad), bad
+        assert any("templates/consent-7216.md changed" in b for b in bad), bad
         assert not B.check_overrides(), "guard fires on an unchanged plugin"
     finally:
         shutil.rmtree(tmp)
@@ -248,9 +251,22 @@ def roster_upgrade_keeps_data_and_counts():
 
 
 @test
-def no_verify_left_in_overrides():
+def plugin_passes_directory_policy_checks():
+    r = subprocess.run([sys.executable, os.path.join(HERE, "check_plugin_policy.py")], capture_output=True, text=True)
+    assert r.returncode == 0, r.stdout
+    consent = open(os.path.join(B.SKILL, "templates", "consent-7216.md")).read()
+    assert consent.count("{tigta_email}") == 3, "placeholder in both consents and the note"
+    assert consent.count("one year from the date of signature") == 2
+
+
+@test
+def no_verify_left():
     left = []
-    for rel, p in B.override_files().items():
+    files = dict(B.override_files())
+    for f in os.listdir(os.path.join(B.SKILL, "structure")):
+        files.setdefault("structure/" + f, os.path.join(B.SKILL, "structure", f))
+    files.setdefault("templates/consent-7216.md", os.path.join(B.SKILL, "templates", "consent-7216.md"))
+    for rel, p in files.items():
         if rel.endswith(".json"):
             def walk(v, where):
                 if isinstance(v, dict):

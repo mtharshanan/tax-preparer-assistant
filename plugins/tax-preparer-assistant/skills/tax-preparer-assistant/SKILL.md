@@ -65,10 +65,12 @@ Match the preparer's words to one of these. Ask only what's missing.
 | "Check the Patels" / "review the Patels" | Crosscheck, review rules, workpaper, Questions from Preparer, TO-DO, roster update | `references/review` |
 | "What's pending for the Patels?" | Open client and preparer tasks with due dates, from the workpaper | `references/workpaper` |
 | "Nudge the Patels" / "remind the Patels Friday" | Draft the matching follow-up email; optional calendar reminder for the preparer | `templates/follow-up-emails` |
-| "Who's stuck?" / "dashboard" | Overdue and waiting clients from the roster Dashboard | `references/client-roster` |
+| "Who's stuck?" / "dashboard" | Rejected e-files first, then overdue and waiting clients from the roster Dashboard | `references/client-roster` |
 | "Check all clients" | Folder crosscheck for everyone collecting documents, one line each | `references/client-roster` |
-| "Move the Patels to In prep" / "8879 signed" / "e-filed" / "accepted" | Stage change, respecting the gates | `references/client-roster` |
-| "Extension for the Patels" | Extension = Planned or Filed, adjust Next due | `structure/deadlines.json` |
+| "Move the Patels to In prep" / "8879 signed" | Stage change, respecting the gates | `references/client-roster` |
+| "Transmitted the Patels" / "the Patels were accepted" / "rejected, code ..." / pastes an e-file acknowledgement | E-file status and date, Stage, rejected returns flagged | `references/filing-status` |
+| "Extension for the Patels" / "extension filed" / "extension accepted" | Extension = Planned, Filed or Approved with date, adjust Next due | `references/filing-status`, `structure/deadlines.json` |
+| "Filing status" / "any rejections?" | Accepted, Rejected - needs action, On extension, then each rejected client | `references/filing-status` |
 | "Set up my team" / "add Priya to the team" / "Priya has left" | Staff list, team columns, firm share address, review setting, share the Practice folder | `references/team` |
 | "Assign the Patels to Priya" / "move Priya's clients to Sam" | Assigned to (and Reviewer), folder access check | `references/team` |
 | "Show my clients" / "unassigned clients" / "team dashboard" / "what changed today?" | Filtered roster views and the Change Log | `references/team` |
@@ -103,9 +105,11 @@ structure files are JSON.
 - `references/email-intake`: filing documents clients send by email.
 - `references/workpaper`: the private workpaper and prior-year summary.
 - `references/team`: several people in one firm, safe saves, change log, review.
+- `references/filing-status`: e-file and extension status, the Dashboard Filing block,
+  upgrading older rosters.
 - `references/file-contract`: the files shared with tax-intake-organizer-us and
   tax-intake-organizer-ca.
 - `references/annual-update`: what to update each year.
 - `structure/`: roster, workpaper, review rules, deadline and email intake data.
-- `templates/`: emails, plus optional sample engagement letter and consent (the preparer
-  is responsible for the forms they send).
+- `templates/`: emails, plus optional sample engagement letter and two separate consents,
+  to use and to disclose (the preparer is responsible for the forms they send).

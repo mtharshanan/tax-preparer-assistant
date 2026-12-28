@@ -15,6 +15,13 @@
     {"name": "Accepted", "waiting_on": "None", "next": "Post-filing", "meaning": "Tax agencies acknowledged acceptance"},
     {"name": "Post-filing", "waiting_on": "None", "next": "", "meaning": "Refund, balance due, next year's estimates and any IRS notices"}
   ],
+  "filing_status": {
+    "_about": "Allowed changes of Extension and E-file status (references/filing-status). Any other change needs the preparer to confirm it is a correction.",
+    "extension": {"Not needed": ["Planned", "Filed"], "Planned": ["Filed", "Not needed"], "Filed": ["Approved"], "Approved": []},
+    "efile_status": {"Not filed": ["Transmitted"], "Transmitted": ["Accepted", "Rejected"], "Rejected": ["Transmitted"], "Accepted": []},
+    "efile_stage": {"Transmitted": "E-filed", "Accepted": "Accepted", "Rejected": "E-filed"},
+    "upgrade": {"extension": {"None": "Not needed", "": "Not needed"}, "efile_status_from_stage": {"E-filed": "Transmitted", "Accepted": "Accepted", "Post-filing": "Accepted"}}
+  },
   "sheets": [
     {
       "name": "Clients",
@@ -47,7 +54,11 @@
         {"id": "open_client", "header": "Open client items", "type": "number"},
         {"id": "open_preparer", "header": "Open preparer items", "type": "number"},
         {"id": "flags", "header": "Flags", "type": "number", "note": "Open review flags in the workpaper"},
-        {"id": "extension", "header": "Extension", "type": "choice", "choices": ["None", "Planned", "Filed"]},
+        {"id": "extension", "header": "Extension", "type": "choice", "choices": ["Not needed", "Planned", "Filed", "Approved"], "note": "US Form 4868 (and any state extension): Filed = sent, Approved = the agency acknowledged it. Canada has no filing extension for individual returns: leave Not needed. Older rosters' None means Not needed (references/filing-status)"},
+        {"id": "extension_date", "header": "Extension date", "type": "date", "note": "Date of the latest Extension change"},
+        {"id": "efile_status", "header": "E-file status", "type": "choice", "choices": ["Not filed", "Transmitted", "Accepted", "Rejected"], "note": "Federal return (IRS e-file, or CRA EFILE or NETFILE in Canada). State or provincial status goes in Notes. Set by the preparer, or read from an acknowledgement they paste (references/filing-status)"},
+        {"id": "efile_date", "header": "E-file date", "type": "date", "note": "Date of the latest E-file status change"},
+        {"id": "efile_note", "header": "E-file note", "type": "text", "note": "Rejection code and one line on the fix; no SSNs, SINs or amounts"},
         {"id": "fee_quote", "header": "Fee quote", "type": "currency"},
         {"id": "invoice", "header": "Invoice", "type": "choice", "choices": ["Not sent", "Sent", "Paid"]},
         {"id": "workpaper", "header": "Workpaper", "type": "text", "note": "Path or link to the client's workpaper"},
@@ -63,7 +74,7 @@
     },
     {
       "name": "Dashboard",
-      "about": "Formulas only. Count of clients per stage (COUNTIF on Clients!Stage), clients with Next due in the past (overdue), due in the next 14 days, waiting on client for more than 7 days since Last folder check, consent not signed, and extensions planned. Each count links to a filtered view instruction.",
+      "about": "Formulas only. Count of clients per stage (COUNTIF on Clients!Stage), clients with Next due in the past (overdue), due in the next 14 days, waiting on client for more than 7 days since Last folder check, consent not signed, and extensions planned. A Filing block (references/filing-status): Accepted, Rejected - needs action (red when above 0), and On extension. Each count links to a filtered view instruction.",
       "team_about": "Team mode adds a block with one row per active Staff member: open clients (COUNTIFS on Assigned to, Stage not Post-filing), overdue, waiting on client, in review as reviewer, plus an Unassigned count."
     },
     {
