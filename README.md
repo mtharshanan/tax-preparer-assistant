@@ -137,6 +137,7 @@ plugins/tax-preparer-assistant/     the plugin (the only folder that gets instal
     templates/             emails, engagement letter, consent
 agensi/                   the same skill packaged for the Agensi marketplace (see agensi/README.md)
 dev/build_agensi.py       builds that package; not part of the plugin
+dev/test_agensi.py        tests for that package (needs openpyxl and LibreOffice)
 ```
 
 The plugin has no scripts: everything is Markdown and JSON, so yearly updates are

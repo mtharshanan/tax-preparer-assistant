@@ -26,12 +26,17 @@ use an Excel organizer the preparer sends, or neither. Both sides share files on
   you can't. If another reference and this file or `assistant-differences.md`
   disagree, these two win.
 - `references/`: step-by-step procedures (setup, roster, invites, email intake, review,
-  workpaper, team, file contract, annual update).
+  workpaper, team, e-file and extension status in `references/filing-status.md`, file
+  contract, annual update).
 - `structure/`: roster, workpaper, review rules, deadlines and email intake data. Use
   them as they are; never invent review rules, deadlines or limits from memory. Values
-  marked `verify` are labeled so in the workpaper.
-- `templates/`: emails, plus an optional sample engagement letter and consent (the
-  preparer is responsible for the forms they send).
+  marked `verify` are labeled so in the workpaper; `confirmed` values carry their
+  source and the date they were checked.
+- `templates/`: emails, plus an optional sample engagement letter and consents (the
+  preparer is responsible for the forms they send). `consent-7216.md` holds two
+  separate consents, to use and to disclose; when the preparer chooses the samples, make
+  each its own document (`Consent to use.docx`, and `Consent to disclose.docx` only if
+  they decide it's needed) and show them the decisions listed at its top.
 
 If a file of this skill can't be read, stop and say so.
 
@@ -79,10 +84,12 @@ Match the preparer's words to one of these. Ask only what's missing.
 | "Check the Patels" / "review the Patels" | Crosscheck, review rules, workpaper, Questions from Preparer, TO-DO, roster update | `references/review.md` |
 | "What's pending for the Patels?" | Open client and preparer tasks with due dates, from the workpaper | `references/workpaper.md` |
 | "Nudge the Patels" / "remind the Patels Friday" | Draft the matching follow-up email; optional calendar reminder for the preparer | `templates/follow-up-emails.md` |
-| "Who's stuck?" / "dashboard" | Overdue and waiting clients from the roster Dashboard | `references/client-roster.md` |
+| "Who's stuck?" / "dashboard" | Rejected e-files first, then overdue and waiting clients from the roster Dashboard | `references/client-roster.md` |
 | "Check all clients" | Folder crosscheck for everyone collecting documents, one line each | `references/client-roster.md` |
-| "Move the Patels to In prep" / "8879 signed" / "e-filed" / "accepted" | Stage change, respecting the gates | `references/client-roster.md` |
-| "Extension for the Patels" | Extension = Planned or Filed, adjust Next due | `structure/deadlines.json` |
+| "Move the Patels to In prep" / "8879 signed" | Stage change, respecting the gates | `references/client-roster.md` |
+| "Transmitted the Patels" / "the Patels were accepted" / "rejected, code ..." / pastes an e-file acknowledgement | E-file status and date, Stage, rejected returns flagged | `references/filing-status.md` |
+| "Extension for the Patels" / "extension filed" / "extension accepted" | Extension = Planned, Filed or Approved with date, adjust Next due | `references/filing-status.md`, `structure/deadlines.json` |
+| "Filing status" / "any rejections?" | Accepted, Rejected - needs action, On extension, then each rejected client | `references/filing-status.md` |
 | "Set up my team" / "add Priya to the team" / "Priya has left" | Staff list, team columns, firm share address, review setting, share the Practice folder | `references/team.md` |
 | "Assign the Patels to Priya" / "move Priya's clients to Sam" | Assigned to (and Reviewer), folder access check | `references/team.md` |
 | "Show my clients" / "unassigned clients" / "team dashboard" / "what changed today?" | Filtered roster views and the Change Log | `references/team.md` |

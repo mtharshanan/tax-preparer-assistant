@@ -15,6 +15,9 @@ directory, which only reads `plugins/tax-preparer-assistant/`.
 |---|---|
 | `agensi/skill/SKILL.md` | Instructions for any assistant: ground rules, commands, where each file fits |
 | `agensi/skill/references/assistant-differences.md` | How to match each step to what the assistant can do (run code, reach files, cloud storage, mail or calendar), and the manual steps when it can't |
+| `agensi/skill/references/filing-status.md` | E-file and extension status tracking (Agensi only for now) |
+| `agensi/overrides/` | Agensi-only versions of plugin files: the consent samples, deadlines, review rules and email intake checked against IRS sources (2026-12-28), and the roster with the e-file columns. The Claude plugin keeps its own copies, so its directory listing doesn't change |
+| `agensi/edition.json` | The Agensi version number (its own, starting at 0.6.0) and a fingerprint of each plugin file an override was made from. When one of those plugin files changes, the build stops until the change is merged into the override |
 | `agensi/invite-email-head.md` | Replaces the part of `templates/invite-email.md` before template B: template A says "your AI assistant" and names both places to get the organizer (Claude plugin directory, Agensi) |
 | `plugins/tax-preparer-assistant/skills/tax-preparer-assistant/references/`, `structure/`, `templates/` | Shared with the Claude plugin |
 
@@ -76,6 +79,9 @@ described. The Claude plugin in this repository stays free and MIT licensed eith
 > - **Invites and follow-ups** drafted for you in Gmail or Outlook (or shown to copy):
 >   invite with engagement letter and consent, nudges, consent reminders, "folder not
 >   shared yet". Nothing is ever sent without you.
+> - **Clients find their organizer through you**: each invite comes with a ready-made
+>   Excel organizer, or with the steps to add the free taxpayer organizer skill (same
+>   author) to the client's own AI assistant.
 > - **Consent tracking** with hard gates: no document review before the client signs,
 >   and no "e-filed" before the signed Form 8879 (US) or T183 (Canada) is logged.
 > - **Email intake**: finds documents clients email you, from every address the
@@ -88,6 +94,9 @@ described. The Claude plugin in this repository stays free and MIT licensed eith
 >   you, a Questions from Preparer sheet and a plain To-Do file for the client.
 > - **Small firms**: staff list, client assignment, "show my clients", a change log and
 >   optional second-person review before a return goes to the client.
+> - **E-file and extension tracking**: record transmitted, accepted and rejected
+>   returns (or paste the acknowledgement) and extensions filed and approved. Rejected
+>   returns are flagged red until they're fixed.
 >
 > Works with clients who use a free AI tax organizer, an Excel organizer you send, or
 > nothing at all. To build Excel organizers for clients yourself, also add the free
