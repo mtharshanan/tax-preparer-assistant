@@ -14,7 +14,16 @@ Agensi buyers use Claude, ChatGPT, Codex, Cursor and other assistants, so in the
 text "Claude" becomes "your assistant" ("Your assistant" at the start of a sentence),
 after the FIXES below reword the places where that alone would read wrong. The invite
 template's part before template B is replaced by agensi/invite-email-head.md.
+
+Agensi-only changes: a file in agensi/overrides/ (same path as in the skill) replaces the
+plugin's file before the FIXES and the renaming run, so the Claude plugin, and its
+directory listing, stay unchanged. agensi/edition.json holds the Agensi version number
+and, for each override, the SHA-256 of the plugin file it was made from. When that
+plugin file changes, the build stops: merge the change into the override, then run
+
+  python3 dev/build_agensi.py --accept-plugin-changes
 """
+import hashlib
 import argparse
 import io
 import json
@@ -28,6 +37,8 @@ ROOT = os.path.normpath(os.path.join(HERE, ".."))
 PLUGIN = os.path.join(ROOT, "plugins", "tax-preparer-assistant")
 SKILL = os.path.join(PLUGIN, "skills", "tax-preparer-assistant")
 OWN = os.path.join(ROOT, "agensi", "skill")
+OVERRIDES = os.path.join(ROOT, "agensi", "overrides")
+EDITION = os.path.join(ROOT, "agensi", "edition.json")
 SHARED_DIRS = ["references", "structure", "templates"]
 TOP = "tax-preparer-assistant/"
 NAME_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
@@ -80,9 +91,59 @@ FIXES = [
 ]
 
 
-def version():
+def plugin_version():
     with open(os.path.join(PLUGIN, ".claude-plugin", "plugin.json"), encoding="utf-8") as f:
         return json.load(f)["version"]
+
+
+def edition():
+    with open(EDITION, encoding="utf-8") as f:
+        return json.load(f)
+
+
+def version():
+    return edition()["version"]
+
+
+def sha(path):
+    with open(path, "rb") as f:
+        return hashlib.sha256(f.read()).hexdigest()
+
+
+def override_files():
+    """{path in the skill: override file path}"""
+    out = {}
+    for dp, _, fs in os.walk(OVERRIDES):
+        for f in fs:
+            p = os.path.join(dp, f)
+            out[os.path.relpath(p, OVERRIDES).replace(os.sep, "/")] = p
+    return out
+
+
+def check_overrides():
+    bad, ed, ov = [], edition(), override_files()
+    if ed.get("plugin_version") != plugin_version():
+        bad.append(f"agensi/edition.json plugin_version {ed.get('plugin_version')} != plugin {plugin_version()}: "
+                   "check the overrides against the plugin's changes, then --accept-plugin-changes")
+    for rel in ov:
+        src = os.path.join(SKILL, rel)
+        if not os.path.exists(src):
+            bad.append(f"agensi/overrides/{rel} replaces nothing in the plugin")
+        elif ed["overrides"].get(rel) != sha(src):
+            bad.append(f"plugin {rel} changed since agensi/overrides/{rel} was made from it: merge the change, "
+                       "then --accept-plugin-changes")
+    for rel in ed["overrides"]:
+        if rel not in ov:
+            bad.append(f"agensi/edition.json lists {rel}, which has no override file")
+    return bad
+
+
+def accept_plugin_changes():
+    ed = edition()
+    ed["plugin_version"] = plugin_version()
+    ed["overrides"] = {rel: sha(os.path.join(SKILL, rel)) for rel in sorted(override_files())}
+    with open(EDITION, "w", encoding="utf-8") as f:
+        f.write(json.dumps(ed, indent=2) + "\n")
 
 
 def years():
@@ -105,13 +166,14 @@ def rename(text):
 
 def collect():
     """Return ({path in zip: bytes}, problems)."""
-    files, bad, used = {}, [], set()
+    files, bad, used = {}, check_overrides(), set()
+    overrides = override_files()
     for d in SHARED_DIRS:
         for dp, _, fs in os.walk(os.path.join(SKILL, d)):
             for f in sorted(fs):
                 p = os.path.join(dp, f)
                 rel = os.path.relpath(p, SKILL).replace(os.sep, "/")
-                with open(p, encoding="utf-8") as fh:
+                with open(overrides.get(rel, p), encoding="utf-8") as fh:
                     text = fh.read()
                 for i, (where, old, new) in enumerate(FIXES):
                     if where == rel:
@@ -219,14 +281,19 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", help="zip path")
     ap.add_argument("--check", action="store_true", help="check only, write nothing")
+    ap.add_argument("--accept-plugin-changes", action="store_true",
+                    help="record the plugin's current files and version as merged into agensi/overrides/")
     a = ap.parse_args()
+    if a.accept_plugin_changes:
+        accept_plugin_changes()
+        print("  agensi/edition.json updated")
     files, bad = collect()
     bad += check(files)
     for b in bad:
         print("agensi:", b)
     total = sum(len(v) for v in files.values())
     chars = sum(len(v.decode("utf-8")) for v in files.values())
-    print(f"  agensi skill: {len(files)} files, {total / 1024:.1f} KiB, {chars:,} characters, version {version()}")
+    print(f"  agensi skill: {len(files)} files, {total / 1024:.1f} KiB, {chars:,} characters, version {version()} (plugin {plugin_version()})")
     if bad:
         sys.exit(1)
     if a.check:

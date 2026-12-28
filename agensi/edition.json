@@ -1,0 +1,12 @@
+{
+  "_about": "Agensi edition version and its Agensi-only overrides. version is the Agensi package's own number. Each overrides entry is the SHA-256 of the plugin file the override in agensi/overrides/ was made from: when the plugin file changes, the build stops until the change is merged into the override (then run dev/build_agensi.py --accept-plugin-changes).",
+  "version": "0.8.0",
+  "plugin_version": "0.5.8",
+  "overrides": {
+    "structure/deadlines.json": "4f6d8d7eeabadfaf3bc092006287ca584a869a373d1319f8655c538b0d5f204d",
+    "structure/email-intake.json": "4d2d47b93877776a893d01b7ec048aec9534a52d4b9088fbceb7f399c1fa352b",
+    "structure/review-rules.json": "9f8b73ffcfdaa225599f102f84e970656b0336585bb1b000cb78f9e9b5bba218",
+    "structure/roster.json": "cb82a63d2debb2754d810111e2d9d2ad95a5c83d1dc938e61ac2fd4814d97dac",
+    "templates/consent-7216.md": "4bea922a5c7c1caaeca34781f87dc98b882c32875d1241cd4729c6b883e49365"
+  }
+}
