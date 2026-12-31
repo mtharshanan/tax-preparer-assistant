@@ -82,7 +82,7 @@ FIXES = [
      "\"The free organizer is in the plugin directory:\n"
      "   tax-intake-organizer-us for US clients, tax-intake-organizer-ca for Canadian\n"
      "   clients.\"",
-     "\"The free organizer skill is on Agensi:\n"
+     "\"The free organizer is at https://tax.canyontechs.ai:\n"
      "   Tax Organizer & Document Checklist (US) for US clients, Tax Organizer & Document\n"
      "   Checklist (Canada) for Canadian clients. The same organizer is also in\n"
      "   Claude's plugin directory as tax-intake-organizer-us and tax-intake-organizer-ca.\""),

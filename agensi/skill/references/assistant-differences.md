@@ -111,9 +111,9 @@ Clients may build their organizer in any of these. All of them write the same fi
 (`file-contract.md`), so the review is the same:
 
 - the Claude plugins `tax-intake-organizer-us` and `tax-intake-organizer-ca`;
-- the Agensi skills "Tax Organizer & Document Checklist (US)" and
-  "Tax Organizer & Document Checklist (Canada)", which work in Claude, ChatGPT, Codex,
-  Cursor and other assistants connected to Agensi;
+- the skills "Tax Organizer & Document Checklist (US)" and "Tax Organizer & Document
+  Checklist (Canada)", which work in Claude, ChatGPT, Codex, Cursor and other
+  assistants (how to add them: https://tax.canyontechs.ai);
 - an Excel organizer the preparer sends (template B).
 
 The roster's Client organizer choice "Organizer plugin" means any of the first two.
