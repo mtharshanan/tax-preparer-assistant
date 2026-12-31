@@ -16,8 +16,8 @@ directory, which only reads `plugins/tax-preparer-assistant/`.
 | `agensi/skill/SKILL.md` | Instructions for any assistant: ground rules, commands, where each file fits |
 | `agensi/skill/references/assistant-differences.md` | How to match each step to what the assistant can do (run code, reach files, cloud storage, mail or calendar), and the manual steps when it can't |
 | `agensi/overrides/` | Agensi-only versions of plugin files. Today only `templates/consent-7216.md`, because the Agensi copy writes out the TIGTA complaints email address, which the plugin directory doesn't accept in plugin files (the plugin has a placeholder instead). Everything else comes from the plugin |
-| `agensi/edition.json` | The Agensi version number (its own; 0.8.1 at the time of writing) and a fingerprint of each plugin file an override was made from. When one of those plugin files changes, the build stops until the change is merged into the override |
-| `agensi/invite-email-head.md` | Replaces the part of `templates/invite-email.md` before template B: template A says "your AI assistant" and names both places to get the organizer (Claude plugin directory, Agensi) |
+| `agensi/edition.json` | The Agensi version number (its own; 0.8.2 at the time of writing) and a fingerprint of each plugin file an override was made from. When one of those plugin files changes, the build stops until the change is merged into the override |
+| `agensi/invite-email-head.md` | Replaces the part of `templates/invite-email.md` before template B: template A says "your AI assistant" and names both places to get the organizer (Claude plugin directory, https://tax.canyontechs.ai) |
 | `plugins/tax-preparer-assistant/skills/tax-preparer-assistant/references/`, `structure/`, `templates/` | Shared with the Claude plugin |
 
 In the copied text, "Claude" becomes "your assistant", after a few rewordings listed in

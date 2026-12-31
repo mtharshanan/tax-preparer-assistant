@@ -35,8 +35,8 @@ for you, so nothing gets missed.
 
 **2. Add the organizer (5 minutes)**
 - In Claude: open the plugin directory and add **tax-intake-organizer-us**.
-- In ChatGPT, Codex, Cursor or another assistant that connects to Agensi (agensi.io):
-  add the free skill **Tax Organizer & Document Checklist (US)**.
+- In ChatGPT, Codex, Cursor or another assistant: go to https://tax.canyontechs.ai and
+  follow the steps to add the free **Tax Organizer & Document Checklist (US)**.
 - Then say: "Build my {tax_year} tax organizer and set up a Tax-{tax_year} folder in
   {storage_hint}. My preparer is {preparer_name}, {share_email}."
 - Your assistant asks a few questions, builds the organizer, and helps you set up the
