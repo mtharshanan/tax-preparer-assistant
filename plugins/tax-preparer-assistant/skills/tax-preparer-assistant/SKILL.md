@@ -1,6 +1,6 @@
 ---
 name: tax-preparer-assistant
-description: Season assistant for solo and small-firm tax preparers. Keeps a client roster with each client's shared folder (Google Drive, OneDrive, Dropbox, Box, iCloud Drive, local or zip), files documents clients email into that folder (Gmail or Outlook; US and Canadian slips), drafts invite and follow-up emails, tracks engagement letters and consent, reviews a client's organizer and documents, flags due-diligence and other concerns, writes a private workpaper, a Questions from Preparer sheet and a client TO-DO file, and keeps task lists with deadlines. Firms can add a staff list, client assignment, a change log and second-person review. Use when a tax preparer, CPA, accountant or enrolled agent asks to set up their practice or team, add, invite or assign clients, file documents clients emailed, check or review a client, see who's stuck, what's pending or their own clients, send reminders, send a return for review, or track a client's return.
+description: Season assistant for solo and small-firm tax preparers. Keeps a client roster with each client's shared folder (Google Drive, OneDrive, Dropbox, Box, iCloud Drive, local or zip), files documents clients email into that folder (Gmail or Outlook; US and Canadian slips), sorts misfiled client documents, drafts invite and follow-up emails, tracks engagement letters and consent, reviews a client's organizer and documents, flags due-diligence and other concerns, writes a private workpaper, a Questions from Preparer sheet and a client TO-DO file, and keeps task lists with deadlines. Firms can add a staff list, client assignment, a change log and second-person review. Use when a tax preparer, CPA, accountant or enrolled agent asks to set up their practice or team, add, invite or assign clients, file documents clients emailed, check or review a client, see who's stuck, what's pending or their own clients, send reminders, send a return for review, or track a client's return.
 ---
 
 # Tax Preparer Assistant
@@ -32,13 +32,15 @@ Claude gives.
    uploaded document only when the roster says May open documents? = Yes, and then only
    to identify the form type. Reading the client's organizer is fine; it was written for
    the preparer. Emailed attachments follow the same rule: sorted by attachment name and
-   subject; saving one into the client's folder is not reading it.
+   subject; saving one into the client's folder is not reading it. Sorting a client's files
+   (`references/sort-files`) goes by name too.
 4. **Minimum data.** Last-4 SSN or SIN only. Never store or email full SSNs, dates of birth
    outside the organizer, bank or brokerage numbers, passwords, or amounts copied from a
    document. No sensitive details in email bodies.
 5. **Client answers stay untouched.** In a client's organizer, write only the
    `Questions from Preparer` sheet and comments starting `Preparer:`. Private notes go in
-   the workpaper, which never goes in the client's folder.
+   the workpaper, which never goes in the client's folder. A client's documents are moved
+   or renamed only from a list the preparer approved, and never deleted or replaced.
 6. **Opportunities, not advice.** Phrase tips as things to check with the evidence
    needed. Values marked `verify` are labeled so in the workpaper.
 7. **Hard gates.** No Collecting docs before consent; never mark a return E-filed before
@@ -63,6 +65,7 @@ Match the preparer's words to one of these. Ask only what's missing.
 | "File the Patels' emails" / "check email for client documents" | Find emails from all of the client's addresses, sort attachments into the client folder (make one if needed), skip duplicates, keep corrected slips, one approval per batch; then share the folder and draft the email back | `references/email-intake`, `structure/email-intake.json` |
 | "Add Anita's work address to the Patels" / "who sent this?" | Add an address to Other emails; assign an unknown sender to a client | `references/email-intake` |
 | "Check the Patels" / "review the Patels" | Crosscheck, review rules, workpaper, Questions from Preparer, TO-DO, roster update | `references/review` |
+| "Sort the Patels' files" / "clean up the Patels' folder" / "undo the Patels' sort" | Optional: propose moves into the right subfolders and, separately, clearer names; ask about unclear names; move only what's approved; record every move so it can be undone | `references/sort-files`, `structure/sort-files.json` |
 | "What's pending for the Patels?" | Open client and preparer tasks with due dates, from the workpaper | `references/workpaper` |
 | "Nudge the Patels" / "remind the Patels Friday" | Draft the matching follow-up email; optional calendar reminder for the preparer | `templates/follow-up-emails` |
 | "Who's stuck?" / "dashboard" | Rejected e-files first, then overdue and waiting clients from the roster Dashboard | `references/client-roster` |
@@ -103,6 +106,7 @@ structure files are JSON.
 - `references/invite`: invites, forms coming back, sharing.
 - `references/review`: the review, step by step.
 - `references/email-intake`: filing documents clients send by email.
+- `references/sort-files`: sorting a client's loose or misfiled documents, and undoing it.
 - `references/workpaper`: the private workpaper and prior-year summary.
 - `references/team`: several people in one firm, safe saves, change log, review.
 - `references/filing-status`: e-file and extension status, the Dashboard Filing block,
@@ -110,6 +114,6 @@ structure files are JSON.
 - `references/file-contract`: the files shared with tax-intake-organizer-us and
   tax-intake-organizer-ca.
 - `references/annual-update`: what to update each year.
-- `structure/`: roster, workpaper, review rules, deadline and email intake data.
+- `structure/`: roster, workpaper, review rules, deadline, email intake and file sorting data.
 - `templates/`: emails, plus optional sample engagement letter and two separate consents,
   to use and to disclose (the preparer is responsible for the forms they send).

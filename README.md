@@ -37,6 +37,10 @@ also cover Canadian practices.
   for you to assign. You approve each batch before anything is saved. If the client has
   no folder, it makes one, shares it with the addresses you pick, and drafts the email
   with the link.
+- **Sort files (optional)**: when a client sends everything loose or in the wrong
+  folders, get one list of proposed moves and, separately, clearer names. It asks you
+  about unclear names, changes nothing until you approve, never deletes a file, and can
+  put everything back. If the client's folder can't be changed, it sorts a copy.
 - **Consent tracking** for the engagement letter and client consent (section 7216 in
   the US), with gates that keep review from starting before consent.
 - **Review** of each client's organizer and folder: documents received and missing,
@@ -138,6 +142,7 @@ plugins/tax-preparer-assistant/     the plugin (the only folder that gets instal
 agensi/                   the same skill packaged for the Agensi marketplace (see agensi/README.md)
 dev/build_agensi.py       builds that package; not part of the plugin
 dev/test_agensi.py        tests for the plugin and that package (needs openpyxl and LibreOffice)
+dev/test_sort_files.py    tests for sorting client files
 dev/check_plugin_policy.py  directory-policy checks on the plugin folder
 ```
 

@@ -2,7 +2,7 @@
 
 A season assistant for solo and small-firm tax preparers: client roster with each
 client's shared folder, invites and follow-ups as drafts, engagement letter and consent
-tracking, filing of documents clients email, organizer and document review, a private
+tracking, filing of documents clients email, optional sorting of loose or misfiled files, organizer and document review, a private
 workpaper, a client TO-DO file and task lists with deadlines. Optional team features for
 small firms.
 
