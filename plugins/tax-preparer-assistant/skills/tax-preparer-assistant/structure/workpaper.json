@@ -36,6 +36,10 @@
       "columns": ["#", "Area", "Reviewer note", "Raised by", "Raised on", "Preparer response", "Status (Open / Fixed / Accepted as is)", "Closed on"]
     },
     {
+      "name": "File Moves",
+      "when": "Added the first time the client's files are sorted (references/sort-files); columns in structure/sort-files.json moves_sheet"
+    },
+    {
       "name": "Preparer Tasks",
       "columns": ["#", "Task", "Source (Review # / Stage / Manual)", "Due", "Status (Open / Done)", "Done on"]
     },

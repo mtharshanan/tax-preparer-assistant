@@ -54,7 +54,7 @@ roster from an earlier read.
 Adding a client never creates the client's `Tax-<year>` folder or its numbered
 subfolders: the client's organizer makes those (`references/file-contract`), or email
 intake does when documents arrive by email. Inside `Clients/<id>/` there are no numbered
-subfolders.
+subfolders, except in an unpacked zip or a sorted copy (`references/sort-files`).
 
 Never store a full SSN or SIN, date of birth, bank or brokerage numbers, or anything copied out
 of a client document in the roster. If the preparer pastes one, keep only the last 4
@@ -100,6 +100,7 @@ In prep ↔ Waiting on client and, with second-person review, In prep ↔ In rev
   more than `nudge_days`, with one suggested action each.
 - "Check all clients": run the folder crosscheck (`references/review`, steps 1 to 3 only) for
   every client in Collecting docs or Waiting on client, update their roster rows, and
-  report one line per client. Offer the full review only for clients whose documents
+  report one line per client, with the number of files out of place if any ("sort the
+  Patels' files" fixes them). Offer the full review only for clients whose documents
   are all in. Work through clients one at a time and stop to report if a connector
   fails.
