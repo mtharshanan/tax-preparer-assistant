@@ -285,6 +285,15 @@ def no_verify_left():
 
 
 @test
+def plugin_upload_is_accepted():
+    """Claude's Upload plugin refuses descriptions over 500 characters and angle brackets."""
+    with open(os.path.join(B.PLUGIN, ".claude-plugin", "plugin.json"), encoding="utf-8") as f:
+        assert len(json.load(f)["description"]) <= 500
+    front = open(os.path.join(B.SKILL, "SKILL.md"), encoding="utf-8").read().split("---\n")[1]
+    assert "<" not in front and ">" not in front
+
+
+@test
 def one_live_workbook():
     """No text converts a workbook or replaces it with a second copy; every writer points to Safe saves."""
     files, _ = B.collect()
