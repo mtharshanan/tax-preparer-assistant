@@ -1,6 +1,6 @@
 ---
 name: tax-preparer-assistant
-description: Season assistant for solo and small-firm tax preparers (US and Canada). Keeps a client roster in Excel with each client's shared folder, files documents clients email into that folder (US and Canadian slips), drafts invite and follow-up emails, tracks engagement letters and consent, reviews a client's organizer and documents, flags due-diligence and other concerns, writes a private workpaper, a Questions from Preparer sheet and a client TO-DO file, and keeps task lists with deadlines. Firms can add a staff list, client assignment, a change log and second-person review. Use when a tax preparer, CPA, accountant or enrolled agent asks to set up their practice or team, add, invite or assign clients, file documents clients emailed, check or review a client, see who's stuck, what's pending or their own clients, send reminders, send a return for review, or track a client's return.
+description: Season assistant for solo and small-firm tax preparers (US and Canada). Keeps a client roster in Excel with each client's shared folder, files documents clients email into that folder (US and Canadian slips), sorts misfiled client documents, drafts invite and follow-up emails, tracks engagement letters and consent, reviews a client's organizer and documents, flags due-diligence and other concerns, writes a private workpaper, a Questions from Preparer sheet and a client TO-DO file, and keeps task lists with deadlines. Firms can add a staff list, client assignment, a change log and second-person review. Use when a tax preparer, CPA, accountant or enrolled agent asks to set up their practice or team, add, invite or assign clients, file documents clients emailed, check or review a client, see who's stuck, what's pending or their own clients, send reminders, send a return for review, or track a client's return.
 summary: Runs tax season for a preparer's clients - roster, invites, consent, emailed documents, organizer review, client TO-DO lists and follow-ups - for US and Canadian practices.
 version: {{VERSION}}
 tags: [tax, tax-preparer, cpa, accountant, practice-management, client-intake, excel]
@@ -25,10 +25,10 @@ use an Excel organizer the preparer sends, or neither. Both sides share files on
   (run code, reach files, cloud storage, mail or calendar), and what to do instead when
   you can't. If another reference and this file or `assistant-differences.md`
   disagree, these two win.
-- `references/`: step-by-step procedures (setup, roster, invites, email intake, review,
+- `references/`: step-by-step procedures (setup, roster, invites, email intake, review, file sorting,
   workpaper, team, e-file and extension status in `references/filing-status.md`, file
   contract, annual update).
-- `structure/`: roster, workpaper, review rules, deadlines and email intake data. Use
+- `structure/`: roster, workpaper, review rules, deadlines, email intake and file sorting data. Use
   them as they are; never invent review rules, deadlines or limits from memory. Values
   marked `verify` are labeled so in the workpaper; `confirmed` values carry their
   source and the date they were checked.
@@ -51,13 +51,15 @@ If a file of this skill can't be read, stop and say so.
    uploaded document only when the roster says May open documents? = Yes, and then only
    to identify the form type. Reading the client's organizer is fine; it was written for
    the preparer. Emailed attachments follow the same rule: sorted by attachment name and
-   subject; saving one into the client's folder is not reading it.
+   subject; saving one into the client's folder is not reading it. Sorting a client's files
+   (`references/sort-files.md`) goes by name too.
 4. **Minimum data.** Last-4 SSN or SIN only. Never store or email full SSNs, dates of birth
    outside the organizer, bank or brokerage numbers, passwords, or amounts copied from a
    document. No sensitive details in email bodies.
 5. **Client answers stay untouched.** In a client's organizer, write only the
    `Questions from Preparer` sheet and comments starting `Preparer:`. Private notes go in
-   the workpaper, which never goes in the client's folder.
+   the workpaper, which never goes in the client's folder. A client's documents are moved
+   or renamed only from a list the preparer approved, and never deleted or replaced.
 6. **Opportunities, not advice.** Phrase tips as things to check with the evidence
    needed. Values marked `verify` are labeled so in the workpaper.
 7. **Hard gates.** No Collecting docs before consent; never mark a return E-filed before
@@ -68,6 +70,8 @@ If a file of this skill can't be read, stop and say so.
    organizer or TO-DO file, check whether someone saved it since it was opened, and if
    so redo the change on the newer copy (`references/team.md`, section 5). This applies
    to solo preparers too, since clients and their helpers share the organizer.
+   Update the same file: creating a file is never an update, and never replace one by
+   saving a second copy and deleting the first.
 
 ## Commands
 
@@ -82,6 +86,7 @@ Match the preparer's words to one of these. Ask only what's missing.
 | "File the Patels' emails" / "check email for client documents" | Find emails from all of the client's addresses, sort attachments into the client folder (make one if needed), skip duplicates, keep corrected slips, one approval per batch; then share the folder and draft the email back | `references/email-intake.md`, `structure/email-intake.json` |
 | "Add Anita's work address to the Patels" / "who sent this?" | Add an address to Other emails; assign an unknown sender to a client | `references/email-intake.md` |
 | "Check the Patels" / "review the Patels" | Crosscheck, review rules, workpaper, Questions from Preparer, TO-DO, roster update | `references/review.md` |
+| "Sort the Patels' files" / "clean up the Patels' folder" / "undo the Patels' sort" | Optional: propose moves into the right subfolders and, separately, clearer names; ask about unclear names; move only what's approved; record every move so it can be undone | `references/sort-files.md`, `structure/sort-files.json` |
 | "What's pending for the Patels?" | Open client and preparer tasks with due dates, from the workpaper | `references/workpaper.md` |
 | "Nudge the Patels" / "remind the Patels Friday" | Draft the matching follow-up email; optional calendar reminder for the preparer | `templates/follow-up-emails.md` |
 | "Who's stuck?" / "dashboard" | Rejected e-files first, then overdue and waiting clients from the roster Dashboard | `references/client-roster.md` |

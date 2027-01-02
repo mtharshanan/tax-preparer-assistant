@@ -1,0 +1,26 @@
+{
+  "_about": "Data for references/sort-files: when to ask about a file name, and the record of every move. Word lists match whole words only, ignoring case. Documents, folders and names come from structure/email-intake.json.",
+  "vague_words": ["notice", "letter", "quarterly", "estimated", "supplemental", "gift", "camp", "vision"],
+  "corrected": ["corrected", "correction", "amended", "amendment", "w-2c"],
+  "maybe_corrected": ["revised", "updated", "replacement", "reissued", "re-issued", "v2", "v3"],
+  "copy_marks": [" (1)", " (2)", " (3)", " - Copy", " copy", " copy 2", "_copy"],
+  "sorted_copy_folder": "Clients/{client_id} {household}/Sorted Tax-{year}/",
+  "moves_sheet": {
+    "name": "File Moves",
+    "workbook": "Workpaper {year} - {client_id} {household}.xlsx",
+    "columns": [
+      {"id": "batch", "header": "Batch", "type": "number", "note": "1, 2 ... one per approved sort; undo works on a batch"},
+      {"id": "moved_on", "header": "Moved on", "type": "datetime"},
+      {"id": "action", "header": "Action", "type": "choice", "choices": ["Moved", "Copied"], "note": "Copied: a sorted copy in the Practice folder; the client's file stayed where it was"},
+      {"id": "from_folder", "header": "Original folder", "type": "text", "note": "Relative to the Tax folder; (top) for the root"},
+      {"id": "from_name", "header": "Original name", "type": "text", "note": "Digit runs that look like an SSN, SIN or account number replaced with ###"},
+      {"id": "to_folder", "header": "New folder", "type": "text"},
+      {"id": "to_name", "header": "New name", "type": "text", "note": "Same as the original unless the preparer approved a clearer name"},
+      {"id": "bytes", "header": "Size (bytes)", "type": "number"},
+      {"id": "link", "header": "File id or link", "type": "text"},
+      {"id": "document", "header": "Document", "type": "text"},
+      {"id": "status", "header": "Status", "type": "choice", "choices": ["Planned", "Done", "Failed", "Undone"], "note": "Planned rows are written and saved before any file moves"},
+      {"id": "note", "header": "Note", "type": "text", "note": "What the preparer said about an unclear name, which file a corrected form replaces, why a move failed. No SSNs, SINs, account numbers or amounts"}
+    ]
+  }
+}

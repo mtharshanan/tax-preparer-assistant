@@ -93,7 +93,8 @@ Work through messages oldest first, so later corrections land after the original
    person: open the first page to read the form type, the issuer's name, whose slip it
    is, and whether it is marked corrected or amended. Nothing else. Never copy amounts,
    SSNs, SINs, account numbers or addresses anywhere. Without consent, leave the file in
-   09 Unsorted under its original name; the preparer can rename it later.
+   09 Unsorted under its original name; the preparer can sort or rename it later
+   (`references/sort-files`).
 8. **Name it** with `naming.pattern`: `T4 - Acme Ltd - Anita.pdf`,
    `1099-INT - Chase.pdf`, `Charity receipts - Red Cross.pdf`. The person is the first
    name linked to the sending address when the slip is clearly theirs; for joint or

@@ -1,7 +1,7 @@
 # Privacy Policy
 
 **Tax Preparer Assistant** Claude plugin
-Last updated: December 3, 2026 (team features added)
+Last updated: December 31, 2026 (file sorting added)
 
 ## Summary
 
@@ -28,6 +28,10 @@ it. The plugin has no server, database, analytics, or tracking.
   roster keeps the sender, subject (with SSN/SIN-like numbers masked), attachment name
   and where it was saved. Nothing from an email body is copied into any file, and
   documents are never emailed or forwarded.
+- **Sorting files** (only when the preparer asks): Claude proposes moves and clearer
+  names from the file names, and changes only what the preparer approves. The private
+  workpaper keeps each file's old and new folder and name, with SSN/SIN-like numbers
+  masked, so a sort can be undone. Files are never deleted.
 - **Client documents**: matched by file and folder names. Claude opens a document only
   when the client's signed consent covers it and the preparer has recorded that, and then
   only to identify the form type.

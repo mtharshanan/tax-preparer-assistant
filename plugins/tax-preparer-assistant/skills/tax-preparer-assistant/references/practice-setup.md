@@ -14,6 +14,10 @@ Run once per preparer, and again at the start of each season.
    in their Library folder on a Mac; iCloud Drive under Mobile Documents in the Library
    folder, or an iCloudDrive folder on Windows) and ask for access. Ask them to keep it
    available offline.
+   For Google Drive, check first whether your tools can replace the contents of an existing
+   file (`references/team`, section 5). If they can only create files, recommend the
+   Google Drive folder synced to this computer, because the roster changes with almost
+   every command; otherwise the preparer uploads an updated roster after each session.
    This is the preparer's private space. It never goes inside a client's folder.
 4. Tax year (default: the latest year in `structure/deadlines.json`).
 5. Do you have a written information security plan (WISP)? The FTC Safeguards Rule

@@ -13,7 +13,8 @@ Each year (October to November):
    If the organizer changed a sheet name, defined name or column, bump the contract
    version in both repositories.
 4. Review `structure/email-intake.json`: new or renamed US and Canadian slips, and any
-   keyword that misfiled something last season.
+   keyword that misfiled something last season. `structure/sort-files.json` needs a change
+   only if a word list caused wrong questions.
 5. Re-read the legal templates for law changes and ask the preparer to have them
    reviewed again.
 6. Bump the plugin version in `plugins/tax-preparer-assistant/.claude-plugin/plugin.json`.

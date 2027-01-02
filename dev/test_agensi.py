@@ -284,6 +284,37 @@ def no_verify_left():
     assert not left, left
 
 
+@test
+def plugin_upload_is_accepted():
+    """Claude's Upload plugin refuses descriptions over 500 characters and angle brackets."""
+    with open(os.path.join(B.PLUGIN, ".claude-plugin", "plugin.json"), encoding="utf-8") as f:
+        assert len(json.load(f)["description"]) <= 500
+    front = open(os.path.join(B.SKILL, "SKILL.md"), encoding="utf-8").read().split("---\n")[1]
+    assert "<" not in front and ">" not in front
+
+
+@test
+def one_live_workbook():
+    """No text converts a workbook or replaces it with a second copy; every writer points to Safe saves."""
+    files, _ = B.collect()
+    texts = {k[len(B.TOP):]: v.decode() for k, v in files.items()}
+    for dp, _, fs in os.walk(B.SKILL):
+        for f in fs:
+            p = os.path.join(dp, f)
+            texts["plugin " + os.path.relpath(p, B.SKILL)] = open(p, encoding="utf-8").read()
+    for name, text in texts.items():
+        flat = " ".join(text.split())  # a phrase can be split over two lines
+        for phrase in ("Save as Google Sheet", "works as a Google Sheet", "conversion on ", "use the new copy"):
+            assert phrase.lower() not in flat.lower(), f"{name}: {phrase}"
+    for pre in ("", "plugin "):
+        team = " ".join(texts[pre + "references/team.md"].split())
+        assert "**Creating a file is never an update:**" in team
+        for f in ("review", "client-roster", "workpaper", "practice-setup"):
+            assert "section 5" in texts[f"{pre}references/{f}.md"], f
+        assert "creating a file is never an update" in texts[pre + "SKILL.md"]
+        assert "**One live workbook**" in texts[pre + "references/file-contract.md"]
+
+
 if __name__ == "__main__":
     failed = [(n, e) for n, e in results if e]
     for n, e in results:
