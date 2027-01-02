@@ -21,7 +21,9 @@ the document files. Skip `00 For helpers.txt` (the client's guide for family mem
 helping them; not a tax document) and `00 Upload list for your preparer.txt` (the
 client's list of what they uploaded to a portal and when; read it only to see which
 files a portal upload should contain). Portal uploads usually arrive without subfolders:
-identify those files by name. A file may have been added by a client's helper
+identify those files by name. If the workpaper's File Moves sheet has Copied rows, the
+documents were sorted into a copy in the Practice folder (`references/sort-files`): count
+each document once, and list client files that aren't in the copy yet as new. A file may have been added by a client's helper
 rather than the client; the organizer's Files Received sheet shows who, in `Added by`.
 
 If there is no organizer, review documents only and add a client task: "Fill in the tax
@@ -56,7 +58,8 @@ common words (W-2, 1099-INT, 1098, 1095-A ...). A consolidated or composite brok
 Income or Investments. Record each document's status on the
 workpaper's Documents sheet: Received, Missing, Wrong folder, Duplicate, Wrong year
 (a year other than the tax year in the name), or Not needed. Unrecognised files are
-listed, not opened.
+listed, not opened. Wrong-folder and unrecognised files are the preparer's to sort
+(step 7), not a task for the client.
 
 ## 4. Apply the review rules
 
@@ -109,9 +112,9 @@ reword items. Nothing is written to the client's folder before they approve.
    organizer and the steps there; never add a second organizer to the client's folder.
 3. **TO-DO file**: write `00 TO-DO from your preparer.xlsx` in the folder root per
    `references/file-contract` section 3. Re-read it just before writing, so rows the client
-   marked Sent a moment ago are kept; replace the rest with the current list. Set
-   `TODO_open_count`. Create the file only the first time; after that, update that same
-   file (`references/team`, section 5).
+   marked Sent a moment ago are kept; replace the rest with the current list. Keep a
+   "We sorted your files" row too. Set `TODO_open_count`. Create the file only the first
+   time; after that, update that same file (`references/team`, section 5).
 4. **Roster**: Last folder check, Docs received ("14 of 17"), Open client items, Open
    preparer items, Flags, Stage (Ready to prep when nothing is open for the client and no
    due diligence is open; otherwise Collecting docs or Waiting on client), Next action,
@@ -126,6 +129,10 @@ the client list in the nudge email draft instead (still no amounts or SSNs).
 One short message: documents received, top 3 client items, flags count, due diligence
 open, and the next step. Offer to draft the nudge email
 (`templates/follow-up-emails`).
+
+If any files are loose in the root, in `09 Unsorted`, in the wrong folder or unrecognised,
+add one line: "<n> files are out of place. Want me to sort them?" On a yes, follow
+`references/sort-files`. If they say no, don't offer again for the same files.
 
 ## When the client answers
 

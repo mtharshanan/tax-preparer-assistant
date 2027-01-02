@@ -76,6 +76,11 @@ you can reach:
   the steps there. Create the TO-DO file only the first time.
 - **Zip files:** unpack only in your own sandbox or with local file access, after
   asking, and keep the original.
+- **Sorting files** (`sort-files.md`): with local file access or cloud storage tools that
+  can move files, follow it as written (its tool names are examples). Otherwise make the
+  same list from the pasted file names, and after approval give the preparer the moves
+  and names to make by hand, grouped by subfolder, never with a delete step. Record them
+  on the workpaper's File Moves sheet only after they say which ones they made.
 - **Folder made by the preparer** (email intake step 5): create and share it with
   cloud storage tools; otherwise give the exact folder names and the share steps for
   their storage, and ask them to tell you the link when it's done.

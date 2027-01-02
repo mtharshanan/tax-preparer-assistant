@@ -1,5 +1,5 @@
 {
-  "_about": "Data for references/email-intake: which attachments to take from client emails, how to recognise the document type from the attachment's file name and the email's subject, which client subfolder it goes in (organizer folder numbers, references/file-contract section 1), and how to name it. US and Canadian slips both listed. Matching: make a compact form (lower-case, keep only a-z, 0-9 and &) of the text and of each keyword; the longest keyword found wins. File name first, then subject. A keyword of 4 or fewer compact characters (t4, t5, noa, 529, hsa ...) counts only as a whole word: lower-case the text, delete '-', '(', ')' and '.', split on anything else that isn't a letter or digit, and the keyword must equal one of those words (so 'W-2 - Acme' gives w2 and 'T4A(P)' gives t4ap, but 'Noah' is not noa). Each year, check the list against that year's new or renamed forms (last checked 2026-12-28: no keyword was marked verify; Form 1098-VLI added for 2026).",
+  "_about": "Data for references/email-intake and references/sort-files: which attachments to take from client emails, how to recognise the document type from the attachment's file name and the email's subject, which client subfolder it goes in (organizer folder numbers, references/file-contract section 1), and how to name it. US and Canadian slips both listed. Matching: make a compact form (lower-case, keep only a-z, 0-9 and &) of the text and of each keyword; the longest keyword found wins, but a keyword with a digit in it (a form number) beats one without, so 'W-2 - Mercy Hospital' is a W-2, not a medical expense. A keyword with a digit that ends in a letter (1098-T, 1099-G) counts only when that letter ends a word in the text, so '1098 - Truist' is a 1098. File name first, then subject. A keyword of 4 or fewer compact characters (t4, t5, noa, 529, hsa ...) counts only as a whole word: lower-case the text, delete '-', '(', ')' and '.', split on anything else that isn't a letter, digit or &, and the keyword must equal one of those words (so 'W-2 - Acme' gives w2 and 'T4A(P)' gives t4ap, but 'Noah' is not noa). Each year, check the list against that year's new or renamed forms (last checked 2026-12-28: no keyword was marked verify; Form 1098-VLI added for 2026).",
   "contract_version": 1,
   "folders": {
     "01": "01 Personal & Prior Year",
@@ -171,7 +171,9 @@
       "country": "US",
       "match": [
         "w-2",
-        "w2"
+        "w2",
+        "w-2c",
+        "w2c"
       ]
     },
     {

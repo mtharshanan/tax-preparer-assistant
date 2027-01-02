@@ -16,7 +16,7 @@ directory, which only reads `plugins/tax-preparer-assistant/`.
 | `agensi/skill/SKILL.md` | Instructions for any assistant: ground rules, commands, where each file fits |
 | `agensi/skill/references/assistant-differences.md` | How to match each step to what the assistant can do (run code, reach files, cloud storage, mail or calendar), and the manual steps when it can't |
 | `agensi/overrides/` | Agensi-only versions of plugin files. Today only `templates/consent-7216.md`, because the Agensi copy writes out the TIGTA complaints email address, which the plugin directory doesn't accept in plugin files (the plugin has a placeholder instead). Everything else comes from the plugin |
-| `agensi/edition.json` | The Agensi version number (its own; 0.8.3 at the time of writing) and a fingerprint of each plugin file an override was made from. When one of those plugin files changes, the build stops until the change is merged into the override |
+| `agensi/edition.json` | The Agensi version number (its own; 0.9.1 at the time of writing) and a fingerprint of each plugin file an override was made from. When one of those plugin files changes, the build stops until the change is merged into the override |
 | `agensi/invite-email-head.md` | Replaces the part of `templates/invite-email.md` before template B: template A says "your AI assistant" and names both places to get the organizer (Claude plugin directory, https://tax.canyontechs.ai) |
 | `plugins/tax-preparer-assistant/skills/tax-preparer-assistant/references/`, `structure/`, `templates/` | Shared with the Claude plugin |
 
@@ -87,6 +87,10 @@ described. The Claude plugin in this repository stays free and MIT licensed eith
 >   household uses, and files each attachment into the client's folder by form type
 >   (W-2, 1099, T4, T5, T3, T2202 and more), skipping resent duplicates. You approve
 >   every batch.
+> - **Sort files (optional)**: when a client sends everything loose or in the wrong
+>   folders, get one list of proposed moves and, separately, clearer names. It asks you
+>   about unclear names, changes nothing until you approve, never deletes a file, and can
+>   put everything back. If the client's folder can't be changed, it sorts a copy.
 > - **Client review**: crosschecks the client's organizer and folder, lists what's
 >   received and missing, flags due-diligence items, crypto, foreign accounts, K-1s and
 >   other concerns, and notes opportunities to check. Writes a private workpaper for
@@ -116,3 +120,14 @@ described. The Claude plugin in this repository stays free and MIT licensed eith
 >
 > Disclosure: the optional "client uses an AI assistant" invite names the free tax
 > organizer by the same author. No other email or file this skill writes mentions it.
+
+### Changelog for 0.9.1
+
+> - One live file: the roster, workpapers, client organizer and to-do file are each updated
+>   in place, so links and sharing stay. An Excel file in Google Drive opens in Google
+>   Sheets without converting it.
+> - If your assistant can't update a file in Drive, it gives you a short list or an updated
+>   file to upload as a new version. It never makes a second copy.
+> - Sorting a client's files waits until the planned moves are saved in the workpaper.
+> - The steps for clients to add the free organizer now point to one web page for every
+>   assistant.

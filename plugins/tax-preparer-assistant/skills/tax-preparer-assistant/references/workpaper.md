@@ -17,6 +17,9 @@ save), build it then:
   File name and Note columns, shown Yes / No.
 - Summary links to each sheet.
 
+**File Moves** is added the first time the client's files are sorted
+(`references/sort-files`). Never delete its rows: undo needs them.
+
 **Team mode.** The Summary gets the `team_rows` (Assigned to, Prepared by, Reviewer,
 Review status, Reviewed by / on), and the Firm Review sheet is added the first time the
 client is sent to review (`references/team`, section 7). Colleagues may have the workpaper open:
