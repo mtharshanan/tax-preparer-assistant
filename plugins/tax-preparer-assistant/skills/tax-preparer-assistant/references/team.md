@@ -104,15 +104,43 @@ When a client is reassigned, check the new person can reach the client's folder:
 ## 5. Safe saves (always on, team or solo)
 
 The roster, a workpaper, the client's organizer and the TO-DO file can each be open in
-more than one place: a colleague, the client, or a client's helper. Before writing any
-of them:
+more than one place: a colleague, the client, or a client's helper. Each is one live
+`.xlsx`. A save replaces the contents of that same file, so its link, sharing and history
+stay. Never convert one to a Google Sheet. **Creating a file is never an update:** never
+save a second copy and delete, trash or rename the first.
 
-- **Cloud file** (Google Drive, OneDrive): note the file's modified time (and who
-  modified it, when the storage shows it) as you open it. Just before saving it back,
-  read the modified time again. If it changed, someone else saved in between: open
-  the newer copy, redo only your change on it (the cells for this client, the rows you
-  were adding), then save. Never save over a newer version and never write back the
-  whole older copy.
+Before writing any of them:
+
+1. **Find the live file** by its exact name. If there are several (a converted Google
+   Sheet, a "(1)" copy), list them with their modified times and ask which is live.
+2. **Check your tools.** Can one replace the contents of an existing file? Go by what it
+   says it does: one that only creates files, or only changes a file's name or details,
+   can't.
+3. **If you can** (OneDrive, a local or synced folder, or another tool that replaces
+   contents): note the file's id or path and its version marker, or its modified time if
+   the tool gives no marker (and who modified it, when the storage shows it). Change only
+   what this command touches, then recalculate. Write to the same id or path, passing the
+   marker; without one, read the modified time again just before saving. If it changed,
+   open the newer copy, redo only your change on it (the cells for this client, the rows
+   you were adding), then save. Never save over a newer version and never write back the
+   whole older copy. Confirm it is the same file, still `.xlsx`, with no extra copy. A
+   modified time leaves a gap of a few seconds, so where the storage lists versions, check
+   that nobody saved one in between; if someone did, say so and add their entries back.
+4. **If you can't** (a Google Drive connector that only creates files): write nothing and
+   say so. For about 10 cells or fewer, list the changes by sheet and row. For more, ask
+   whether anyone saved the file since you read it, then give the updated file with the
+   same name. Google Drive: right-click the `.xlsx` > File information > Manage versions >
+   Upload new version. Don't drag it into the folder as a new file; that can make a second
+   copy. Keep the roster's changes together and give one updated roster at the end of the
+   session, not after each command. Say what is still to be uploaded, and never report it
+   as saved.
+5. **Nothing lost.** Saving with openpyxl clears the saved result of every formula, so
+   recalculate, and save the result in the same folder as its input (LibreOffice rewrites
+   relative file links otherwise). Formulas, defined names, dropdowns, conditional
+   formatting, links, client answers and comments must all still be there.
+
+Also:
+
 - **Local or synced folder**: an Excel lock file next to the workbook (same name with a
   tilde and dollar sign in front, which Excel makes while the file is open) means it is
   open in Excel. Ask the person to close it, or to check with whoever has it open, before

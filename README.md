@@ -54,6 +54,8 @@ also cover Canadian practices.
 - **Safe saves**: before saving the roster, a workpaper, or a client's organizer or
   To-Do file, Claude checks whether someone else (a colleague, the client or a client's
   helper) saved it first, and adds its change to the newer copy instead of overwriting it.
+  Each workbook stays one Excel file with the same link. When Claude can't replace a file
+  in Google Drive, it gives you the changes or an updated file to upload as a new version.
 
 It does not prepare or e-file returns, compute tax, or contact clients on its own.
 

@@ -41,18 +41,21 @@ place of the roster.
   (`structure/roster.json`, `structure/workpaper.json`, `references/file-contract.md`
   section 3 for the TO-DO file). Follow the references for sheets, columns, data
   validation, styles and defined names exactly.
-- Build `.xlsx` files, not native Google Sheets. The organizer's defined names, which
+- Build `.xlsx` files, not native Google Sheets, and never convert one: in Google Drive
+  it opens in Google Sheets and saves to the same file. The organizer's defined names, which
   the review reads, only survive in `.xlsx`.
 - **Where they live.** With file access or cloud storage tools, keep the Practice
   folder there, as `practice-setup.md` says. Without, the preparer keeps the Practice
   folder on their own computer or drive: give each new or changed workbook as a
   download with its exact file name and the folder it belongs in, and ask them to
-  replace the old copy.
+  replace the old copy (Google Drive: with Upload new version, as `team.md` section 5
+  says).
 - **Every later command without file access:** ask the preparer to attach the current
   roster (and the client's workpaper when the command needs it) before you change
   anything. Work on that copy and give it back with the same name. Never rebuild a
   roster from memory or from an earlier conversation: the attached file is the truth.
-- **Safe saves** (`team.md` section 5) still apply. When you can't check the saved
+- **Safe saves** (`team.md` section 5) still apply. Check first whether one of your tools
+  can replace the contents of an existing file; if not, part 4 there says what to give. When you can't check the saved
   copy yourself, ask before you give a file back: "Has anyone saved the roster since
   you attached it?" If yes, ask for the newer copy and redo the change on it.
 
@@ -68,10 +71,9 @@ you can reach:
   a screenshot of each folder) and read only the file and folder names from it, and to
   attach the client's organizer. Never ask for the client's documents themselves.
 - **Writing to the client's folder** (Questions from Preparer sheet, TO-DO file):
-  with write access, write it in place after the preparer's yes. Otherwise give the
-  file as a download and the steps to put it in the folder root (Google Drive:
-  right-click the old file > File information > Manage versions > Upload new version,
-  which keeps its link and sharing; elsewhere, replace the file).
+  after the preparer's yes, save as `team.md` section 5 says: into the same file when a
+  tool can replace its contents, otherwise as a list of changes or the updated file with
+  the steps there. Create the TO-DO file only the first time.
 - **Zip files:** unpack only in your own sandbox or with local file access, after
   asking, and keep the original.
 - **Folder made by the preparer** (email intake step 5): create and share it with

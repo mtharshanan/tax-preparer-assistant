@@ -23,7 +23,8 @@
 
 **Saving.** Read the roster, change only the rows and cells the command touches, and
 check for a newer copy before saving (`references/team`, section 5). Never write back a whole
-roster from an earlier read.
+roster from an earlier read, and never save a second roster: the same file is updated, or
+the preparer gets one updated roster at the end of the session.
 
 ## Adding a client
 

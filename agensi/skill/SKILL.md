@@ -68,6 +68,8 @@ If a file of this skill can't be read, stop and say so.
    organizer or TO-DO file, check whether someone saved it since it was opened, and if
    so redo the change on the newer copy (`references/team.md`, section 5). This applies
    to solo preparers too, since clients and their helpers share the organizer.
+   Update the same file: creating a file is never an update, and never replace one by
+   saving a second copy and deleting the first.
 
 ## Commands
 

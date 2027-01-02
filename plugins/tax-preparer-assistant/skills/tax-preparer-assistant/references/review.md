@@ -105,10 +105,13 @@ reword items. Nothing is written to the client's folder before they approve.
    any other cell. The client, their helpers or a colleague may have it open: check for
    a newer copy just before saving and redo the change on it; if a local copy is open in
    Excel (an Excel lock file next to it), write nothing until it's closed (`references/team`, section 5).
+   If your tools can't replace the file's contents, give the preparer the updated
+   organizer and the steps there; never add a second organizer to the client's folder.
 3. **TO-DO file**: write `00 TO-DO from your preparer.xlsx` in the folder root per
    `references/file-contract` section 3. Re-read it just before writing, so rows the client
    marked Sent a moment ago are kept; replace the rest with the current list. Set
-   `TODO_open_count`.
+   `TODO_open_count`. Create the file only the first time; after that, update that same
+   file (`references/team`, section 5).
 4. **Roster**: Last folder check, Docs received ("14 of 17"), Open client items, Open
    preparer items, Flags, Stage (Ready to prep when nothing is open for the client and no
    due diligence is open; otherwise Collecting docs or Waiting on client), Next action,
